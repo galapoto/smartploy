@@ -14,16 +14,17 @@ export function savedSmartployTheme(): SmartployTheme | null {
 export function initialSmartployTheme(): SmartployTheme {
   const stored = savedSmartployTheme();
   if (stored) return stored;
-  // New visitors see the approved black SmartPloy palette; persisted light preference stays respected.
-  return "dark";
+  // R001: white is the first-visit default; explicit light/dark preferences win.
+  return "light";
 }
 
 export function applySmartployTheme(theme: SmartployTheme): void {
   if (typeof document === "undefined") return;
   document.documentElement.setAttribute("data-smartploy-theme", theme);
   document.documentElement.style.colorScheme = theme;
-  document.querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", theme === "dark" ? "#05070b" : "#f4f7fb");
+  const canvas = theme === "dark" ? "#090909" : "#ffffff";
+  document.documentElement.style.backgroundColor = canvas;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", canvas);
 }
 
 /** One explicit user preference for the entire app, not tied to applicant data. */

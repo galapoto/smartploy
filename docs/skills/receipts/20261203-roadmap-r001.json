@@ -1,0 +1,164 @@
+{
+  "schema": "smartploy-component-skill-evidence-v1",
+  "baseline_sha": "43595b56b5e90abf7a50f6e3a2739579772d9c48",
+  "user_outcome": "R001: open a coherent white-first workspace, preserve explicit dark mode and ensure readable, single-selected navigation without altering application behavior.",
+  "components": [
+    {
+      "name": "ui",
+      "paths": [
+        "web/src/theme.ts",
+        "web/src/theme.test.tsx",
+        "web/src/App.tsx",
+        "web/src/App.test.tsx",
+        "web/src/sp-v4-card-surfaces.css",
+        "web/src/finland-shell.css",
+        "web/src/styles.css",
+        "web/public/theme-bootstrap.js"
+      ],
+      "skills": [
+        {
+          "name": "Apple HIG foundations",
+          "repository": "https://github.com/raintree-technology/hig-doctor",
+          "commit": "a0f1e4ec3c5ada82e538710b54a344db63189d8b",
+          "path": "skills/hig-foundations/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Use adaptive semantic colors, unmistakable selected state, readable controls and keyboard focus."
+        },
+        {
+          "name": "UI/UX Pro Max",
+          "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+          "commit": "7e935ad920b390035e0e139bce555d091d14c70b",
+          "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Apply restrained hierarchy, responsive layouts and contrast; actual pinned tool execution required by branch workflow."
+        },
+        {
+          "name": "Apple design",
+          "repository": "https://github.com/emilkowalski/skills",
+          "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+          "path": "skills/apple-design/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Favor clear native hierarchy, quieter panels, and legible actionable links over decorative highlights."
+        },
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Author focused regression expectations before patch; separate local RED execution unavailable, remote qualification pending."
+        }
+      ],
+      "applied_method": "Adapt first-party theme and cascade; preserve routes and callbacks; use one active route and semantic theme-aware foregrounds.",
+      "reuse_provenance": "ADAPTED owned SmartPloy source at 43595b56b5e90abf7a50f6e3a2739579772d9c48; exact paths listed above. External copied code: none. New small bootstrap, regression assertions and run receipt only as needed.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact authorized first-party code already available; no reverse-engineering or external implementation reconstruction needed.",
+      "tests": "Tests authored before patch; separate local RED and full local build unavailable due to network/dependency access. Exact GitHub UI/unit/Playwright and native qualification pending; no claim of pass or live deployment.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "support",
+      "paths": [
+        "web/index.html"
+      ],
+      "skills": [
+        {
+          "name": "Apple HIG foundations",
+          "repository": "https://github.com/raintree-technology/hig-doctor",
+          "commit": "a0f1e4ec3c5ada82e538710b54a344db63189d8b",
+          "path": "skills/hig-foundations/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Use adaptive semantic colors, unmistakable selected state, readable controls and keyboard focus."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Do not claim release or passed tests without exact CI and live evidence."
+        }
+      ],
+      "applied_method": "Declare white initial HTML and same-origin preference bootstrap before the main React module; no CSP relaxation.",
+      "reuse_provenance": "ADAPTED owned SmartPloy source at 43595b56b5e90abf7a50f6e3a2739579772d9c48; exact paths listed above. External copied code: none. New small bootstrap, regression assertions and run receipt only as needed.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact authorized first-party code already available; no reverse-engineering or external implementation reconstruction needed.",
+      "tests": "Tests authored before patch; separate local RED and full local build unavailable due to network/dependency access. Exact GitHub UI/unit/Playwright and native qualification pending; no claim of pass or live deployment.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "qa",
+      "paths": [
+        "web/browser-tests/onboarding.e2e.ts"
+      ],
+      "skills": [
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Author focused regression expectations before patch; separate local RED execution unavailable, remote qualification pending."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Do not claim release or passed tests without exact CI and live evidence."
+        }
+      ],
+      "applied_method": "Add exact browser pre-React first-paint, saved dark and responsive contrast/navigation assertions; retain prior safety regressions.",
+      "reuse_provenance": "ADAPTED owned SmartPloy source at 43595b56b5e90abf7a50f6e3a2739579772d9c48; exact paths listed above. External copied code: none. New small bootstrap, regression assertions and run receipt only as needed.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact authorized first-party code already available; no reverse-engineering or external implementation reconstruction needed.",
+      "tests": "Tests authored before patch; separate local RED and full local build unavailable due to network/dependency access. Exact GitHub UI/unit/Playwright and native qualification pending; no claim of pass or live deployment.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "ci",
+      "paths": [
+        ".github/workflows/smartploy-ui-skill-tooling.yml"
+      ],
+      "skills": [
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Do not claim release or passed tests without exact CI and live evidence."
+        }
+      ],
+      "applied_method": "Extend the existing exact pinned UI tooling trigger to the R001 branch without changing permissions or gates.",
+      "reuse_provenance": "ADAPTED owned SmartPloy source at 43595b56b5e90abf7a50f6e3a2739579772d9c48; exact paths listed above. External copied code: none. New small bootstrap, regression assertions and run receipt only as needed.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact authorized first-party code already available; no reverse-engineering or external implementation reconstruction needed.",
+      "tests": "Tests authored before patch; separate local RED and full local build unavailable due to network/dependency access. Exact GitHub UI/unit/Playwright and native qualification pending; no claim of pass or live deployment.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "docs",
+      "paths": [
+        "docs/roadmap-2027/evidence/R001/record.md"
+      ],
+      "skills": [
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Do not claim release or passed tests without exact CI and live evidence."
+        }
+      ],
+      "applied_method": "Record the exact approved card, provenance, scope refinement, manual lease and pending evidence state.",
+      "reuse_provenance": "ADAPTED owned SmartPloy source at 43595b56b5e90abf7a50f6e3a2739579772d9c48; exact paths listed above. External copied code: none. New small bootstrap, regression assertions and run receipt only as needed.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact authorized first-party code already available; no reverse-engineering or external implementation reconstruction needed.",
+      "tests": "Tests authored before patch; separate local RED and full local build unavailable due to network/dependency access. Exact GitHub UI/unit/Playwright and native qualification pending; no claim of pass or live deployment.",
+      "measured_seconds": "NOT_MEASURED"
+    }
+  ]
+}

@@ -6,7 +6,7 @@
    existing SmartPloy classes; no code/dependencies copied unchanged.
    This last-loaded sheet owns surface/foreground pairing in BOTH themes. */
 
-.smartploy-app {
+html[data-smartploy-theme="dark"] {
   --sp-ui-canvas:#090909;
   --sp-ui-action:#fafafa;
   --sp-ui-action-ink:#151515;
@@ -15,13 +15,16 @@
   --sp-ui-card-border:#3b3b3b;
   --sp-ui-ink:#fafafa;
   --sp-ui-muted:#c4c4c4;
-  --sp-ui-accent:#06d9e8;
-  --sp-ui-ring:#06d9e8;
+  --sp-ui-accent:#55dae3;
+  --sp-ui-ring:#55dae3;
+  --sp-ui-divider:#303036;
+  --sp-ui-control-border:#85858b;
+  --sp-ui-success:#8ce0ad;
   --sp-ui-error:#ff9fa9;
   --sp-ui-warning:#d6d6d6;
   --sp-ui-shadow:0 15px 36px -25px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.045);
 }
-html[data-smartploy-theme="light"] .smartploy-app {
+:root {
   --sp-ui-canvas:#fff;
   --sp-ui-action:#171717;
   --sp-ui-action-ink:#fff;
@@ -30,8 +33,11 @@ html[data-smartploy-theme="light"] .smartploy-app {
   --sp-ui-card-border:#d1d1d1;
   --sp-ui-ink:#171717;
   --sp-ui-muted:#505050;
-  --sp-ui-accent:#086f82;
-  --sp-ui-ring:#087e95;
+  --sp-ui-accent:#006b77;
+  --sp-ui-ring:#006b77;
+  --sp-ui-divider:#e5e5e7;
+  --sp-ui-control-border:#76767a;
+  --sp-ui-success:#12633c;
   --sp-ui-error:#af3445;
   --sp-ui-warning:#505050;
   --sp-ui-shadow:0 12px 32px -23px rgba(17,36,56,.35), inset 0 1px 0 #fff;
@@ -628,8 +634,31 @@ html[data-smartploy-theme] .smartploy-app .page-intro h1 {
 
 /* Owner screenshot/video 2026-11-24: neutral chrome, no competing
    filled labels, colored cards or ornamental hero panel. */
+/* R001: the same tokens cover the initial shell and signed-in workspace. */
+html[data-smartploy-theme],
+html[data-smartploy-theme] body,
+html[data-smartploy-theme] .sp-boot,
 html[data-smartploy-theme] .smartploy-app {
   background:var(--sp-ui-canvas);
+  color:var(--sp-ui-ink);
+}
+html[data-smartploy-theme] .sp-boot :is(.sp-boot-header,.sp-boot-workspace,.sp-boot-theme,.sp-boot-nav-item) {
+  background:var(--sp-ui-card);
+  color:var(--sp-ui-ink);
+  border-color:var(--sp-ui-divider);
+  box-shadow:none;
+}
+html[data-smartploy-theme] .sp-boot .sp-boot-nav-item.active {
+  background:var(--sp-ui-card-raised);
+  color:var(--sp-ui-ink);
+  border-color:var(--sp-ui-control-border);
+}
+html[data-smartploy-theme] .sp-boot :is(.sp-boot-brand small,.sp-boot-workspace > p) {
+  color:var(--sp-ui-muted);
+}
+html[data-smartploy-theme] .sp-boot :is(button,a):focus-visible {
+  outline:3px solid var(--sp-ui-ring);
+  outline-offset:3px;
 }
 html[data-smartploy-theme] .smartploy-app :is(.sidebar,.site-header) {
   background:var(--sp-ui-canvas);
@@ -644,21 +673,21 @@ html[data-smartploy-theme] .smartploy-app .sidebar-nav .nav-item {
   color:var(--sp-ui-ink);
   box-shadow:none;
 }
-html[data-smartploy-theme] .smartploy-app .sidebar-nav .nav-item:not(.active):hover,
-html[data-smartploy-theme] .smartploy-app .sidebar-nav .nav-item.active {
+html[data-smartploy-theme] .smartploy-app .sidebar-nav .nav-item:not([aria-current="page"]):hover,
+html[data-smartploy-theme] .smartploy-app .sidebar-nav .nav-item[aria-current="page"] {
   background:var(--sp-ui-card-raised);
   background-image:none;
   border-color:transparent;
   box-shadow:none;
   color:var(--sp-ui-ink);
 }
-html[data-smartploy-theme] .smartploy-app .sidebar-nav .nav-item.active::before {
+html[data-smartploy-theme] .smartploy-app .sidebar-nav .nav-item[aria-current="page"]::before {
   background:var(--sp-ui-accent);
 }
 html[data-smartploy-theme] .smartploy-app .sidebar-nav .nav-item :is(svg,small) {
   color:var(--sp-ui-muted);
 }
-html[data-smartploy-theme] .smartploy-app .sidebar-nav .nav-item.active svg {
+html[data-smartploy-theme] .smartploy-app .sidebar-nav .nav-item[aria-current="page"] svg {
   color:var(--sp-ui-accent);
 }
 html[data-smartploy-theme] .smartploy-app :is(.header-search,.sp99-theme-toggle,.header-refresh,.sp126-desktop-collapse,.sp126-mobile-close,.avatar) {
@@ -723,13 +752,13 @@ html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-heading >
   line-height:1.55;
   opacity:1;
 }
-html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-progress {
+html[data-smartploy-theme] .smartploy-app .sp-clarity-home .sp126-dashboard-main .flow-start-progress {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:10px;
   margin:8px 0 20px;
 }
-html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-progress li {
+html[data-smartploy-theme] .smartploy-app .sp-clarity-home .sp126-dashboard-main .flow-start-progress li {
   min-width:0;
   padding:8px 4px 10px;
   border:0;
@@ -743,19 +772,19 @@ html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-progress 
   font-weight:700;
   line-height:1.4;
 }
-html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-progress li.current {
+html[data-smartploy-theme] .smartploy-app .sp-clarity-home .sp126-dashboard-main .flow-start-progress li.current {
   border-bottom:2px solid var(--sp-ui-accent);
   background:transparent;
   background-image:none;
   color:var(--sp-ui-ink);
   box-shadow:none;
 }
-html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-progress li.done {
+html[data-smartploy-theme] .smartploy-app .sp-clarity-home .sp126-dashboard-main .flow-start-progress li.done {
   border-color:var(--sp-ui-card-border);
   background:transparent;
   color:var(--sp-ui-ink);
 }
-html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-ready {
+html[data-smartploy-theme] .smartploy-app .sp-clarity-home .sp126-dashboard-main .flow-start-ready {
   margin:0 0 18px;
   padding:3px 0;
   color:var(--sp-ui-ink);
@@ -765,7 +794,7 @@ html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-ready {
   font-size:14px;
   line-height:1.5;
 }
-html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-ready :is(strong,span) {
+html[data-smartploy-theme] .smartploy-app .sp-clarity-home .sp126-dashboard-main .flow-start-ready :is(strong,span) {
   color:var(--sp-ui-ink);
   opacity:1;
 }
@@ -782,7 +811,7 @@ html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-method-he
   letter-spacing:-.018em;
   text-wrap:balance;
 }
-html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-method-status {
+html[data-smartploy-theme] .smartploy-app .sp-clarity-home .sp126-dashboard-main .flow-start-method-status {
   font-size:12px;
   line-height:1.5;
   padding:0;
@@ -801,8 +830,8 @@ html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-grid.flow
 html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-grid-methods .flow-start-card[data-flow-mode] {
   position:relative;
   min-width:0;
-  min-height:190px;
-  padding:20px;
+  min-height:168px;
+  padding:16px;
   border:1px solid var(--sp-ui-card-border);
   border-radius:12px;
   display:grid;
@@ -1110,7 +1139,7 @@ html[data-smartploy-theme] .smartploy-app .sp-clarity-home .jobs-panel .job-byli
   html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-heading h1 {
     font-size:clamp(22px,5.1vw,29px);
   }
-  html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-progress li {
+  html[data-smartploy-theme] .smartploy-app .sp-clarity-home .sp126-dashboard-main .flow-start-progress li {
     padding:8px 9px;
     font-size:12px;
   }
@@ -1139,11 +1168,11 @@ html[data-smartploy-theme] .smartploy-app .sp-clarity-home .jobs-panel .job-byli
   html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-heading > p {
     font-size:14px;
   }
-  html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-progress {
+  html[data-smartploy-theme] .smartploy-app .sp-clarity-home .sp126-dashboard-main .flow-start-progress {
     gap:5px;
     margin-bottom:9px;
   }
-  html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-progress li {
+  html[data-smartploy-theme] .smartploy-app .sp-clarity-home .sp126-dashboard-main .flow-start-progress li {
     font-size:11px;
     padding:6px 5px;
   }
@@ -1244,5 +1273,31 @@ html[data-smartploy-theme] .smartploy-app .sp-clarity-home .jobs-panel .job-byli
   html[data-smartploy-theme] .smartploy-app .sp-clarity-home .sp-clarity-overview > summary svg:last-child {
     transition:none;
     transform:none;
+  }
+}
+
+/* R001: readable secondary CV actions; preserve actual handlers and keyboard access. */
+html[data-smartploy-theme] .smartploy-app .sp-clarity-home .sp126-dashboard-main .flow-start-ready > svg {
+  color:var(--sp-ui-success);
+}
+html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-cv-actions .text-link {
+  color:var(--sp-ui-accent);
+  background:transparent;
+  min-height:36px;
+  font-size:14px;
+  text-underline-offset:3px;
+}
+html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-cv-actions .text-link:is(:hover,:focus-visible) {
+  color:var(--sp-ui-accent);
+  text-decoration:underline;
+}
+html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-cv-actions .text-link:focus-visible {
+  outline:3px solid var(--sp-ui-ring);
+  outline-offset:3px;
+}
+@media (max-width:850px) {
+  html[data-smartploy-theme] .smartploy-app .sp-clarity-home .flow-start-cv-actions .text-link {
+    min-height:44px;
+    white-space:normal;
   }
 }
