@@ -4,11 +4,16 @@ on:
   push:
     branches:
       - fix/v4-fast-monochrome-20261124
+      - run/R001-white-first
     paths:
       - .github/workflows/smartploy-ui-skill-tooling.yml
       - web/src/StartChoices.tsx
       - web/src/App.tsx
       - web/src/sp-v4-card-surfaces.css
+      - web/src/theme.ts
+      - web/index.html
+      - web/public/theme-bootstrap.js
+      - web/src/finland-shell.css
   workflow_dispatch:
 
 concurrency:

@@ -91,12 +91,6 @@ async function installSyntheticApi(page: Page, options: {
   unavailableAI?: boolean;
   readyAI?: boolean;
 } = {}): Promise<MockState> {
-  // Preserve explicit legacy light-theme regression expectations in synthetic fixtures;
-  // a separate test below proves the fresh-visitor default is black.
-  await page.addInitScript(() => {
-    if (!localStorage.getItem("smartploy-ui-theme-v1"))
-      localStorage.setItem("smartploy-ui-theme-v1", "light");
-  });
   const state: MockState = {
     userId: "synthetic-user-a",
     cvFilename: options.cvFilename || "",
@@ -1441,16 +1435,16 @@ test("SP128 phone can open all job results from the compact home", async ({ page
 });
 
 
-test("V4 new visitor sees the black SmartPloy loading shell without rotation", async ({ page }) => {
+test("V4 new visitor sees the white SmartPloy loading shell without rotation", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("data-smartploy-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute("data-smartploy-theme", "light");
   await expect(page.locator(".sp-boot-logo")).toBeVisible();
   await expect(page.locator(".spinner")).toHaveCount(0);
   const appearance = await page.evaluate(() => ({
     background: getComputedStyle(document.querySelector(".sp-boot")!).backgroundColor,
     icon: getComputedStyle(document.querySelector(".sp-boot-logo")!).animationName,
   }));
-  expect(appearance.background).toBe("rgb(5, 7, 11)");
+  expect(appearance.background).toBe("rgb(255, 255, 255)");
   expect(appearance.icon).toBe("none");
 });
 
@@ -1937,4 +1931,69 @@ test("PERF-01: signed-in task becomes usable while search is stalled; catalogue 
   }
   await expect(page.getByText("Loading jobs…", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: /IT, data & planning jobs in Finland/ })).toBeVisible();
+});
+
+
+// R001: actual first paint, independent of the React module and API.
+test("R001 white-first pre-React paint respects a saved dark preference", async ({ page }) => {
+  await page.route("**/assets/*.js", route => route.abort());
+  await page.goto("/", { waitUntil: "load" });
+  await expect(page.locator("html")).toHaveAttribute("data-smartploy-theme", "light");
+  await expect(page.locator("html")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#ffffff");
+  await expect(page.locator(".smartploy-app")).toHaveCount(0);
+  await page.evaluate(() => localStorage.setItem("smartploy-ui-theme-v1", "dark"));
+  await page.reload({ waitUntil: "load" });
+  await expect(page.locator("html")).toHaveAttribute("data-smartploy-theme", "dark");
+  await expect(page.locator("html")).toHaveCSS("background-color", "rgb(9, 9, 9)");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#090909");
+});
+
+test("R001 one active navigation and legible CV actions at desktop and mobile widths", async ({ page }) => {
+  const state = await installSyntheticApi(page, {
+    initial: { completed: true, mode: "general", revision: 1 },
+    cvFilename: "R001-Synthetic.pdf",
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "CV connected. Choose how to apply." })).toBeVisible();
+  for (const theme of ["light", "dark"] as const) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    if (theme === "dark") await page.getByRole("button", { name: "Switch to dark mode" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-smartploy-theme", theme);
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      if (width < 768) await page.getByRole("button", { name: "Open menu" }).click();
+      const nav = page.getByRole("navigation", { name: "Main navigation" });
+      await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
+      await expect(nav.getByRole("button", { name: "Home" })).toHaveAttribute("aria-current", "page");
+      await page.mouse.move(0, 0);
+      await expect(nav.getByRole("button", { name: "Apply for jobs" })).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      if (width < 768) {
+        await page.keyboard.press("Escape");
+        await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
+      }
+      const contrast = await page.evaluate(() => {
+        const color = (selector: string, key: "color" | "backgroundColor") => {
+          const element = document.querySelector(selector);
+          if (!element) throw new Error("Missing " + selector);
+          return getComputedStyle(element)[key];
+        };
+        const luminance = (rgb: string) => {
+          const channels = rgb.match(/\d+(?:\.\d+)?/g)!.slice(0, 3).map(n => Number(n) / 255)
+            .map(n => n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4);
+          return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+        };
+        const a = luminance(color(".flow-start-cv-actions .text-link", "color"));
+        const b = luminance(color(".smartploy-app", "backgroundColor"));
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      });
+      expect(contrast).toBeGreaterThanOrEqual(4.5);
+      await expect(page.locator(".flow-start-progress li").first()).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await expect(page.locator(".flow-start-ready")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)).toBe(false);
+      await evidence(page, "r001-home-" + theme + "-" + width + ".png");
+    }
+  }
+  expect(state.applicationWorkspaceCreates).toHaveLength(0);
 });

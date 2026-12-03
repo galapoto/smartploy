@@ -1918,8 +1918,14 @@ describe("SP125: task-first dashboard, full logo and persistent theme", () => {
   });
 
   it("switches theme without losing navigation, remembers it and keeps full logo on other pages", async () => {
+    window.localStorage.removeItem("smartploy-ui-theme-v1");
     render(<App />);
     expect(await screen.findByRole("heading", { name: "Start with your CV." })).toBeTruthy();
+    expect(document.documentElement.dataset.smartployTheme).toBe("light");
+    const nav = screen.getByRole("navigation", { name: "Main navigation" });
+    expect(nav.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
+    expect(nav.querySelector('[aria-current="page"]')?.getAttribute("aria-label")).toBe("Home");
+    expect(within(nav).getByRole("button", { name: "Apply for jobs" }).classList.contains("nav-apply-entry")).toBe(false);
     const darkSwitch = screen.getByRole("button", { name: "Switch to dark mode" });
     expect(darkSwitch.getAttribute("aria-pressed")).toBe("false");
     fireEvent.click(darkSwitch);
@@ -1929,6 +1935,9 @@ describe("SP125: task-first dashboard, full logo and persistent theme", () => {
     expect(lightSwitch.getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(screen.getByRole("button", { name: "Apply for jobs" }));
     expect(await screen.findByRole("heading", { name: "Start with your CV" })).toBeTruthy();
+    const applyNav = screen.getByRole("navigation", { name: "Main navigation" });
+    expect(applyNav.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
+    expect(applyNav.querySelector('[aria-current="page"]')?.getAttribute("aria-label")).toBe("Apply for jobs");
     expect(screen.getByRole("group", { name: "SmartPloy complete page logo" })).toBeTruthy();
     expect(document.documentElement.getAttribute("data-smartploy-theme")).toBe("dark");
     fireEvent.click(lightSwitch);

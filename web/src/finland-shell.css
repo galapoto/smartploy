@@ -38,11 +38,6 @@ html, body { background: var(--sp-paper); }
   border-color: #d1e3fa; box-shadow: none;
 }
 .smartploy-app .nav-item.active::before { background: #1767d1; }
-.smartploy-app .nav-item.nav-apply-entry:not(.active) {
-  background: #f3f7ff; border-color: #dfe8f5;
-}
-.smartploy-app .nav-item.nav-apply-entry:hover { background: #e5f0ff; }
-.smartploy-app .nav-item.nav-apply-entry.active { background: #dfefff; }
 .smartploy-app .nav-item-hint, .smartploy-app .session-profile small {
   color: #7b8ea8;
 }
@@ -222,14 +217,10 @@ html[data-smartploy-theme="dark"] .smartploy-app .nav-item { color: #c0d4ec; }
 html[data-smartploy-theme="dark"] .smartploy-app .nav-item:hover {
   color: #fff; background: #233955;
 }
-html[data-smartploy-theme="dark"] .smartploy-app .nav-item.active,
-html[data-smartploy-theme="dark"] .smartploy-app .nav-item.nav-apply-entry.active {
+html[data-smartploy-theme="dark"] .smartploy-app .nav-item.active {
   background: #214569; border-color: #36658e; color: #f1f9ff;
 }
 html[data-smartploy-theme="dark"] .smartploy-app .nav-item.active::before { background: #73cdf0; }
-html[data-smartploy-theme="dark"] .smartploy-app .nav-item.nav-apply-entry:not(.active) {
-  color: #cde8ff; background: #1a314d; border-color: #385373;
-}
 html[data-smartploy-theme="dark"] .smartploy-app .nav-item-hint,
 html[data-smartploy-theme="dark"] .smartploy-app .nav-item.active .nav-item-hint { color: #afd0e9; }
 html[data-smartploy-theme="dark"] .smartploy-app .nav-divider,
