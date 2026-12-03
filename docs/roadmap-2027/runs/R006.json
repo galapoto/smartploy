@@ -1,0 +1,123 @@
+{
+  "id": "R006",
+  "phase": "A",
+  "module": "job-trust",
+  "need_ids": [
+    "N02",
+    "N03"
+  ],
+  "dependencies": [
+    "R003"
+  ],
+  "status": "SPECIFIED_PENDING_GATES",
+  "mode": "EXISTING_SIGNED_IN",
+  "outcome": "Recognize duplicates, old ads and current source observations",
+  "inputs": "Canonical source observation: source ID, provider external ID, observed_at, published_at optional, status/expiry; two equal titles distinct IDs.",
+  "outputs": "One exact-source deduped listing with observed publication/last checked separate, unknown/closed labels and original source evidence.",
+  "algorithm_or_contract": "Reuse canonical identity and source policy in domain/storage; avoid broad fuzzy merging; require exact IDs or reviewed mapping.",
+  "actions": [
+    "Review existing canonical matching and observation fields",
+    "show source published/first seen/last checked/expiry distinctly",
+    "merge only proven same employer posting ID/source mapping, keep evidence history and show closed or unknown state"
+  ],
+  "acceptance": [
+    "Same source external ID repeated yields one card with two observations",
+    "unrelated equal-title jobs stay distinct",
+    "missing posted date shows unknown, stale source not fresh"
+  ],
+  "negative_acceptance": [
+    "Unverified job not labelled verified/closed without evidence",
+    "expired job cannot enter automatic flow",
+    "no raw source secrets"
+  ],
+  "fixtures": [
+    "Same source external ID repeated yields one card with two observations",
+    "unrelated equal-title jobs stay distinct",
+    "missing posted date shows unknown, stale source not fresh",
+    "Unverified job not labelled verified/closed without evidence",
+    "expired job cannot enter automatic flow",
+    "no raw source secrets"
+  ],
+  "source_candidates": [
+    "D2",
+    "D4"
+  ],
+  "source_register": "../SOURCES.md",
+  "base_reference": "a338335e006bc0f2f3c0e7db90ab6cc2b1d8cbac",
+  "writable_paths_proposed": [
+    "smartploy/domain.py",
+    "smartploy/storage.py",
+    "smartploy/search_preferences.py",
+    "smartploy/api.py",
+    "tests/test_storage_postgres.py",
+    "tests/test_dashboard_metadata.py",
+    "web/src/JobDetailPane.tsx",
+    "web/src/lib.ts",
+    "web/src/SearchResultsPanel.test.tsx",
+    "web/browser-tests/onboarding.e2e.ts",
+    "docs/roadmap-2027/evidence/R006/**",
+    "docs/skills/receipts/<run-specific>.json"
+  ],
+  "shared_leases_required": [
+    "api-contract"
+  ],
+  "forbidden": [
+    "Unapproved routes, modules, dependencies, schemas, services, auth or deployment edits; queue/self-approval edits.",
+    "Dormant/fake controls, fake evidence, unrelated features, unapproved publication or external submission.",
+    "No speculative fuzzy merge or unauthorized employer fetch; report stale separately from scam."
+  ],
+  "exclusions": "No speculative fuzzy merge or unauthorized employer fetch; report stale separately from scam.",
+  "candidate_test_command": "pytest -q tests/test_storage_postgres.py tests/test_dashboard_metadata.py; cd web && npm run test -- src/SearchResultsPanel.test.tsx && npm run build",
+  "test_command_note": "Verify path names and exact commands on pinned current base. Semicolon separates test commands to execute individually with fail-fast; new test paths are proposed, not existing. Angle bracket placeholders resolved before READY. Full CI is mandatory.",
+  "ui": "DESIGN.md; real user action, loading/empty/error/success, keyboard, 320/390/768/1440 light/dark and zoom; only functioning controls.",
+  "run_budget": {
+    "size": "M",
+    "target": "One focused bounded run; S ~30-90 engineering min, M ~1-3 engineering hours, L split before claim or separately gated; CI/deploy/approval elapsed time excluded from estimates.",
+    "implementation": "<=60% capacity",
+    "test_release": ">=40% capacity"
+  },
+  "ordered_steps": [
+    {
+      "step": "0",
+      "action": "Coordinator preflight per RUNBOOK; prove one need, approved card, dependency evidence, latest pinned base/target and exclusive leases; refine missing gates."
+    },
+    {
+      "step": "1",
+      "action": "Inspect exact donor refs in SOURCES.md and current repository/siblings/compatible external code; execute actual skills/REA where applicable; write RED regression fixtures and record source/permission."
+    },
+    {
+      "step": "2",
+      "action": "Review existing canonical matching and observation fields"
+    },
+    {
+      "step": "3",
+      "action": "show source published/first seen/last checked/expiry distinctly"
+    },
+    {
+      "step": "4",
+      "action": "merge only proven same employer posting ID/source mapping, keep evidence history and show closed or unknown state"
+    },
+    {
+      "step": "T",
+      "action": "Run listed focused tests and all acceptance/negative fixtures with real PostgreSQL and/or built Chromium, responsive light/dark/accessibility, scoped privacy/performance and full existing CI per RUNBOOK."
+    },
+    {
+      "step": "D",
+      "action": "Direct technical review and exact-head GitHub/native/skills gates; merge approved SHA, exact-main CI, authorized serial production deployment, repeat same action on actual intended cohort and verify receipt/rollback."
+    },
+    {
+      "step": "E",
+      "action": "Write evidence/R006/record.md using template; record actual stage, provenance, skill outputs, test results, SHA/live route/limitations, release leases and stop. No unrelated feature."
+    }
+  ],
+  "release_target": "Existing authorized https://smartploy.komplyint.fi/; exact qualified main SHA via OVH production deploy; named pilot or owner cohort per mode. Actual access reverified before READY.",
+  "release_gate": "Existing authenticated production cohort, preserve V4 and prior live user actions.",
+  "readiness_missing": [
+    "Owner approval of roadmap and scoped card; freeze latest main, card hash, actual prior LIVE_VERIFIED/accepted cohort evidence, lease and integration owner.",
+    "Reconcile exact source, donor license/commit/function, actual applicable skill/REA, existing PR overlap and test environment; assign exact migration number and new file names if needed.",
+    "Confirm current production target, exact permissions, rollback and live test accounts/fixtures; no private test data."
+  ],
+  "handoff": "evidence/R006/record.md; commit provenance, tests, live result or blocker, rollback, next READY dependency; do not mark deployed unless verified.",
+  "spec_version": "0.1.0",
+  "evidence_state": "NOT_RUN"
+}

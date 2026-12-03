@@ -1,0 +1,132 @@
+{
+  "id": "R015",
+  "phase": "B",
+  "module": "social-profile",
+  "need_ids": [
+    "N06",
+    "N14"
+  ],
+  "dependencies": [],
+  "status": "SPECIFIED_PENDING_GATES",
+  "mode": "OWNER_PRIVATE",
+  "outcome": "Create and edit a separate professional identity and preview it privately",
+  "inputs": "Proposed owner /social/profile GET/PUT/DELETE, handle normalized 3-24 chars ^[a-z][a-z0-9_]{2,23}$, name 2-60, headline <=120, bio <=1000, expected revision; all plain text.",
+  "outputs": "Owner-only preview/private record with revision and timestamps, no user_id/email/CV in future viewer DTO.",
+  "algorithm_or_contract": "D6 save_profile/clean_handle/clean_name and profile part of migration 031; split out only profile table and keep existing current identity + erasure. No other tables.",
+  "actions": [
+    "Extract only profile validation/save/owner read from D6, reserve migration centrally",
+    "create owner-only handle/display name/headline/bio with private default and revision",
+    "show real preview and delete",
+    "update erasure and account switch tests"
+  ],
+  "acceptance": [
+    "A saves handle data_eng and display name, headline, reload shows identical profile",
+    "edit revision and preview",
+    "delete removes own profile",
+    "B cannot read it"
+  ],
+  "negative_acceptance": [
+    "Duplicate/case-equivalent handle 409, invalid chars/overlength 422, stale revision, same-email B cannot see A",
+    "no email/CV or private profile import"
+  ],
+  "fixtures": [
+    "A saves handle data_eng and display name, headline, reload shows identical profile",
+    "edit revision and preview",
+    "delete removes own profile",
+    "B cannot read it",
+    "Duplicate/case-equivalent handle 409, invalid chars/overlength 422, stale revision, same-email B cannot see A",
+    "no email/CV or private profile import"
+  ],
+  "source_candidates": [
+    "D6",
+    "D5",
+    "D1"
+  ],
+  "source_register": "../SOURCES.md",
+  "base_reference": "a338335e006bc0f2f3c0e7db90ab6cc2b1d8cbac",
+  "writable_paths_proposed": [
+    "smartploy/social_network.py",
+    "migrations/<assigned>_social_profiles.sql",
+    "smartploy/api.py",
+    "smartploy/account_erasure.py",
+    "tests/test_social_network.py",
+    "tests/test_account_erasure_postgres.py",
+    "web/src/ProfessionalProfile.tsx",
+    "web/src/App.tsx",
+    "web/src/api.ts",
+    "web/src/types.ts",
+    "web/src/ProfessionalProfile.test.tsx",
+    "web/browser-tests/onboarding.e2e.ts",
+    "docs/roadmap-2027/evidence/R015/**",
+    "docs/skills/receipts/<run-specific>.json"
+  ],
+  "shared_leases_required": [
+    "api-contract",
+    "app-shell-design",
+    "data-lifecycle",
+    "database-migrations"
+  ],
+  "forbidden": [
+    "Unapproved routes, modules, dependencies, schemas, services, auth or deployment edits; queue/self-approval edits.",
+    "Dormant/fake controls, fake evidence, unrelated features, unapproved publication or external submission.",
+    "No follow/DM tables yet, no default public profile, no social indexing or automatic copy of CV. Proposed handle regex from D6: ^[a-z][a-z0-9_]{2,23}$; display 2-60, headline <=120, bio <=1000 plain text."
+  ],
+  "exclusions": "No follow/DM tables yet, no default public profile, no social indexing or automatic copy of CV. Proposed handle regex from D6: ^[a-z][a-z0-9_]{2,23}$; display 2-60, headline <=120, bio <=1000 plain text.",
+  "candidate_test_command": "pytest -q tests/test_social_network.py tests/test_identity_postgres.py tests/test_account_erasure_postgres.py; cd web && npm run test -- src/ProfessionalProfile.test.tsx && npm run build",
+  "test_command_note": "Verify path names and exact commands on pinned current base. Semicolon separates test commands to execute individually with fail-fast; new test paths are proposed, not existing. Angle bracket placeholders resolved before READY. Full CI is mandatory.",
+  "ui": "DESIGN.md; real user action, loading/empty/error/success, keyboard, 320/390/768/1440 light/dark and zoom; only functioning controls.",
+  "run_budget": {
+    "size": "M",
+    "target": "One focused bounded run; S ~30-90 engineering min, M ~1-3 engineering hours, L split before claim or separately gated; CI/deploy/approval elapsed time excluded from estimates.",
+    "implementation": "<=60% capacity",
+    "test_release": ">=40% capacity"
+  },
+  "ordered_steps": [
+    {
+      "step": "0",
+      "action": "Coordinator preflight per RUNBOOK; prove one need, approved card, dependency evidence, latest pinned base/target and exclusive leases; refine missing gates."
+    },
+    {
+      "step": "1",
+      "action": "Inspect exact donor refs in SOURCES.md and current repository/siblings/compatible external code; execute actual skills/REA where applicable; write RED regression fixtures and record source/permission."
+    },
+    {
+      "step": "2",
+      "action": "Extract only profile validation/save/owner read from D6, reserve migration centrally"
+    },
+    {
+      "step": "3",
+      "action": "create owner-only handle/display name/headline/bio with private default and revision"
+    },
+    {
+      "step": "4",
+      "action": "show real preview and delete"
+    },
+    {
+      "step": "5",
+      "action": "update erasure and account switch tests"
+    },
+    {
+      "step": "T",
+      "action": "Run listed focused tests and all acceptance/negative fixtures with real PostgreSQL and/or built Chromium, responsive light/dark/accessibility, scoped privacy/performance and full existing CI per RUNBOOK."
+    },
+    {
+      "step": "D",
+      "action": "Direct technical review and exact-head GitHub/native/skills gates; merge approved SHA, exact-main CI, authorized serial production deployment, repeat same action on actual intended cohort and verify receipt/rollback."
+    },
+    {
+      "step": "E",
+      "action": "Write evidence/R015/record.md using template; record actual stage, provenance, skill outputs, test results, SHA/live route/limitations, release leases and stop. No unrelated feature."
+    }
+  ],
+  "release_target": "Existing authorized https://smartploy.komplyint.fi/; exact qualified main SHA via OVH production deploy; named pilot or owner cohort per mode. Actual access reverified before READY.",
+  "release_gate": "Owner-only verified identity and no-store; explicit data purpose, data rights, account-switch and deletion tests.",
+  "readiness_missing": [
+    "Owner approval of roadmap and scoped card; freeze latest main, card hash, actual prior LIVE_VERIFIED/accepted cohort evidence, lease and integration owner.",
+    "Reconcile exact source, donor license/commit/function, actual applicable skill/REA, existing PR overlap and test environment; assign exact migration number and new file names if needed.",
+    "Confirm current production target, exact permissions, rollback and live test accounts/fixtures; no private test data."
+  ],
+  "handoff": "evidence/R015/record.md; commit provenance, tests, live result or blocker, rollback, next READY dependency; do not mark deployed unless verified.",
+  "spec_version": "0.1.0",
+  "evidence_state": "NOT_RUN"
+}

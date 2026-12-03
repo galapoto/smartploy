@@ -1,0 +1,127 @@
+{
+  "id": "R002",
+  "phase": "A",
+  "module": "jobs-browser",
+  "need_ids": [
+    "N01",
+    "N02",
+    "N04"
+  ],
+  "dependencies": [
+    "R001"
+  ],
+  "status": "SPECIFIED_PENDING_GATES",
+  "mode": "EXISTING_SIGNED_IN",
+  "outcome": "Browse and inspect a real job without losing the results list",
+  "inputs": "Existing SearchJobCard[] including canonical_key, current/source fields, selected key, existing filters; 75 synthetic rows, keyboard and mobile.",
+  "outputs": "Exact selected detail and currently available apply/source actions (canonical save added in R005); preserved search and back; no raw profile fields.",
+  "algorithm_or_contract": "D1 JobCard, D2 get_job, D4 startApplyFlow; choose allowlisted detail projection rather than dumping whole candidate object. Existing 30-card cap preserved until paging; no placeholder Save button before R005.",
+  "actions": [
+    "Reuse existing SearchResultsPanel and exact canonical key",
+    "Introduce compact selectable rows and selected detail using existing allowlisted job fields or safe detail fetch",
+    "Preserve current filter, scroll, mobile back and existing Manual/Assisted/AutoApply callbacks via one primary Apply menu; only show currently functional source actions, canonical Save is R005."
+  ],
+  "acceptance": [
+    "Given 75 jobs select item 42 after Load more, detail shows exact title/company/key/source and returns to same list/scroll",
+    "select Assisted and existing flow receives key 42",
+    "keyboard and mobile list-detail-back work"
+  ],
+  "negative_acceptance": [
+    "Stale listing or unsafe URL cannot initiate AutoApply",
+    "late detail from previous selection/account discarded",
+    "loading/retry/no matches visible",
+    "no missing CV bypass"
+  ],
+  "fixtures": [
+    "Given 75 jobs select item 42 after Load more, detail shows exact title/company/key/source and returns to same list/scroll",
+    "select Assisted and existing flow receives key 42",
+    "keyboard and mobile list-detail-back work",
+    "Stale listing or unsafe URL cannot initiate AutoApply",
+    "late detail from previous selection/account discarded",
+    "loading/retry/no matches visible",
+    "no missing CV bypass"
+  ],
+  "source_candidates": [
+    "D1",
+    "D2",
+    "D4"
+  ],
+  "source_register": "../SOURCES.md",
+  "base_reference": "a338335e006bc0f2f3c0e7db90ab6cc2b1d8cbac",
+  "writable_paths_proposed": [
+    "web/src/SearchResultsPanel.tsx",
+    "web/src/JobDetailPane.tsx",
+    "web/src/App.tsx",
+    "web/src/api.ts",
+    "web/src/types.ts",
+    "web/src/jobs-browser.css",
+    "web/src/SearchResultsPanel.test.tsx",
+    "web/src/App.test.tsx",
+    "web/browser-tests/onboarding.e2e.ts",
+    "docs/roadmap-2027/evidence/R002/**",
+    "docs/skills/receipts/<run-specific>.json"
+  ],
+  "shared_leases_required": [
+    "api-contract",
+    "app-shell-design"
+  ],
+  "forbidden": [
+    "Unapproved routes, modules, dependencies, schemas, services, auth or deployment edits; queue/self-approval edits.",
+    "Dormant/fake controls, fake evidence, unrelated features, unapproved publication or external submission.",
+    "Do not change score semantics or submit actions; first run may retain bounded DOM and existing payload until R003/R004."
+  ],
+  "exclusions": "Do not change score semantics or submit actions; first run may retain bounded DOM and existing payload until R003/R004.",
+  "candidate_test_command": "cd web && npm run test -- src/SearchResultsPanel.test.tsx src/App.test.tsx && npm run build",
+  "test_command_note": "Verify path names and exact commands on pinned current base. Semicolon separates test commands to execute individually with fail-fast; new test paths are proposed, not existing. Angle bracket placeholders resolved before READY. Full CI is mandatory.",
+  "ui": "DESIGN.md; real user action, loading/empty/error/success, keyboard, 320/390/768/1440 light/dark and zoom; only functioning controls.",
+  "run_budget": {
+    "size": "M",
+    "target": "One focused bounded run; S ~30-90 engineering min, M ~1-3 engineering hours, L split before claim or separately gated; CI/deploy/approval elapsed time excluded from estimates.",
+    "implementation": "<=60% capacity",
+    "test_release": ">=40% capacity"
+  },
+  "ordered_steps": [
+    {
+      "step": "0",
+      "action": "Coordinator preflight per RUNBOOK; prove one need, approved card, dependency evidence, latest pinned base/target and exclusive leases; refine missing gates."
+    },
+    {
+      "step": "1",
+      "action": "Inspect exact donor refs in SOURCES.md and current repository/siblings/compatible external code; execute actual skills/REA where applicable; write RED regression fixtures and record source/permission."
+    },
+    {
+      "step": "2",
+      "action": "Reuse existing SearchResultsPanel and exact canonical key"
+    },
+    {
+      "step": "3",
+      "action": "Introduce compact selectable rows and selected detail using existing allowlisted job fields or safe detail fetch"
+    },
+    {
+      "step": "4",
+      "action": "Preserve current filter, scroll, mobile back and existing Manual/Assisted/AutoApply callbacks via one primary Apply menu; only show currently functional source actions, canonical Save is R005."
+    },
+    {
+      "step": "T",
+      "action": "Run listed focused tests and all acceptance/negative fixtures with real PostgreSQL and/or built Chromium, responsive light/dark/accessibility, scoped privacy/performance and full existing CI per RUNBOOK."
+    },
+    {
+      "step": "D",
+      "action": "Direct technical review and exact-head GitHub/native/skills gates; merge approved SHA, exact-main CI, authorized serial production deployment, repeat same action on actual intended cohort and verify receipt/rollback."
+    },
+    {
+      "step": "E",
+      "action": "Write evidence/R002/record.md using template; record actual stage, provenance, skill outputs, test results, SHA/live route/limitations, release leases and stop. No unrelated feature."
+    }
+  ],
+  "release_target": "Existing authorized https://smartploy.komplyint.fi/; exact qualified main SHA via OVH production deploy; named pilot or owner cohort per mode. Actual access reverified before READY.",
+  "release_gate": "Existing authenticated production cohort, preserve V4 and prior live user actions.",
+  "readiness_missing": [
+    "Owner approval of roadmap and scoped card; freeze latest main, card hash, actual prior LIVE_VERIFIED/accepted cohort evidence, lease and integration owner.",
+    "Reconcile exact source, donor license/commit/function, actual applicable skill/REA, existing PR overlap and test environment; assign exact migration number and new file names if needed.",
+    "Confirm current production target, exact permissions, rollback and live test accounts/fixtures; no private test data."
+  ],
+  "handoff": "evidence/R002/record.md; commit provenance, tests, live result or blocker, rollback, next READY dependency; do not mark deployed unless verified.",
+  "spec_version": "0.1.0",
+  "evidence_state": "NOT_RUN"
+}

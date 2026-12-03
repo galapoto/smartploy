@@ -1,0 +1,5 @@
+PASS: 75 unique cards; all dependencies present and acyclic; all 16 need IDs valid; queue/card status and fields consistent.
+Status: {'SPECIFIED_PENDING_GATES': 17, 'SPEC_REQUIRED': 58}
+Waves: {'A': 14, 'B': 20, 'C': 12, 'D': 11, 'E': 10, 'F': 8}
+Independent dependency roots (not READY): R001, R011, R014, R015, R046, R066
+No software test or deployment performed. Owner approval and readiness required.

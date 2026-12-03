@@ -1,0 +1,124 @@
+{
+  "id": "R005",
+  "phase": "A",
+  "module": "saved-jobs",
+  "need_ids": [
+    "N02",
+    "N05"
+  ],
+  "dependencies": [
+    "R002"
+  ],
+  "status": "SPECIFIED_PENDING_GATES",
+  "mode": "EXISTING_SIGNED_IN",
+  "outcome": "Save and reopen a specific listing privately",
+  "inputs": "Verified initiating user, canonical current job key J1, existing private bookmark; save/remove expected revision or idempotency key.",
+  "outputs": "Owner-only saved item; unique canonical key per owner, current/stale status and exact link.",
+  "algorithm_or_contract": "Inspect private_saved_jobs.py and existing manual bookmark schema; choose compatible addition, retain manually entered private jobs.",
+  "actions": [
+    "Inspect private_saved_jobs repository",
+    "add canonical-key bookmark semantics if missing while retaining manual bookmark type",
+    "Save/Unsave in detail and private Saved view with durable state and explicit retired status"
+  ],
+  "acceptance": [
+    "A saves current key J1 twice, sees exactly one saved item after reload, opens same job, removes it",
+    "B has no A bookmark"
+  ],
+  "negative_acceptance": [
+    "No private link becomes public",
+    "stale listing shows unavailable",
+    "duplicate request idempotent and cross-account denied"
+  ],
+  "fixtures": [
+    "A saves current key J1 twice, sees exactly one saved item after reload, opens same job, removes it",
+    "B has no A bookmark",
+    "No private link becomes public",
+    "stale listing shows unavailable",
+    "duplicate request idempotent and cross-account denied"
+  ],
+  "source_candidates": [
+    "D3",
+    "D2",
+    "D5"
+  ],
+  "source_register": "../SOURCES.md",
+  "base_reference": "a338335e006bc0f2f3c0e7db90ab6cc2b1d8cbac",
+  "writable_paths_proposed": [
+    "smartploy/private_saved_jobs.py",
+    "smartploy/api.py",
+    "migrations/<assigned>_canonical_bookmark.sql",
+    "tests/test_private_saved_jobs.py",
+    "web/src/App.tsx",
+    "web/src/SearchResultsPanel.tsx",
+    "web/src/JobDetailPane.tsx",
+    "web/src/api.ts",
+    "web/src/types.ts",
+    "web/browser-tests/onboarding.e2e.ts",
+    "docs/roadmap-2027/evidence/R005/**",
+    "docs/skills/receipts/<run-specific>.json"
+  ],
+  "shared_leases_required": [
+    "api-contract",
+    "app-shell-design",
+    "database-migrations"
+  ],
+  "forbidden": [
+    "Unapproved routes, modules, dependencies, schemas, services, auth or deployment edits; queue/self-approval edits.",
+    "Dormant/fake controls, fake evidence, unrelated features, unapproved publication or external submission.",
+    "Preserve existing manual private URLs and provenance; no public bookmark or automatic application."
+  ],
+  "exclusions": "Preserve existing manual private URLs and provenance; no public bookmark or automatic application.",
+  "candidate_test_command": "pytest -q tests/test_private_saved_jobs.py; cd web && npm run test -- src/App.test.tsx src/SearchResultsPanel.test.tsx && npm run build",
+  "test_command_note": "Verify path names and exact commands on pinned current base. Semicolon separates test commands to execute individually with fail-fast; new test paths are proposed, not existing. Angle bracket placeholders resolved before READY. Full CI is mandatory.",
+  "ui": "DESIGN.md; real user action, loading/empty/error/success, keyboard, 320/390/768/1440 light/dark and zoom; only functioning controls.",
+  "run_budget": {
+    "size": "M",
+    "target": "One focused bounded run; S ~30-90 engineering min, M ~1-3 engineering hours, L split before claim or separately gated; CI/deploy/approval elapsed time excluded from estimates.",
+    "implementation": "<=60% capacity",
+    "test_release": ">=40% capacity"
+  },
+  "ordered_steps": [
+    {
+      "step": "0",
+      "action": "Coordinator preflight per RUNBOOK; prove one need, approved card, dependency evidence, latest pinned base/target and exclusive leases; refine missing gates."
+    },
+    {
+      "step": "1",
+      "action": "Inspect exact donor refs in SOURCES.md and current repository/siblings/compatible external code; execute actual skills/REA where applicable; write RED regression fixtures and record source/permission."
+    },
+    {
+      "step": "2",
+      "action": "Inspect private_saved_jobs repository"
+    },
+    {
+      "step": "3",
+      "action": "add canonical-key bookmark semantics if missing while retaining manual bookmark type"
+    },
+    {
+      "step": "4",
+      "action": "Save/Unsave in detail and private Saved view with durable state and explicit retired status"
+    },
+    {
+      "step": "T",
+      "action": "Run listed focused tests and all acceptance/negative fixtures with real PostgreSQL and/or built Chromium, responsive light/dark/accessibility, scoped privacy/performance and full existing CI per RUNBOOK."
+    },
+    {
+      "step": "D",
+      "action": "Direct technical review and exact-head GitHub/native/skills gates; merge approved SHA, exact-main CI, authorized serial production deployment, repeat same action on actual intended cohort and verify receipt/rollback."
+    },
+    {
+      "step": "E",
+      "action": "Write evidence/R005/record.md using template; record actual stage, provenance, skill outputs, test results, SHA/live route/limitations, release leases and stop. No unrelated feature."
+    }
+  ],
+  "release_target": "Existing authorized https://smartploy.komplyint.fi/; exact qualified main SHA via OVH production deploy; named pilot or owner cohort per mode. Actual access reverified before READY.",
+  "release_gate": "Existing authenticated production cohort, preserve V4 and prior live user actions.",
+  "readiness_missing": [
+    "Owner approval of roadmap and scoped card; freeze latest main, card hash, actual prior LIVE_VERIFIED/accepted cohort evidence, lease and integration owner.",
+    "Reconcile exact source, donor license/commit/function, actual applicable skill/REA, existing PR overlap and test environment; assign exact migration number and new file names if needed.",
+    "Confirm current production target, exact permissions, rollback and live test accounts/fixtures; no private test data."
+  ],
+  "handoff": "evidence/R005/record.md; commit provenance, tests, live result or blocker, rollback, next READY dependency; do not mark deployed unless verified.",
+  "spec_version": "0.1.0",
+  "evidence_state": "NOT_RUN"
+}

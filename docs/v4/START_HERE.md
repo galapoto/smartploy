@@ -4,6 +4,10 @@ Binding contract: [SMARTPLOY_V4_PRODUCTION_FIRST_CONTRACT.md](SMARTPLOY_V4_PRODU
 
 **Dated execution board:** [EXECUTION_SCHEDULE_20261107.md](EXECUTION_SCHEDULE_20261107.md) tracks immediate next actions, 7–14 November target windows, six role-based lanes, PR/CI baselines, mandatory live-user evidence and release holds. This is a scheduling record, not proof of deployment or an automated background worker.
 
+## Approved 2027–2030 extension
+
+Read [owner approval](../ROADMAP_2027_APPROVAL.md), [PLAN.md](../roadmap-2027/PLAN.md), the [dependency queue](../roadmap-2027/queue/index.json) and exactly one scoped run card before starting new roadmap work. Preserve V4 AutoApply as the primary integrated path in parallel; the initial snapshot queue states require coordinator qualification before dispatch.
+
 ## Day-zero work (in dependency order)
 
 1. Reconcile exact main, integration, deployed UI and API; do not pretend the main branch is production.

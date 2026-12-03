@@ -1,0 +1,123 @@
+{
+  "id": "R034",
+  "phase": "C",
+  "module": "native-jobs",
+  "need_ids": [
+    "N10",
+    "N03",
+    "N02"
+  ],
+  "dependencies": [
+    "R033",
+    "R003",
+    "R006"
+  ],
+  "status": "SPEC_REQUIRED",
+  "mode": "VERIFIED_EMPLOYER_PILOT",
+  "outcome": "Publish, edit and close a native job as a verified employer",
+  "inputs": "Company ID/authorized poster, job title/description/location/type/work mode/pay nullable/period/currency/deadline, HTTPS apply link, revision.",
+  "outputs": "Native listing ID/version/status, public/member projection, exact search and close.",
+  "algorithm_or_contract": "Native source type distinct; reuse current eligibility/expiry filters, never publish without verified owner.",
+  "actions": [
+    "Create native job draft with title/location/work mode/type/description/pay if stated, deadline and authorized external apply link",
+    "validate poster role and explicit publish",
+    "integrate bounded Jobs search + report/close and source attribution"
+  ],
+  "acceptance": [
+    "Org A publishes J1, candidate finds it marked native with true pay/unknown, edit revision, close removes open listing and existing saved view shows closed"
+  ],
+  "negative_acceptance": [
+    "Nonmember or revoked role 403, unsafe link, expired job, duplicate publish, fake verification rejected"
+  ],
+  "fixtures": [
+    "Org A publishes J1, candidate finds it marked native with true pay/unknown, edit revision, close removes open listing and existing saved view shows closed",
+    "Nonmember or revoked role 403, unsafe link, expired job, duplicate publish, fake verification rejected"
+  ],
+  "source_candidates": [
+    "D2",
+    "D5",
+    "D7"
+  ],
+  "source_register": "../SOURCES.md",
+  "base_reference": "a338335e006bc0f2f3c0e7db90ab6cc2b1d8cbac",
+  "writable_paths_proposed": [
+    "smartploy/native_jobs.py",
+    "smartploy/companies.py",
+    "smartploy/api.py",
+    "smartploy/storage.py",
+    "migrations/<assigned>_native_jobs.sql",
+    "tests/test_native_jobs.py",
+    "web/src/CompanyJobs.tsx",
+    "web/src/JobDetailPane.tsx",
+    "web/src/SearchResultsPanel.tsx",
+    "web/src/api.ts",
+    "web/src/types.ts",
+    "docs/roadmap-2027/evidence/R034/**",
+    "docs/skills/receipts/<run-specific>.json"
+  ],
+  "shared_leases_required": [
+    "api-contract",
+    "database-migrations"
+  ],
+  "forbidden": [
+    "Unapproved routes, modules, dependencies, schemas, services, auth or deployment edits; queue/self-approval edits.",
+    "Dormant/fake controls, fake evidence, unrelated features, unapproved publication or external submission.",
+    "External apply link only where authorized, native application packet separate; do not mark posting as guaranteed vacancy."
+  ],
+  "exclusions": "External apply link only where authorized, native application packet separate; do not mark posting as guaranteed vacancy.",
+  "candidate_test_command": "pytest -q tests/test_native_jobs.py tests/test_storage_postgres.py; cd web && npm run test && npm run build",
+  "test_command_note": "Verify path names and exact commands on pinned current base. Semicolon separates test commands to execute individually with fail-fast; new test paths are proposed, not existing. Angle bracket placeholders resolved before READY. Full CI is mandatory.",
+  "ui": "DESIGN.md; real user action, loading/empty/error/success, keyboard, 320/390/768/1440 light/dark and zoom; only functioning controls.",
+  "run_budget": {
+    "size": "M",
+    "target": "One focused bounded run; S ~30-90 engineering min, M ~1-3 engineering hours, L split before claim or separately gated; CI/deploy/approval elapsed time excluded from estimates.",
+    "implementation": "<=60% capacity",
+    "test_release": ">=40% capacity"
+  },
+  "ordered_steps": [
+    {
+      "step": "0",
+      "action": "Coordinator preflight per RUNBOOK; prove one need, approved card, dependency evidence, latest pinned base/target and exclusive leases; refine missing gates."
+    },
+    {
+      "step": "1",
+      "action": "Inspect exact donor refs in SOURCES.md and current repository/siblings/compatible external code; execute actual skills/REA where applicable; write RED regression fixtures and record source/permission."
+    },
+    {
+      "step": "2",
+      "action": "Create native job draft with title/location/work mode/type/description/pay if stated, deadline and authorized external apply link"
+    },
+    {
+      "step": "3",
+      "action": "validate poster role and explicit publish"
+    },
+    {
+      "step": "4",
+      "action": "integrate bounded Jobs search + report/close and source attribution"
+    },
+    {
+      "step": "T",
+      "action": "Run listed focused tests and all acceptance/negative fixtures with real PostgreSQL and/or built Chromium, responsive light/dark/accessibility, scoped privacy/performance and full existing CI per RUNBOOK."
+    },
+    {
+      "step": "D",
+      "action": "Direct technical review and exact-head GitHub/native/skills gates; merge approved SHA, exact-main CI, authorized serial production deployment, repeat same action on actual intended cohort and verify receipt/rollback."
+    },
+    {
+      "step": "E",
+      "action": "Write evidence/R034/record.md using template; record actual stage, provenance, skill outputs, test results, SHA/live route/limitations, release leases and stop. No unrelated feature."
+    }
+  ],
+  "release_target": "Existing authorized https://smartploy.komplyint.fi/; exact qualified main SHA via OVH production deploy; named pilot or owner cohort per mode. Actual access reverified before READY.",
+  "release_gate": "Named verified employer and approved limited roles/cohort, lawful data basis, consent/retention, exact candidate/company ACL, abuse reporting/operations; no unapproved external action.",
+  "readiness_missing": [
+    "Owner approval of roadmap and scoped card; freeze latest main, card hash, actual prior LIVE_VERIFIED/accepted cohort evidence, lease and integration owner.",
+    "Reconcile exact source, donor license/commit/function, actual applicable skill/REA, existing PR overlap and test environment; assign exact migration number and new file names if needed.",
+    "Confirm current production target, exact permissions, rollback and live test accounts/fixtures; no private test data.",
+    "Resolve contract, path/command names, inputs/outputs, risk approvals and reproducible positive/negative fixtures; split L or multi-action outcomes before promoting to READY.",
+    "Named moderator/operator coverage and approved scope, privacy/legal review, retention, notice/action/appeal, actual cohort and user consent; no public exposure otherwise."
+  ],
+  "handoff": "evidence/R034/record.md; commit provenance, tests, live result or blocker, rollback, next READY dependency; do not mark deployed unless verified.",
+  "spec_version": "0.1.0",
+  "evidence_state": "NOT_RUN"
+}
