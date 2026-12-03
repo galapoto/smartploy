@@ -1,0 +1,124 @@
+{
+  "id": "R035",
+  "phase": "C",
+  "module": "native-apply",
+  "need_ids": [
+    "N04",
+    "N10",
+    "N14"
+  ],
+  "dependencies": [
+    "R034"
+  ],
+  "status": "SPEC_REQUIRED",
+  "mode": "VERIFIED_EMPLOYER_PILOT",
+  "outcome": "Candidate explicitly sends a reviewed current application packet to a verified company's in-app hiring inbox",
+  "inputs": "Exact native job/version, authorized company, candidate-selected current document hashes/fields, explicit review and idempotency token.",
+  "outputs": "Owner-scoped in-app received reference, employer inbox entry, candidate withdrawal state.",
+  "algorithm_or_contract": "Transactional receive; role and consent at commit; no external ATS claim, minimal shared data.",
+  "actions": [
+    "Freeze native consent/packet contract and lawful data basis",
+    "reuse exact documents and existing application state",
+    "candidate previews exact employer/job/fields then explicit send, durable idempotency receipt, employer owner inbox and candidate withdraw per policy"
+  ],
+  "acceptance": [
+    "A chooses CV/letter revision for org J1, consents once, org authorized owner sees exact packet and candidate sees native received reference",
+    "duplicate request yields same receipt"
+  ],
+  "negative_acceptance": [
+    "Wrong org/revoked role/stale/closed job/unapproved fields/withdrawn permission denied",
+    "no auto sending or shared CV"
+  ],
+  "fixtures": [
+    "A chooses CV/letter revision for org J1, consents once, org authorized owner sees exact packet and candidate sees native received reference",
+    "duplicate request yields same receipt",
+    "Wrong org/revoked role/stale/closed job/unapproved fields/withdrawn permission denied",
+    "no auto sending or shared CV"
+  ],
+  "source_candidates": [
+    "D4",
+    "D5"
+  ],
+  "source_register": "../SOURCES.md",
+  "base_reference": "a338335e006bc0f2f3c0e7db90ab6cc2b1d8cbac",
+  "writable_paths_proposed": [
+    "smartploy/native_applications.py",
+    "smartploy/application_workspace.py",
+    "smartploy/api.py",
+    "smartploy/account_erasure.py",
+    "migrations/<assigned>_native_applications.sql",
+    "tests/test_native_applications.py",
+    "web/src/NativeApply.tsx",
+    "web/src/EmployerInbox.tsx",
+    "web/src/api.ts",
+    "web/src/types.ts",
+    "docs/roadmap-2027/evidence/R035/**",
+    "docs/skills/receipts/<run-specific>.json"
+  ],
+  "shared_leases_required": [
+    "api-contract",
+    "data-lifecycle",
+    "database-migrations"
+  ],
+  "forbidden": [
+    "Unapproved routes, modules, dependencies, schemas, services, auth or deployment edits; queue/self-approval edits.",
+    "Dormant/fake controls, fake evidence, unrelated features, unapproved publication or external submission.",
+    "Distinct in-app receipt, not external ATS confirmation; legal/retention, employer authorization and full two-account role tests before real pilot; split if necessary."
+  ],
+  "exclusions": "Distinct in-app receipt, not external ATS confirmation; legal/retention, employer authorization and full two-account role tests before real pilot; split if necessary.",
+  "candidate_test_command": "pytest -q tests/test_native_applications.py tests/test_autoapply_e2e_contract.py tests/test_account_erasure_postgres.py; cd web && npm run test && npm run build",
+  "test_command_note": "Verify path names and exact commands on pinned current base. Semicolon separates test commands to execute individually with fail-fast; new test paths are proposed, not existing. Angle bracket placeholders resolved before READY. Full CI is mandatory.",
+  "ui": "DESIGN.md; real user action, loading/empty/error/success, keyboard, 320/390/768/1440 light/dark and zoom; only functioning controls.",
+  "run_budget": {
+    "size": "L",
+    "target": "One focused bounded run; S ~30-90 engineering min, M ~1-3 engineering hours, L split before claim or separately gated; CI/deploy/approval elapsed time excluded from estimates.",
+    "implementation": "<=60% capacity",
+    "test_release": ">=40% capacity"
+  },
+  "ordered_steps": [
+    {
+      "step": "0",
+      "action": "Coordinator preflight per RUNBOOK; prove one need, approved card, dependency evidence, latest pinned base/target and exclusive leases; refine missing gates."
+    },
+    {
+      "step": "1",
+      "action": "Inspect exact donor refs in SOURCES.md and current repository/siblings/compatible external code; execute actual skills/REA where applicable; write RED regression fixtures and record source/permission."
+    },
+    {
+      "step": "2",
+      "action": "Freeze native consent/packet contract and lawful data basis"
+    },
+    {
+      "step": "3",
+      "action": "reuse exact documents and existing application state"
+    },
+    {
+      "step": "4",
+      "action": "candidate previews exact employer/job/fields then explicit send, durable idempotency receipt, employer owner inbox and candidate withdraw per policy"
+    },
+    {
+      "step": "T",
+      "action": "Run listed focused tests and all acceptance/negative fixtures with real PostgreSQL and/or built Chromium, responsive light/dark/accessibility, scoped privacy/performance and full existing CI per RUNBOOK."
+    },
+    {
+      "step": "D",
+      "action": "Direct technical review and exact-head GitHub/native/skills gates; merge approved SHA, exact-main CI, authorized serial production deployment, repeat same action on actual intended cohort and verify receipt/rollback."
+    },
+    {
+      "step": "E",
+      "action": "Write evidence/R035/record.md using template; record actual stage, provenance, skill outputs, test results, SHA/live route/limitations, release leases and stop. No unrelated feature."
+    }
+  ],
+  "release_target": "Existing authorized https://smartploy.komplyint.fi/; exact qualified main SHA via OVH production deploy; named pilot or owner cohort per mode. Actual access reverified before READY.",
+  "release_gate": "Named verified employer and approved limited roles/cohort, lawful data basis, consent/retention, exact candidate/company ACL, abuse reporting/operations; no unapproved external action.",
+  "readiness_missing": [
+    "Owner approval of roadmap and scoped card; freeze latest main, card hash, actual prior LIVE_VERIFIED/accepted cohort evidence, lease and integration owner.",
+    "Reconcile exact source, donor license/commit/function, actual applicable skill/REA, existing PR overlap and test environment; assign exact migration number and new file names if needed.",
+    "Confirm current production target, exact permissions, rollback and live test accounts/fixtures; no private test data.",
+    "Resolve contract, path/command names, inputs/outputs, risk approvals and reproducible positive/negative fixtures; split L or multi-action outcomes before promoting to READY.",
+    "Named moderator/operator coverage and approved scope, privacy/legal review, retention, notice/action/appeal, actual cohort and user consent; no public exposure otherwise."
+  ],
+  "handoff": "evidence/R035/record.md; commit provenance, tests, live result or blocker, rollback, next READY dependency; do not mark deployed unless verified.",
+  "spec_version": "0.1.0",
+  "evidence_state": "NOT_RUN"
+}

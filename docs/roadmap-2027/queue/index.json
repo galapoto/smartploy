@@ -1,0 +1,1663 @@
+{
+  "spec_version": "0.1.0",
+  "state": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "inspected_main": "a338335e006bc0f2f3c0e7db90ab6cc2b1d8cbac",
+  "method_source": "galapoto/komplasku@fc10a1f039b13e0ce039f05c5634b65b5dd88ff6",
+  "dispatch_policy": "Only coordinator-certified READY with approved card hash, pinned current main, dependencies, leases, actual skills/reuse/permissions and release target. No automated dispatcher. Shared deployment serialized. Phase numbers do not imply dependencies.",
+  "tasks": [
+    {
+      "id": "R001",
+      "phase": "A",
+      "module": "design-shell",
+      "need_ids": [
+        "N01",
+        "N16"
+      ],
+      "dependencies": [],
+      "mode": "EXISTING_SIGNED_IN",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Open a coherent white-first workspace and retain the user's chosen dark theme",
+      "shared_leases_required": [
+        "app-shell-design"
+      ],
+      "card": "runs/R001.json",
+      "evidence": "evidence/R001/record.md"
+    },
+    {
+      "id": "R002",
+      "phase": "A",
+      "module": "jobs-browser",
+      "need_ids": [
+        "N01",
+        "N02",
+        "N04"
+      ],
+      "dependencies": [
+        "R001"
+      ],
+      "mode": "EXISTING_SIGNED_IN",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Browse and inspect a real job without losing the results list",
+      "shared_leases_required": [
+        "api-contract",
+        "app-shell-design"
+      ],
+      "card": "runs/R002.json",
+      "evidence": "evidence/R002/record.md"
+    },
+    {
+      "id": "R003",
+      "phase": "A",
+      "module": "jobs-query",
+      "need_ids": [
+        "N01",
+        "N02"
+      ],
+      "dependencies": [
+        "R002"
+      ],
+      "mode": "EXISTING_SIGNED_IN",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Search all current general vacancies with bounded server-side pages",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R003.json",
+      "evidence": "evidence/R003/record.md"
+    },
+    {
+      "id": "R004",
+      "phase": "A",
+      "module": "jobs-query",
+      "need_ids": [
+        "N01",
+        "N02",
+        "N11"
+      ],
+      "dependencies": [
+        "R003"
+      ],
+      "mode": "EXISTING_SIGNED_IN",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Receive paged personalized matches without blocking Home",
+      "shared_leases_required": [
+        "api-contract",
+        "app-shell-design"
+      ],
+      "card": "runs/R004.json",
+      "evidence": "evidence/R004/record.md"
+    },
+    {
+      "id": "R005",
+      "phase": "A",
+      "module": "saved-jobs",
+      "need_ids": [
+        "N02",
+        "N05"
+      ],
+      "dependencies": [
+        "R002"
+      ],
+      "mode": "EXISTING_SIGNED_IN",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Save and reopen a specific listing privately",
+      "shared_leases_required": [
+        "api-contract",
+        "app-shell-design",
+        "database-migrations"
+      ],
+      "card": "runs/R005.json",
+      "evidence": "evidence/R005/record.md"
+    },
+    {
+      "id": "R006",
+      "phase": "A",
+      "module": "job-trust",
+      "need_ids": [
+        "N02",
+        "N03"
+      ],
+      "dependencies": [
+        "R003"
+      ],
+      "mode": "EXISTING_SIGNED_IN",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Recognize duplicates, old ads and current source observations",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R006.json",
+      "evidence": "evidence/R006/record.md"
+    },
+    {
+      "id": "R007",
+      "phase": "A",
+      "module": "job-filters",
+      "need_ids": [
+        "N02",
+        "N03"
+      ],
+      "dependencies": [
+        "R003",
+        "R006"
+      ],
+      "mode": "EXISTING_SIGNED_IN",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Find jobs meeting explicit pay and working-arrangement requirements",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R007.json",
+      "evidence": "evidence/R007/record.md"
+    },
+    {
+      "id": "R008",
+      "phase": "A",
+      "module": "job-filters",
+      "need_ids": [
+        "N02",
+        "N03"
+      ],
+      "dependencies": [
+        "R004",
+        "R006"
+      ],
+      "mode": "EXISTING_SIGNED_IN",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Hide unwanted employers or repeated postings and undo",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R008.json",
+      "evidence": "evidence/R008/record.md"
+    },
+    {
+      "id": "R009",
+      "phase": "A",
+      "module": "job-alerts",
+      "need_ids": [
+        "N02",
+        "N05"
+      ],
+      "dependencies": [
+        "R004",
+        "R008"
+      ],
+      "mode": "EXISTING_SIGNED_IN",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Save a query and receive an in-app alert for newly matching real openings",
+      "shared_leases_required": [
+        "api-contract",
+        "app-shell-design",
+        "database-migrations",
+        "worker-schedule"
+      ],
+      "card": "runs/R009.json",
+      "evidence": "evidence/R009/record.md"
+    },
+    {
+      "id": "R010",
+      "phase": "A",
+      "module": "performance",
+      "need_ids": [
+        "N01",
+        "N02"
+      ],
+      "dependencies": [
+        "R002",
+        "R003",
+        "R004"
+      ],
+      "mode": "EXISTING_SIGNED_IN",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Open Home and navigate to Jobs/Applications promptly even with stalled discovery/AI",
+      "shared_leases_required": [
+        "api-contract",
+        "app-shell-design"
+      ],
+      "card": "runs/R010.json",
+      "evidence": "evidence/R010/record.md"
+    },
+    {
+      "id": "R011",
+      "phase": "A",
+      "module": "autoapply-extension",
+      "need_ids": [
+        "N04",
+        "N05",
+        "N14"
+      ],
+      "dependencies": [],
+      "mode": "AUTHORIZED_REAL_FORM_REVIEW",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Complete one approved real supported employer form to review using Chrome companion",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R011.json",
+      "evidence": "evidence/R011/record.md"
+    },
+    {
+      "id": "R012",
+      "phase": "A",
+      "module": "autoapply-playwright",
+      "need_ids": [
+        "N04",
+        "N14"
+      ],
+      "dependencies": [
+        "R011"
+      ],
+      "mode": "AUTHORIZED_REAL_FORM_REVIEW",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Complete the same review-ready case via existing visible Playwright executor",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R012.json",
+      "evidence": "evidence/R012/record.md"
+    },
+    {
+      "id": "R013",
+      "phase": "A",
+      "module": "application-receipt",
+      "need_ids": [
+        "N04",
+        "N05",
+        "N14"
+      ],
+      "dependencies": [
+        "R011"
+      ],
+      "mode": "LIVE_GATED",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Reconcile an independently authorized actual employer submission without duplicate sends",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R013.json",
+      "evidence": "evidence/R013/record.md"
+    },
+    {
+      "id": "R014",
+      "phase": "A",
+      "module": "application-tracker",
+      "need_ids": [
+        "N05",
+        "N04"
+      ],
+      "dependencies": [],
+      "mode": "EXISTING_SIGNED_IN",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "See real application status and create a private follow-up reminder",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R014.json",
+      "evidence": "evidence/R014/record.md"
+    },
+    {
+      "id": "R015",
+      "phase": "B",
+      "module": "social-profile",
+      "need_ids": [
+        "N06",
+        "N14"
+      ],
+      "dependencies": [],
+      "mode": "OWNER_PRIVATE",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Create and edit a separate professional identity and preview it privately",
+      "shared_leases_required": [
+        "api-contract",
+        "app-shell-design",
+        "data-lifecycle",
+        "database-migrations"
+      ],
+      "card": "runs/R015.json",
+      "evidence": "evidence/R015/record.md"
+    },
+    {
+      "id": "R016",
+      "phase": "B",
+      "module": "social-trust",
+      "need_ids": [
+        "N06",
+        "N14"
+      ],
+      "dependencies": [
+        "R015"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Deliberately publish profile to signed-in pilot members, withdraw it and report/block abuse",
+      "shared_leases_required": [
+        "api-contract",
+        "data-lifecycle",
+        "database-migrations"
+      ],
+      "card": "runs/R016.json",
+      "evidence": "evidence/R016/record.md"
+    },
+    {
+      "id": "R017",
+      "phase": "B",
+      "module": "portfolio",
+      "need_ids": [
+        "N06",
+        "N12",
+        "N14"
+      ],
+      "dependencies": [
+        "R016"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Publish one real project as professional evidence without sharing private applicant data",
+      "shared_leases_required": [
+        "api-contract",
+        "data-lifecycle",
+        "database-migrations"
+      ],
+      "card": "runs/R017.json",
+      "evidence": "evidence/R017/record.md"
+    },
+    {
+      "id": "R018",
+      "phase": "B",
+      "module": "people-discovery",
+      "need_ids": [
+        "N06",
+        "N08",
+        "N14"
+      ],
+      "dependencies": [
+        "R016"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPECIFIED_PENDING_GATES",
+      "outcome": "Find opted-in professionals by handle/name and open their profile",
+      "shared_leases_required": [
+        "api-contract",
+        "app-shell-design",
+        "database-migrations"
+      ],
+      "card": "runs/R018.json",
+      "evidence": "evidence/R018/record.md"
+    },
+    {
+      "id": "R019",
+      "phase": "B",
+      "module": "social-graph",
+      "need_ids": [
+        "N08",
+        "N14"
+      ],
+      "dependencies": [
+        "R016"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Follow or unfollow a consenting visible professional",
+      "shared_leases_required": [
+        "api-contract",
+        "data-lifecycle",
+        "database-migrations"
+      ],
+      "card": "runs/R019.json",
+      "evidence": "evidence/R019/record.md"
+    },
+    {
+      "id": "R020",
+      "phase": "B",
+      "module": "posts",
+      "need_ids": [
+        "N07",
+        "N06",
+        "N14"
+      ],
+      "dependencies": [
+        "R016"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Create, publish, edit and delete an actual professional text update",
+      "shared_leases_required": [
+        "api-contract",
+        "data-lifecycle",
+        "database-migrations"
+      ],
+      "card": "runs/R020.json",
+      "evidence": "evidence/R020/record.md"
+    },
+    {
+      "id": "R021",
+      "phase": "B",
+      "module": "feed",
+      "need_ids": [
+        "N07",
+        "N08",
+        "N01"
+      ],
+      "dependencies": [
+        "R019",
+        "R020"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Read a paginated chronological feed of followed members",
+      "shared_leases_required": [
+        "api-contract",
+        "app-shell-design",
+        "database-migrations"
+      ],
+      "card": "runs/R021.json",
+      "evidence": "evidence/R021/record.md"
+    },
+    {
+      "id": "R022",
+      "phase": "B",
+      "module": "reactions",
+      "need_ids": [
+        "N07",
+        "N08"
+      ],
+      "dependencies": [
+        "R021"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Appreciate or undo appreciation of a visible post",
+      "shared_leases_required": [
+        "api-contract",
+        "data-lifecycle",
+        "database-migrations"
+      ],
+      "card": "runs/R022.json",
+      "evidence": "evidence/R022/record.md"
+    },
+    {
+      "id": "R023",
+      "phase": "B",
+      "module": "comments",
+      "need_ids": [
+        "N07",
+        "N08",
+        "N14"
+      ],
+      "dependencies": [
+        "R021"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Hold a useful moderated discussion on a post",
+      "shared_leases_required": [
+        "api-contract",
+        "data-lifecycle",
+        "database-migrations"
+      ],
+      "card": "runs/R023.json",
+      "evidence": "evidence/R023/record.md"
+    },
+    {
+      "id": "R024",
+      "phase": "B",
+      "module": "post-bookmarks",
+      "need_ids": [
+        "N07",
+        "N12"
+      ],
+      "dependencies": [
+        "R021"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Privately bookmark and revisit useful professional content",
+      "shared_leases_required": [
+        "api-contract",
+        "data-lifecycle",
+        "database-migrations"
+      ],
+      "card": "runs/R024.json",
+      "evidence": "evidence/R024/record.md"
+    },
+    {
+      "id": "R025",
+      "phase": "B",
+      "module": "messages",
+      "need_ids": [
+        "N09",
+        "N08",
+        "N14"
+      ],
+      "dependencies": [
+        "R019",
+        "R016"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Exchange real private messages with a mutual connection and report/block abuse",
+      "shared_leases_required": [
+        "api-contract",
+        "app-shell-design",
+        "data-lifecycle",
+        "database-migrations"
+      ],
+      "card": "runs/R025.json",
+      "evidence": "evidence/R025/record.md"
+    },
+    {
+      "id": "R026",
+      "phase": "B",
+      "module": "notifications",
+      "need_ids": [
+        "N09",
+        "N08",
+        "N05"
+      ],
+      "dependencies": [
+        "R025"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Know about actual incoming private messages without repeated refresh",
+      "shared_leases_required": [
+        "api-contract",
+        "app-shell-design",
+        "data-lifecycle",
+        "database-migrations"
+      ],
+      "card": "runs/R026.json",
+      "evidence": "evidence/R026/record.md"
+    },
+    {
+      "id": "R027",
+      "phase": "B",
+      "module": "feed-controls",
+      "need_ids": [
+        "N07",
+        "N14"
+      ],
+      "dependencies": [
+        "R021"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Hide an unwanted post or mute an author and restore it",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R027.json",
+      "evidence": "evidence/R027/record.md"
+    },
+    {
+      "id": "R028",
+      "phase": "B",
+      "module": "topics",
+      "need_ids": [
+        "N07",
+        "N12"
+      ],
+      "dependencies": [
+        "R021",
+        "R027"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Follow a professional topic and browse relevant posts",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R028.json",
+      "evidence": "evidence/R028/record.md"
+    },
+    {
+      "id": "R029",
+      "phase": "B",
+      "module": "profile-media",
+      "need_ids": [
+        "N06",
+        "N01",
+        "N14"
+      ],
+      "dependencies": [
+        "R016"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Choose a professional avatar and remove it",
+      "shared_leases_required": [
+        "api-contract",
+        "data-lifecycle",
+        "database-migrations"
+      ],
+      "card": "runs/R029.json",
+      "evidence": "evidence/R029/record.md"
+    },
+    {
+      "id": "R030",
+      "phase": "B",
+      "module": "portfolio-media",
+      "need_ids": [
+        "N06",
+        "N12",
+        "N01"
+      ],
+      "dependencies": [
+        "R017",
+        "R029"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Attach a deliberately shared image to a portfolio project",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R030.json",
+      "evidence": "evidence/R030/record.md"
+    },
+    {
+      "id": "R031",
+      "phase": "B",
+      "module": "share-link",
+      "need_ids": [
+        "N07",
+        "N06",
+        "N08"
+      ],
+      "dependencies": [
+        "R020",
+        "R017"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Share a stable internal link to an intentionally visible post or project",
+      "shared_leases_required": [
+        "api-contract",
+        "app-shell-design"
+      ],
+      "card": "runs/R031.json",
+      "evidence": "evidence/R031/record.md"
+    },
+    {
+      "id": "R032",
+      "phase": "B",
+      "module": "network-home",
+      "need_ids": [
+        "N01",
+        "N07",
+        "N12"
+      ],
+      "dependencies": [
+        "R021",
+        "R001"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Open a real content-first professional Home while keeping Jobs and Apply accessible",
+      "shared_leases_required": [
+        "app-shell-design"
+      ],
+      "card": "runs/R032.json",
+      "evidence": "evidence/R032/record.md"
+    },
+    {
+      "id": "R033",
+      "phase": "C",
+      "module": "company-profile",
+      "need_ids": [
+        "N10",
+        "N03",
+        "N14"
+      ],
+      "dependencies": [
+        "R016"
+      ],
+      "mode": "VERIFIED_EMPLOYER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "A verified employer creates an editable company page with truthful verification status",
+      "shared_leases_required": [
+        "api-contract",
+        "data-lifecycle",
+        "database-migrations"
+      ],
+      "card": "runs/R033.json",
+      "evidence": "evidence/R033/record.md"
+    },
+    {
+      "id": "R034",
+      "phase": "C",
+      "module": "native-jobs",
+      "need_ids": [
+        "N10",
+        "N03",
+        "N02"
+      ],
+      "dependencies": [
+        "R033",
+        "R003",
+        "R006"
+      ],
+      "mode": "VERIFIED_EMPLOYER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Publish, edit and close a native job as a verified employer",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R034.json",
+      "evidence": "evidence/R034/record.md"
+    },
+    {
+      "id": "R035",
+      "phase": "C",
+      "module": "native-apply",
+      "need_ids": [
+        "N04",
+        "N10",
+        "N14"
+      ],
+      "dependencies": [
+        "R034"
+      ],
+      "mode": "VERIFIED_EMPLOYER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Candidate explicitly sends a reviewed current application packet to a verified company's in-app hiring inbox",
+      "shared_leases_required": [
+        "api-contract",
+        "data-lifecycle",
+        "database-migrations"
+      ],
+      "card": "runs/R035.json",
+      "evidence": "evidence/R035/record.md"
+    },
+    {
+      "id": "R036",
+      "phase": "C",
+      "module": "employer-status",
+      "need_ids": [
+        "N05",
+        "N10",
+        "N14"
+      ],
+      "dependencies": [
+        "R035"
+      ],
+      "mode": "VERIFIED_EMPLOYER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Employer records candidate-visible application status and candidate sees it accurately",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R036.json",
+      "evidence": "evidence/R036/record.md"
+    },
+    {
+      "id": "R037",
+      "phase": "C",
+      "module": "company-posts",
+      "need_ids": [
+        "N07",
+        "N10",
+        "N14"
+      ],
+      "dependencies": [
+        "R033",
+        "R020"
+      ],
+      "mode": "VERIFIED_EMPLOYER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "An authorized company publishes and withdraws a professional update",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R037.json",
+      "evidence": "evidence/R037/record.md"
+    },
+    {
+      "id": "R038",
+      "phase": "C",
+      "module": "company-follow",
+      "need_ids": [
+        "N07",
+        "N08",
+        "N10"
+      ],
+      "dependencies": [
+        "R037",
+        "R021"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Follow verified companies and see their updates in Following",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R038.json",
+      "evidence": "evidence/R038/record.md"
+    },
+    {
+      "id": "R039",
+      "phase": "C",
+      "module": "employer-roles",
+      "need_ids": [
+        "N10",
+        "N14"
+      ],
+      "dependencies": [
+        "R033",
+        "R035"
+      ],
+      "mode": "VERIFIED_EMPLOYER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Invite and revoke a named teammate's limited recruiting access",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R039.json",
+      "evidence": "evidence/R039/record.md"
+    },
+    {
+      "id": "R040",
+      "phase": "C",
+      "module": "contact-controls",
+      "need_ids": [
+        "N08",
+        "N09",
+        "N14"
+      ],
+      "dependencies": [
+        "R025",
+        "R033"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Control whether verified recruiters may request contact about work",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R040.json",
+      "evidence": "evidence/R040/record.md"
+    },
+    {
+      "id": "R041",
+      "phase": "C",
+      "module": "introductions",
+      "need_ids": [
+        "N08",
+        "N09",
+        "N10"
+      ],
+      "dependencies": [
+        "R019",
+        "R025"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Request a specific professional introduction or referral consensually",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R041.json",
+      "evidence": "evidence/R041/record.md"
+    },
+    {
+      "id": "R042",
+      "phase": "C",
+      "module": "interview-scheduling",
+      "need_ids": [
+        "N05",
+        "N10",
+        "N09"
+      ],
+      "dependencies": [
+        "R036"
+      ],
+      "mode": "VERIFIED_EMPLOYER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Agree an interview time in-app with an actual employer",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R042.json",
+      "evidence": "evidence/R042/record.md"
+    },
+    {
+      "id": "R043",
+      "phase": "C",
+      "module": "employer-organization",
+      "need_ids": [
+        "N10",
+        "N14"
+      ],
+      "dependencies": [
+        "R039",
+        "R036"
+      ],
+      "mode": "VERIFIED_EMPLOYER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Organize received applications manually by explicit workflow stage",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R043.json",
+      "evidence": "evidence/R043/record.md"
+    },
+    {
+      "id": "R044",
+      "phase": "C",
+      "module": "unified-search",
+      "need_ids": [
+        "N01",
+        "N02",
+        "N06",
+        "N07",
+        "N10"
+      ],
+      "dependencies": [
+        "R018",
+        "R021",
+        "R034"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Search jobs, visible people, companies and posts from one purposeful entry point",
+      "shared_leases_required": [
+        "api-contract",
+        "app-shell-design"
+      ],
+      "card": "runs/R044.json",
+      "evidence": "evidence/R044/record.md"
+    },
+    {
+      "id": "R045",
+      "phase": "D",
+      "module": "ai-profile",
+      "need_ids": [
+        "N06",
+        "N11",
+        "N14"
+      ],
+      "dependencies": [
+        "R017"
+      ],
+      "mode": "OWNER_PRIVATE",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Get an editable professional headline or project description suggestion from selected facts",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R045.json",
+      "evidence": "evidence/R045/record.md"
+    },
+    {
+      "id": "R046",
+      "phase": "D",
+      "module": "career-agent",
+      "need_ids": [
+        "N11",
+        "N12",
+        "N04"
+      ],
+      "dependencies": [],
+      "mode": "OWNER_PRIVATE",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Set a career goal and receive a factual actionable private plan",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R046.json",
+      "evidence": "evidence/R046/record.md"
+    },
+    {
+      "id": "R047",
+      "phase": "D",
+      "module": "career-digest",
+      "need_ids": [
+        "N11",
+        "N02",
+        "N12"
+      ],
+      "dependencies": [
+        "R046",
+        "R009"
+      ],
+      "mode": "OWNER_PRIVATE",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Receive an opt-in bounded digest of relevant new opportunities",
+      "shared_leases_required": [
+        "api-contract",
+        "worker-schedule"
+      ],
+      "card": "runs/R047.json",
+      "evidence": "evidence/R047/record.md"
+    },
+    {
+      "id": "R048",
+      "phase": "D",
+      "module": "ai-post-draft",
+      "need_ids": [
+        "N07",
+        "N11",
+        "N14"
+      ],
+      "dependencies": [
+        "R020",
+        "R045"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Draft a meaningful professional post with AI and retain full human publishing control",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R048.json",
+      "evidence": "evidence/R048/record.md"
+    },
+    {
+      "id": "R049",
+      "phase": "D",
+      "module": "match-explanation",
+      "need_ids": [
+        "N02",
+        "N11",
+        "N04"
+      ],
+      "dependencies": [
+        "R004"
+      ],
+      "mode": "OWNER_PRIVATE",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Understand why a job matches and which stated requirements remain unknown",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R049.json",
+      "evidence": "evidence/R049/record.md"
+    },
+    {
+      "id": "R050",
+      "phase": "D",
+      "module": "interview-prep",
+      "need_ids": [
+        "N11",
+        "N12"
+      ],
+      "dependencies": [
+        "R049"
+      ],
+      "mode": "OWNER_PRIVATE",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Practice one job-specific interview with feedback grounded in the posting and chosen facts",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R050.json",
+      "evidence": "evidence/R050/record.md"
+    },
+    {
+      "id": "R051",
+      "phase": "D",
+      "module": "learning",
+      "need_ids": [
+        "N12",
+        "N11"
+      ],
+      "dependencies": [
+        "R049"
+      ],
+      "mode": "OWNER_PRIVATE",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Discover and save a relevant learning resource for a stated skill gap",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R051.json",
+      "evidence": "evidence/R051/record.md"
+    },
+    {
+      "id": "R052",
+      "phase": "D",
+      "module": "evidence-verification",
+      "need_ids": [
+        "N06",
+        "N10",
+        "N14"
+      ],
+      "dependencies": [
+        "R017",
+        "R019"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Request a specific skill/project attestation and distinguish it from self-asserted claims",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R052.json",
+      "evidence": "evidence/R052/record.md"
+    },
+    {
+      "id": "R053",
+      "phase": "D",
+      "module": "feed-relevance",
+      "need_ids": [
+        "N07",
+        "N11",
+        "N14"
+      ],
+      "dependencies": [
+        "R028",
+        "R027",
+        "R021"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Choose an explained relevant feed while retaining chronological Following",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R053.json",
+      "evidence": "evidence/R053/record.md"
+    },
+    {
+      "id": "R054",
+      "phase": "D",
+      "module": "career-outcomes",
+      "need_ids": [
+        "N05",
+        "N11",
+        "N12",
+        "N15"
+      ],
+      "dependencies": [
+        "R014",
+        "R046"
+      ],
+      "mode": "OWNER_PRIVATE",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Review own career progress and choose next action from actual recorded outcomes",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R054.json",
+      "evidence": "evidence/R054/record.md"
+    },
+    {
+      "id": "R055",
+      "phase": "D",
+      "module": "data-rights",
+      "need_ids": [
+        "N14",
+        "N06",
+        "N09"
+      ],
+      "dependencies": [
+        "R025",
+        "R020"
+      ],
+      "mode": "OWNER_PRIVATE",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Request a usable export of own social data and see deletion controls",
+      "shared_leases_required": [
+        "api-contract",
+        "data-lifecycle"
+      ],
+      "card": "runs/R055.json",
+      "evidence": "evidence/R055/record.md"
+    },
+    {
+      "id": "R056",
+      "phase": "E",
+      "module": "employer-pilot-billing",
+      "need_ids": [
+        "N15",
+        "N10"
+      ],
+      "dependencies": [
+        "R036",
+        "R043"
+      ],
+      "mode": "VERIFIED_EMPLOYER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Employer requests a paid pilot plan and sees an actual service entitlement",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R056.json",
+      "evidence": "evidence/R056/record.md"
+    },
+    {
+      "id": "R057",
+      "phase": "E",
+      "module": "subscription",
+      "need_ids": [
+        "N15",
+        "N10"
+      ],
+      "dependencies": [
+        "R056"
+      ],
+      "mode": "LIVE_GATED",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Manage an approved employer subscription and cancellation with truthful billing state",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R057.json",
+      "evidence": "evidence/R057/record.md"
+    },
+    {
+      "id": "R058",
+      "phase": "E",
+      "module": "freelance-opportunities",
+      "need_ids": [
+        "N13",
+        "N02",
+        "N10"
+      ],
+      "dependencies": [
+        "R034",
+        "R033"
+      ],
+      "mode": "VERIFIED_EMPLOYER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Publish and discover a legitimate scoped freelance opportunity",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R058.json",
+      "evidence": "evidence/R058/record.md"
+    },
+    {
+      "id": "R059",
+      "phase": "E",
+      "module": "freelance-proposal",
+      "need_ids": [
+        "N13",
+        "N09",
+        "N14"
+      ],
+      "dependencies": [
+        "R058",
+        "R035"
+      ],
+      "mode": "VERIFIED_EMPLOYER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Send an explicit proposal for a freelance project and track response",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R059.json",
+      "evidence": "evidence/R059/record.md"
+    },
+    {
+      "id": "R060",
+      "phase": "E",
+      "module": "collaboration",
+      "need_ids": [
+        "N12",
+        "N13",
+        "N08"
+      ],
+      "dependencies": [
+        "R020",
+        "R025",
+        "R017"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Post a professional collaboration request and accept a genuine interested response",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R060.json",
+      "evidence": "evidence/R060/record.md"
+    },
+    {
+      "id": "R061",
+      "phase": "E",
+      "module": "groups",
+      "need_ids": [
+        "N07",
+        "N08",
+        "N12",
+        "N14"
+      ],
+      "dependencies": [
+        "R023",
+        "R026",
+        "R028"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Join a moderated professional community and participate in its real discussion",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R061.json",
+      "evidence": "evidence/R061/record.md"
+    },
+    {
+      "id": "R062",
+      "phase": "E",
+      "module": "events",
+      "need_ids": [
+        "N12",
+        "N08",
+        "N13"
+      ],
+      "dependencies": [
+        "R061",
+        "R026"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Create or RSVP to a real professional event in an authorized community",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R062.json",
+      "evidence": "evidence/R062/record.md"
+    },
+    {
+      "id": "R063",
+      "phase": "E",
+      "module": "articles",
+      "need_ids": [
+        "N07",
+        "N06",
+        "N12"
+      ],
+      "dependencies": [
+        "R020",
+        "R030"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Publish a structured professional article with reliable readable layout",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R063.json",
+      "evidence": "evidence/R063/record.md"
+    },
+    {
+      "id": "R064",
+      "phase": "E",
+      "module": "language",
+      "need_ids": [
+        "N16",
+        "N07",
+        "N02"
+      ],
+      "dependencies": [
+        "R044",
+        "R020"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Switch the supported professional interface between Finnish and English",
+      "shared_leases_required": [
+        "app-shell-design"
+      ],
+      "card": "runs/R064.json",
+      "evidence": "evidence/R064/record.md"
+    },
+    {
+      "id": "R065",
+      "phase": "F",
+      "module": "professional-video",
+      "need_ids": [
+        "N06",
+        "N07",
+        "N01",
+        "N14"
+      ],
+      "dependencies": [
+        "R074"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Share a bounded professional demo clip with accessible playback",
+      "shared_leases_required": [
+        "api-contract",
+        "database-migrations"
+      ],
+      "card": "runs/R065.json",
+      "evidence": "evidence/R065/record.md"
+    },
+    {
+      "id": "R066",
+      "phase": "F",
+      "module": "release-reliability",
+      "need_ids": [
+        "N01",
+        "N14"
+      ],
+      "dependencies": [],
+      "mode": "EXISTING_SIGNED_IN",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Complete an observable release without confusing silent backup or risking existing service",
+      "shared_leases_required": [
+        "production-release"
+      ],
+      "card": "runs/R066.json",
+      "evidence": "evidence/R066/record.md"
+    },
+    {
+      "id": "R067",
+      "phase": "F",
+      "module": "job-source-expansion",
+      "need_ids": [
+        "N02",
+        "N03"
+      ],
+      "dependencies": [
+        "R006",
+        "R003"
+      ],
+      "mode": "EXISTING_SIGNED_IN",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Find real new vacancies from one additional authorized source",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R067.json",
+      "evidence": "evidence/R067/record.md"
+    },
+    {
+      "id": "R068",
+      "phase": "F",
+      "module": "mobile-pwa",
+      "need_ids": [
+        "N01",
+        "N16"
+      ],
+      "dependencies": [
+        "R010"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Install a lightweight mobile web app and reopen the same functional route",
+      "shared_leases_required": [
+        "app-shell-design"
+      ],
+      "card": "runs/R068.json",
+      "evidence": "evidence/R068/record.md"
+    },
+    {
+      "id": "R069",
+      "phase": "F",
+      "module": "message-latency",
+      "need_ids": [
+        "N09",
+        "N01"
+      ],
+      "dependencies": [
+        "R025"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Receive new messages promptly without wasteful polling",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R069.json",
+      "evidence": "evidence/R069/record.md"
+    },
+    {
+      "id": "R070",
+      "phase": "F",
+      "module": "regional-expansion",
+      "need_ids": [
+        "N16",
+        "N02",
+        "N10"
+      ],
+      "dependencies": [
+        "R064",
+        "R067",
+        "R036"
+      ],
+      "mode": "VERIFIED_EMPLOYER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Complete one useful localized job discovery/application journey in a second approved market",
+      "shared_leases_required": [],
+      "card": "runs/R070.json",
+      "evidence": "evidence/R070/record.md"
+    },
+    {
+      "id": "R071",
+      "phase": "F",
+      "module": "employer-ai",
+      "need_ids": [
+        "N10",
+        "N11",
+        "N14"
+      ],
+      "dependencies": [
+        "R043",
+        "R052",
+        "R054"
+      ],
+      "mode": "LIVE_GATED",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Help authorized recruiter review factual applicant-provided evidence without automated hiring decisions",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R071.json",
+      "evidence": "evidence/R071/record.md"
+    },
+    {
+      "id": "R072",
+      "phase": "F",
+      "module": "scale",
+      "need_ids": [
+        "N01",
+        "N02",
+        "N07",
+        "N15"
+      ],
+      "dependencies": [
+        "R010",
+        "R021"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Keep useful job and feed navigation fast as genuine usage grows",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R072.json",
+      "evidence": "evidence/R072/record.md"
+    },
+    {
+      "id": "R073",
+      "phase": "E",
+      "module": "content-translation",
+      "need_ids": [
+        "N16",
+        "N07",
+        "N11"
+      ],
+      "dependencies": [
+        "R064",
+        "R020"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Read an explicitly requested labelled Finnish or English translation of a visible post",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R073.json",
+      "evidence": "evidence/R073/record.md"
+    },
+    {
+      "id": "R074",
+      "phase": "B",
+      "module": "post-images",
+      "need_ids": [
+        "N07",
+        "N06",
+        "N01"
+      ],
+      "dependencies": [
+        "R020",
+        "R029"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Publish a professional image with an existing text post and accessible description",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R074.json",
+      "evidence": "evidence/R074/record.md"
+    },
+    {
+      "id": "R075",
+      "phase": "B",
+      "module": "discussion-notifications",
+      "need_ids": [
+        "N07",
+        "N08",
+        "N09"
+      ],
+      "dependencies": [
+        "R023",
+        "R026"
+      ],
+      "mode": "MODERATED_MEMBER_PILOT",
+      "status": "SPEC_REQUIRED",
+      "outcome": "Receive a real in-app notification of a comment on own post",
+      "shared_leases_required": [
+        "api-contract"
+      ],
+      "card": "runs/R075.json",
+      "evidence": "evidence/R075/record.md"
+    }
+  ]
+}

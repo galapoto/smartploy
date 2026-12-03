@@ -1,0 +1,127 @@
+{
+  "id": "R009",
+  "phase": "A",
+  "module": "job-alerts",
+  "need_ids": [
+    "N02",
+    "N05"
+  ],
+  "dependencies": [
+    "R004",
+    "R008"
+  ],
+  "status": "SPECIFIED_PENDING_GATES",
+  "mode": "EXISTING_SIGNED_IN",
+  "outcome": "Save a query and receive an in-app alert for newly matching real openings",
+  "inputs": "Saved query revision, explicit enabled flag, synthetic worker new/old canonical keys, signed-in owner.",
+  "outputs": "One durable owner alert per new matching key/query, read/open and disable; truthful worker state.",
+  "algorithm_or_contract": "Use current worker task registry and cadence; per-account idempotency and no body in logs.",
+  "actions": [
+    "Persist explicit saved query and alert opt-in with revision",
+    "reuse worker scheduler for bounded owner-scoped new canonical matches, deduplicate alerts",
+    "show alerts list, open job, disable"
+  ],
+  "acceptance": [
+    "Saved search Data Engineer Finland finds new J2 once after worker cycle, old J1 not re-alerted",
+    "unsubscribe stops subsequent events"
+  ],
+  "negative_acceptance": [
+    "No email/push without later consent",
+    "stale/retired not alert",
+    "cross-account and retry dedupe"
+  ],
+  "fixtures": [
+    "Saved search Data Engineer Finland finds new J2 once after worker cycle, old J1 not re-alerted",
+    "unsubscribe stops subsequent events",
+    "No email/push without later consent",
+    "stale/retired not alert",
+    "cross-account and retry dedupe"
+  ],
+  "source_candidates": [
+    "D2",
+    "D9",
+    "D5"
+  ],
+  "source_register": "../SOURCES.md",
+  "base_reference": "a338335e006bc0f2f3c0e7db90ab6cc2b1d8cbac",
+  "writable_paths_proposed": [
+    "smartploy/search_preference_storage.py",
+    "smartploy/worker_schedule.py",
+    "smartploy/worker_runtime.py",
+    "smartploy/api.py",
+    "smartploy/job_alerts.py",
+    "migrations/<assigned>_job_alerts.sql",
+    "tests/test_job_alerts.py",
+    "web/src/JobAlerts.tsx",
+    "web/src/App.tsx",
+    "web/src/api.ts",
+    "web/src/types.ts",
+    "docs/roadmap-2027/evidence/R009/**",
+    "docs/skills/receipts/<run-specific>.json"
+  ],
+  "shared_leases_required": [
+    "api-contract",
+    "app-shell-design",
+    "database-migrations",
+    "worker-schedule"
+  ],
+  "forbidden": [
+    "Unapproved routes, modules, dependencies, schemas, services, auth or deployment edits; queue/self-approval edits.",
+    "Dormant/fake controls, fake evidence, unrelated features, unapproved publication or external submission.",
+    "In-app only; worker registration and real scheduled run verified; no speculative generic notification framework."
+  ],
+  "exclusions": "In-app only; worker registration and real scheduled run verified; no speculative generic notification framework.",
+  "candidate_test_command": "pytest -q tests/test_job_alerts.py; cd web && npm run test && npm run build",
+  "test_command_note": "Verify path names and exact commands on pinned current base. Semicolon separates test commands to execute individually with fail-fast; new test paths are proposed, not existing. Angle bracket placeholders resolved before READY. Full CI is mandatory.",
+  "ui": "DESIGN.md; real user action, loading/empty/error/success, keyboard, 320/390/768/1440 light/dark and zoom; only functioning controls.",
+  "run_budget": {
+    "size": "M",
+    "target": "One focused bounded run; S ~30-90 engineering min, M ~1-3 engineering hours, L split before claim or separately gated; CI/deploy/approval elapsed time excluded from estimates.",
+    "implementation": "<=60% capacity",
+    "test_release": ">=40% capacity"
+  },
+  "ordered_steps": [
+    {
+      "step": "0",
+      "action": "Coordinator preflight per RUNBOOK; prove one need, approved card, dependency evidence, latest pinned base/target and exclusive leases; refine missing gates."
+    },
+    {
+      "step": "1",
+      "action": "Inspect exact donor refs in SOURCES.md and current repository/siblings/compatible external code; execute actual skills/REA where applicable; write RED regression fixtures and record source/permission."
+    },
+    {
+      "step": "2",
+      "action": "Persist explicit saved query and alert opt-in with revision"
+    },
+    {
+      "step": "3",
+      "action": "reuse worker scheduler for bounded owner-scoped new canonical matches, deduplicate alerts"
+    },
+    {
+      "step": "4",
+      "action": "show alerts list, open job, disable"
+    },
+    {
+      "step": "T",
+      "action": "Run listed focused tests and all acceptance/negative fixtures with real PostgreSQL and/or built Chromium, responsive light/dark/accessibility, scoped privacy/performance and full existing CI per RUNBOOK."
+    },
+    {
+      "step": "D",
+      "action": "Direct technical review and exact-head GitHub/native/skills gates; merge approved SHA, exact-main CI, authorized serial production deployment, repeat same action on actual intended cohort and verify receipt/rollback."
+    },
+    {
+      "step": "E",
+      "action": "Write evidence/R009/record.md using template; record actual stage, provenance, skill outputs, test results, SHA/live route/limitations, release leases and stop. No unrelated feature."
+    }
+  ],
+  "release_target": "Existing authorized https://smartploy.komplyint.fi/; exact qualified main SHA via OVH production deploy; named pilot or owner cohort per mode. Actual access reverified before READY.",
+  "release_gate": "Existing authenticated production cohort, preserve V4 and prior live user actions.",
+  "readiness_missing": [
+    "Owner approval of roadmap and scoped card; freeze latest main, card hash, actual prior LIVE_VERIFIED/accepted cohort evidence, lease and integration owner.",
+    "Reconcile exact source, donor license/commit/function, actual applicable skill/REA, existing PR overlap and test environment; assign exact migration number and new file names if needed.",
+    "Confirm current production target, exact permissions, rollback and live test accounts/fixtures; no private test data."
+  ],
+  "handoff": "evidence/R009/record.md; commit provenance, tests, live result or blocker, rollback, next READY dependency; do not mark deployed unless verified.",
+  "spec_version": "0.1.0",
+  "evidence_state": "NOT_RUN"
+}

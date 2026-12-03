@@ -1,0 +1,124 @@
+{
+  "id": "R011",
+  "phase": "A",
+  "module": "autoapply-extension",
+  "need_ids": [
+    "N04",
+    "N05",
+    "N14"
+  ],
+  "dependencies": [],
+  "status": "SPECIFIED_PENDING_GATES",
+  "mode": "AUTHORIZED_REAL_FORM_REVIEW",
+  "outcome": "Complete one approved real supported employer form to review using Chrome companion",
+  "inputs": "One exact authorized supported live job, verified applicant, current CV/letter revision/hashes, approved ordinary answers, separate upload approval, test employer fixture.",
+  "outputs": "Observed real field values/required uploads/unknown prompt/pause and review-ready evidence; NOT submitted; safe manual fallback.",
+  "algorithm_or_contract": "D4 V4 2026-11-13 directive and original companion actions; select one exact real form with authority; fix smallest failure rather than new framework.",
+  "actions": [
+    "Reconcile V4 live/source and one owner-authorized exact vacancy",
+    "reuse profile answers, revisioned CV/letter, four exports and reviewed browser packet",
+    "inspect supported actual form, fill safe approved values and attach exact current PDFs/letter as applicable, prompt for changed/unknown question, pause and observe review-ready state",
+    "fix only first failed step and verify"
+  ],
+  "acceptance": [
+    "Synthetic real Chromium + actual authorized supported form: exact current CV/letter hashes, visible upload acknowledgment, approved ordinary answer, new question prompt, durable case after pause/resume",
+    "record no send"
+  ],
+  "negative_acceptance": [
+    "Wrong origin/job, stale packet, missing/changed or protected answer, CAPTCHA, unavailable upload stop",
+    "no blind retry or employer submission"
+  ],
+  "fixtures": [
+    "Synthetic real Chromium + actual authorized supported form: exact current CV/letter hashes, visible upload acknowledgment, approved ordinary answer, new question prompt, durable case after pause/resume",
+    "record no send",
+    "Wrong origin/job, stale packet, missing/changed or protected answer, CAPTCHA, unavailable upload stop",
+    "no blind retry or employer submission"
+  ],
+  "source_candidates": [
+    "D4",
+    "D5",
+    "D10"
+  ],
+  "source_register": "../SOURCES.md",
+  "base_reference": "a338335e006bc0f2f3c0e7db90ab6cc2b1d8cbac",
+  "writable_paths_proposed": [
+    "browser-companion/**",
+    "smartploy/browser_handoff.py",
+    "smartploy/application_workspace.py",
+    "smartploy/api.py",
+    "web/src/ApplicationStudio.tsx",
+    "web/src/ApplicationJourney.tsx",
+    "tests/test_autoapply_e2e_contract.py",
+    "tests/test_browser_*contract.py",
+    "web/browser-tests/*e2e.ts",
+    "docs/roadmap-2027/evidence/R011/**",
+    "docs/skills/receipts/<run-specific>.json"
+  ],
+  "shared_leases_required": [
+    "api-contract"
+  ],
+  "forbidden": [
+    "Unapproved routes, modules, dependencies, schemas, services, auth or deployment edits; queue/self-approval edits.",
+    "Dormant/fake controls, fake evidence, unrelated features, unapproved publication or external submission.",
+    "Exact real form-to-review is mandatory for FIELD_VALIDATED, independent final send never authorized by this card; use existing supported site/permissions and preserve V4."
+  ],
+  "exclusions": "Exact real form-to-review is mandatory for FIELD_VALIDATED, independent final send never authorized by this card; use existing supported site/permissions and preserve V4.",
+  "candidate_test_command": "pytest -q tests/test_autoapply_e2e_contract.py tests/test_browser_handoff.py; cd web && npm run test:e2e",
+  "test_command_note": "Verify path names and exact commands on pinned current base. Semicolon separates test commands to execute individually with fail-fast; new test paths are proposed, not existing. Angle bracket placeholders resolved before READY. Full CI is mandatory.",
+  "ui": "DESIGN.md; real user action, loading/empty/error/success, keyboard, 320/390/768/1440 light/dark and zoom; only functioning controls.",
+  "run_budget": {
+    "size": "M",
+    "target": "One focused bounded run; S ~30-90 engineering min, M ~1-3 engineering hours, L split before claim or separately gated; CI/deploy/approval elapsed time excluded from estimates.",
+    "implementation": "<=60% capacity",
+    "test_release": ">=40% capacity"
+  },
+  "ordered_steps": [
+    {
+      "step": "0",
+      "action": "Coordinator preflight per RUNBOOK; prove one need, approved card, dependency evidence, latest pinned base/target and exclusive leases; refine missing gates."
+    },
+    {
+      "step": "1",
+      "action": "Inspect exact donor refs in SOURCES.md and current repository/siblings/compatible external code; execute actual skills/REA where applicable; write RED regression fixtures and record source/permission."
+    },
+    {
+      "step": "2",
+      "action": "Reconcile V4 live/source and one owner-authorized exact vacancy"
+    },
+    {
+      "step": "3",
+      "action": "reuse profile answers, revisioned CV/letter, four exports and reviewed browser packet"
+    },
+    {
+      "step": "4",
+      "action": "inspect supported actual form, fill safe approved values and attach exact current PDFs/letter as applicable, prompt for changed/unknown question, pause and observe review-ready state"
+    },
+    {
+      "step": "5",
+      "action": "fix only first failed step and verify"
+    },
+    {
+      "step": "T",
+      "action": "Run listed focused tests and all acceptance/negative fixtures with real PostgreSQL and/or built Chromium, responsive light/dark/accessibility, scoped privacy/performance and full existing CI per RUNBOOK."
+    },
+    {
+      "step": "D",
+      "action": "Direct technical review and exact-head GitHub/native/skills gates; merge approved SHA, exact-main CI, authorized serial production deployment, repeat same action on actual intended cohort and verify receipt/rollback."
+    },
+    {
+      "step": "E",
+      "action": "Write evidence/R011/record.md using template; record actual stage, provenance, skill outputs, test results, SHA/live route/limitations, release leases and stop. No unrelated feature."
+    }
+  ],
+  "release_target": "Existing authorized https://smartploy.komplyint.fi/; exact qualified main SHA via OVH production deploy; named pilot or owner cohort per mode. Actual access reverified before READY.",
+  "release_gate": "One authorized real supported employer form to review; no final send. Synthetic contract/browser plus observed real review, otherwise FIELD_VALIDATION_BLOCKED.",
+  "readiness_missing": [
+    "Owner approval of roadmap and scoped card; freeze latest main, card hash, actual prior LIVE_VERIFIED/accepted cohort evidence, lease and integration owner.",
+    "Reconcile exact source, donor license/commit/function, actual applicable skill/REA, existing PR overlap and test environment; assign exact migration number and new file names if needed.",
+    "Confirm current production target, exact permissions, rollback and live test accounts/fixtures; no private test data.",
+    "Obtain exact separately authorized target/use, test data and real acceptance authority; no external action merely from roadmap."
+  ],
+  "handoff": "evidence/R011/record.md; commit provenance, tests, live result or blocker, rollback, next READY dependency; do not mark deployed unless verified.",
+  "spec_version": "0.1.0",
+  "evidence_state": "NOT_RUN"
+}

@@ -1,0 +1,128 @@
+{
+  "id": "R004",
+  "phase": "A",
+  "module": "jobs-query",
+  "need_ids": [
+    "N01",
+    "N02",
+    "N11"
+  ],
+  "dependencies": [
+    "R003"
+  ],
+  "status": "SPECIFIED_PENDING_GATES",
+  "mode": "EXISTING_SIGNED_IN",
+  "outcome": "Receive paged personalized matches without blocking Home",
+  "inputs": "Existing preference revision, mode personalized, recommended/broader lane, query and cursor, 1..50 limit; fixture tied scores, 1200 records.",
+  "outputs": "Bounded SearchJobCard items, explanation/unknown/mismatch fields, cursor revision, real count/unknown; no rank on Home critical path.",
+  "algorithm_or_contract": "Reuse search_jobs scoring and _published_order; agree snapshot/version invalidation and server-side ranking projection; retain original API and CV match lane.",
+  "actions": [
+    "Reuse original search_jobs ranking and preferences revision, bounded recommended/broader projections and snapshot/cursor",
+    "query/rank entire eligible set once per snapshot not per card, verify score parity on fixtures",
+    "load on Jobs or independent recommendation panel, reset when criteria changes"
+  ],
+  "acceptance": [
+    "1200-row mixed role fixture: top/broader order and reasons match legacy scorer, page 25, no duplicates, change criteria invalidates old results",
+    "stalled search leaves CV task usable"
+  ],
+  "negative_acceptance": [
+    "Unknown experience not verified",
+    "same-email switch clears pages and cache",
+    "no global private query cache",
+    "no stale results used for external action"
+  ],
+  "fixtures": [
+    "1200-row mixed role fixture: top/broader order and reasons match legacy scorer, page 25, no duplicates, change criteria invalidates old results",
+    "stalled search leaves CV task usable",
+    "Unknown experience not verified",
+    "same-email switch clears pages and cache",
+    "no global private query cache",
+    "no stale results used for external action"
+  ],
+  "source_candidates": [
+    "D2",
+    "D1",
+    "D5"
+  ],
+  "source_register": "../SOURCES.md",
+  "base_reference": "a338335e006bc0f2f3c0e7db90ab6cc2b1d8cbac",
+  "writable_paths_proposed": [
+    "smartploy/search_preferences.py",
+    "smartploy/api.py",
+    "smartploy/service.py",
+    "tests/test_search_preferences.py",
+    "tests/test_api.py",
+    "web/src/App.tsx",
+    "web/src/SearchResultsPanel.tsx",
+    "web/src/api.ts",
+    "web/src/types.ts",
+    "web/src/App.test.tsx",
+    "web/browser-tests/onboarding.e2e.ts",
+    "docs/roadmap-2027/evidence/R004/**",
+    "docs/skills/receipts/<run-specific>.json"
+  ],
+  "shared_leases_required": [
+    "api-contract",
+    "app-shell-design"
+  ],
+  "forbidden": [
+    "Unapproved routes, modules, dependencies, schemas, services, auth or deployment edits; queue/self-approval edits.",
+    "Dormant/fake controls, fake evidence, unrelated features, unapproved publication or external submission.",
+    "Preserve existing CV-specific endpoint and AutoDraft scoring; no external recommendation engine."
+  ],
+  "exclusions": "Preserve existing CV-specific endpoint and AutoDraft scoring; no external recommendation engine.",
+  "candidate_test_command": "pytest -q tests/test_search_preferences.py tests/test_api.py; cd web && npm run test -- src/App.test.tsx src/SearchResultsPanel.test.tsx && npm run build",
+  "test_command_note": "Verify path names and exact commands on pinned current base. Semicolon separates test commands to execute individually with fail-fast; new test paths are proposed, not existing. Angle bracket placeholders resolved before READY. Full CI is mandatory.",
+  "ui": "DESIGN.md; real user action, loading/empty/error/success, keyboard, 320/390/768/1440 light/dark and zoom; only functioning controls.",
+  "run_budget": {
+    "size": "M",
+    "target": "One focused bounded run; S ~30-90 engineering min, M ~1-3 engineering hours, L split before claim or separately gated; CI/deploy/approval elapsed time excluded from estimates.",
+    "implementation": "<=60% capacity",
+    "test_release": ">=40% capacity"
+  },
+  "ordered_steps": [
+    {
+      "step": "0",
+      "action": "Coordinator preflight per RUNBOOK; prove one need, approved card, dependency evidence, latest pinned base/target and exclusive leases; refine missing gates."
+    },
+    {
+      "step": "1",
+      "action": "Inspect exact donor refs in SOURCES.md and current repository/siblings/compatible external code; execute actual skills/REA where applicable; write RED regression fixtures and record source/permission."
+    },
+    {
+      "step": "2",
+      "action": "Reuse original search_jobs ranking and preferences revision, bounded recommended/broader projections and snapshot/cursor"
+    },
+    {
+      "step": "3",
+      "action": "query/rank entire eligible set once per snapshot not per card, verify score parity on fixtures"
+    },
+    {
+      "step": "4",
+      "action": "load on Jobs or independent recommendation panel, reset when criteria changes"
+    },
+    {
+      "step": "T",
+      "action": "Run listed focused tests and all acceptance/negative fixtures with real PostgreSQL and/or built Chromium, responsive light/dark/accessibility, scoped privacy/performance and full existing CI per RUNBOOK."
+    },
+    {
+      "step": "D",
+      "action": "Direct technical review and exact-head GitHub/native/skills gates; merge approved SHA, exact-main CI, authorized serial production deployment, repeat same action on actual intended cohort and verify receipt/rollback."
+    },
+    {
+      "step": "E",
+      "action": "Write evidence/R004/record.md using template; record actual stage, provenance, skill outputs, test results, SHA/live route/limitations, release leases and stop. No unrelated feature."
+    }
+  ],
+  "release_target": "Existing authorized https://smartploy.komplyint.fi/; exact qualified main SHA via OVH production deploy; named pilot or owner cohort per mode. Actual access reverified before READY.",
+  "release_gate": "Existing authenticated production cohort, preserve V4 and prior live user actions.",
+  "readiness_missing": [
+    "Owner approval of roadmap and scoped card; freeze latest main, card hash, actual prior LIVE_VERIFIED/accepted cohort evidence, lease and integration owner.",
+    "Reconcile exact source, donor license/commit/function, actual applicable skill/REA, existing PR overlap and test environment; assign exact migration number and new file names if needed.",
+    "Confirm current production target, exact permissions, rollback and live test accounts/fixtures; no private test data.",
+    "Pin benchmark dataset/network/device, baseline and API compatibility; actual DB EXPLAIN/index and measured response/payload limits."
+  ],
+  "handoff": "evidence/R004/record.md; commit provenance, tests, live result or blocker, rollback, next READY dependency; do not mark deployed unless verified.",
+  "spec_version": "0.1.0",
+  "evidence_state": "NOT_RUN"
+}

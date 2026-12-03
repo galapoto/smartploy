@@ -1,0 +1,115 @@
+{
+  "id": "R055",
+  "phase": "D",
+  "module": "data-rights",
+  "need_ids": [
+    "N14",
+    "N06",
+    "N09"
+  ],
+  "dependencies": [
+    "R025",
+    "R020"
+  ],
+  "status": "SPEC_REQUIRED",
+  "mode": "OWNER_PRIVATE",
+  "outcome": "Request a usable export of own social data and see deletion controls",
+  "inputs": "Authenticated fresh owner export/delete request, verified inventory and approved retention.",
+  "outputs": "Bounded versioned export/status and deletion receipt or legal retention explanation.",
+  "algorithm_or_contract": "Respect other participants' rights, revoke derived views, approved backup lifecycle; no raw moderation evidence.",
+  "actions": [
+    "Extend existing erasure inventory and owner-scoped export of approved profile/posts/relationship/message data respecting other party rights",
+    "preview what deletion affects, require fresh approval, status and retention explanation"
+  ],
+  "acceptance": [
+    "A exports permitted own data, private B content excluded/redacted per approved policy",
+    "deletion removes profile/feed and future access, records limited retention status"
+  ],
+  "negative_acceptance": [
+    "No cross-account export, raw operator report evidence or secret, no undeclared backup retention or irreversible action without confirmation"
+  ],
+  "fixtures": [
+    "A exports permitted own data, private B content excluded/redacted per approved policy",
+    "deletion removes profile/feed and future access, records limited retention status",
+    "No cross-account export, raw operator report evidence or secret, no undeclared backup retention or irreversible action without confirmation"
+  ],
+  "source_candidates": [
+    "D5",
+    "D6",
+    "D7"
+  ],
+  "source_register": "../SOURCES.md",
+  "base_reference": "a338335e006bc0f2f3c0e7db90ab6cc2b1d8cbac",
+  "writable_paths_proposed": [
+    "smartploy/account_erasure.py",
+    "smartploy/social_export.py",
+    "smartploy/api.py",
+    "tests/test_account_erasure_postgres.py",
+    "tests/test_social_export.py",
+    "web/src/PrivacySettings.tsx",
+    "web/src/api.ts",
+    "web/src/types.ts",
+    "docs/roadmap-2027/evidence/R055/**",
+    "docs/skills/receipts/<run-specific>.json"
+  ],
+  "shared_leases_required": [
+    "api-contract",
+    "data-lifecycle"
+  ],
+  "forbidden": [
+    "Unapproved routes, modules, dependencies, schemas, services, auth or deployment edits; queue/self-approval edits.",
+    "Dormant/fake controls, fake evidence, unrelated features, unapproved publication or external submission.",
+    "Earlier runs must already support required rights and erasure; this enhances self-service, legal review of third-party message data required."
+  ],
+  "exclusions": "Earlier runs must already support required rights and erasure; this enhances self-service, legal review of third-party message data required.",
+  "candidate_test_command": "pytest -q tests/test_account_erasure_postgres.py tests/test_social_export.py; cd web && npm run test && npm run build",
+  "test_command_note": "Verify path names and exact commands on pinned current base. Semicolon separates test commands to execute individually with fail-fast; new test paths are proposed, not existing. Angle bracket placeholders resolved before READY. Full CI is mandatory.",
+  "ui": "DESIGN.md; real user action, loading/empty/error/success, keyboard, 320/390/768/1440 light/dark and zoom; only functioning controls.",
+  "run_budget": {
+    "size": "M",
+    "target": "One focused bounded run; S ~30-90 engineering min, M ~1-3 engineering hours, L split before claim or separately gated; CI/deploy/approval elapsed time excluded from estimates.",
+    "implementation": "<=60% capacity",
+    "test_release": ">=40% capacity"
+  },
+  "ordered_steps": [
+    {
+      "step": "0",
+      "action": "Coordinator preflight per RUNBOOK; prove one need, approved card, dependency evidence, latest pinned base/target and exclusive leases; refine missing gates."
+    },
+    {
+      "step": "1",
+      "action": "Inspect exact donor refs in SOURCES.md and current repository/siblings/compatible external code; execute actual skills/REA where applicable; write RED regression fixtures and record source/permission."
+    },
+    {
+      "step": "2",
+      "action": "Extend existing erasure inventory and owner-scoped export of approved profile/posts/relationship/message data respecting other party rights"
+    },
+    {
+      "step": "3",
+      "action": "preview what deletion affects, require fresh approval, status and retention explanation"
+    },
+    {
+      "step": "T",
+      "action": "Run listed focused tests and all acceptance/negative fixtures with real PostgreSQL and/or built Chromium, responsive light/dark/accessibility, scoped privacy/performance and full existing CI per RUNBOOK."
+    },
+    {
+      "step": "D",
+      "action": "Direct technical review and exact-head GitHub/native/skills gates; merge approved SHA, exact-main CI, authorized serial production deployment, repeat same action on actual intended cohort and verify receipt/rollback."
+    },
+    {
+      "step": "E",
+      "action": "Write evidence/R055/record.md using template; record actual stage, provenance, skill outputs, test results, SHA/live route/limitations, release leases and stop. No unrelated feature."
+    }
+  ],
+  "release_target": "Existing authorized https://smartploy.komplyint.fi/; exact qualified main SHA via OVH production deploy; named pilot or owner cohort per mode. Actual access reverified before READY.",
+  "release_gate": "Owner-only verified identity and no-store; explicit data purpose, data rights, account-switch and deletion tests.",
+  "readiness_missing": [
+    "Owner approval of roadmap and scoped card; freeze latest main, card hash, actual prior LIVE_VERIFIED/accepted cohort evidence, lease and integration owner.",
+    "Reconcile exact source, donor license/commit/function, actual applicable skill/REA, existing PR overlap and test environment; assign exact migration number and new file names if needed.",
+    "Confirm current production target, exact permissions, rollback and live test accounts/fixtures; no private test data.",
+    "Resolve contract, path/command names, inputs/outputs, risk approvals and reproducible positive/negative fixtures; split L or multi-action outcomes before promoting to READY."
+  ],
+  "handoff": "evidence/R055/record.md; commit provenance, tests, live result or blocker, rollback, next READY dependency; do not mark deployed unless verified.",
+  "spec_version": "0.1.0",
+  "evidence_state": "NOT_RUN"
+}

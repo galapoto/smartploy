@@ -1,0 +1,122 @@
+{
+  "id": "R032",
+  "phase": "B",
+  "module": "network-home",
+  "need_ids": [
+    "N01",
+    "N07",
+    "N12"
+  ],
+  "dependencies": [
+    "R021",
+    "R001"
+  ],
+  "status": "SPEC_REQUIRED",
+  "mode": "MODERATED_MEMBER_PILOT",
+  "outcome": "Open a real content-first professional Home while keeping Jobs and Apply accessible",
+  "inputs": "Enrolled member vs existing nonmember, released feed/composer and existing career routes.",
+  "outputs": "Functional content-first Home for cohort; nonmember existing Home, preserved navigation.",
+  "algorithm_or_contract": "Conditional nav only if live capability; lazy feed, no full-job load; no fake counts.",
+  "actions": [
+    "Use DESIGN.md and D8 approach to consolidate primary navigation",
+    "Mount real composer/following feed for enrolled members, one action link to Jobs/application; mobile <=5 nav items and route/history/focus",
+    "Keep nonmembers on existing private Home; Messages/Notifications only if their runs have already released, not required to release Home."
+  ],
+  "acceptance": [
+    "Enrolled A can publish/read actual feed then Jobs and exact Apply",
+    "nonmember retains existing CV-first task",
+    "320/390/1440 light/dark and stalled feed navigation remains usable"
+  ],
+  "negative_acceptance": [
+    "No dormant nav, no fabricated feed, no automatic profile publication, private route unchanged, only one selected destination"
+  ],
+  "fixtures": [
+    "Enrolled A can publish/read actual feed then Jobs and exact Apply",
+    "nonmember retains existing CV-first task",
+    "320/390/1440 light/dark and stalled feed navigation remains usable",
+    "No dormant nav, no fabricated feed, no automatic profile publication, private route unchanged, only one selected destination"
+  ],
+  "source_candidates": [
+    "D1",
+    "D8",
+    "D6",
+    "D5"
+  ],
+  "source_register": "../SOURCES.md",
+  "base_reference": "a338335e006bc0f2f3c0e7db90ab6cc2b1d8cbac",
+  "writable_paths_proposed": [
+    "web/src/App.tsx",
+    "web/src/ProfessionalFeed.tsx",
+    "web/src/PostComposer.tsx",
+    "web/src/StartChoices.tsx",
+    "web/src/network-shell.css",
+    "web/src/App.test.tsx",
+    "web/browser-tests/onboarding.e2e.ts",
+    "docs/roadmap-2027/evidence/R032/**",
+    "docs/skills/receipts/<run-specific>.json"
+  ],
+  "shared_leases_required": [
+    "app-shell-design"
+  ],
+  "forbidden": [
+    "Unapproved routes, modules, dependencies, schemas, services, auth or deployment edits; queue/self-approval edits.",
+    "Dormant/fake controls, fake evidence, unrelated features, unapproved publication or external submission.",
+    "Do not replace V4 application workspace or force all users into pilot; preserve speed budget."
+  ],
+  "exclusions": "Do not replace V4 application workspace or force all users into pilot; preserve speed budget.",
+  "candidate_test_command": "cd web && npm run test -- src/App.test.tsx && npm run build && npm run test:e2e",
+  "test_command_note": "Verify path names and exact commands on pinned current base. Semicolon separates test commands to execute individually with fail-fast; new test paths are proposed, not existing. Angle bracket placeholders resolved before READY. Full CI is mandatory.",
+  "ui": "DESIGN.md; real user action, loading/empty/error/success, keyboard, 320/390/768/1440 light/dark and zoom; only functioning controls.",
+  "run_budget": {
+    "size": "M",
+    "target": "One focused bounded run; S ~30-90 engineering min, M ~1-3 engineering hours, L split before claim or separately gated; CI/deploy/approval elapsed time excluded from estimates.",
+    "implementation": "<=60% capacity",
+    "test_release": ">=40% capacity"
+  },
+  "ordered_steps": [
+    {
+      "step": "0",
+      "action": "Coordinator preflight per RUNBOOK; prove one need, approved card, dependency evidence, latest pinned base/target and exclusive leases; refine missing gates."
+    },
+    {
+      "step": "1",
+      "action": "Inspect exact donor refs in SOURCES.md and current repository/siblings/compatible external code; execute actual skills/REA where applicable; write RED regression fixtures and record source/permission."
+    },
+    {
+      "step": "2",
+      "action": "Use DESIGN.md and D8 approach to consolidate primary navigation"
+    },
+    {
+      "step": "3",
+      "action": "Mount real composer/following feed for enrolled members, one action link to Jobs/application; mobile <=5 nav items and route/history/focus"
+    },
+    {
+      "step": "4",
+      "action": "Keep nonmembers on existing private Home; Messages/Notifications only if their runs have already released, not required to release Home."
+    },
+    {
+      "step": "T",
+      "action": "Run listed focused tests and all acceptance/negative fixtures with real PostgreSQL and/or built Chromium, responsive light/dark/accessibility, scoped privacy/performance and full existing CI per RUNBOOK."
+    },
+    {
+      "step": "D",
+      "action": "Direct technical review and exact-head GitHub/native/skills gates; merge approved SHA, exact-main CI, authorized serial production deployment, repeat same action on actual intended cohort and verify receipt/rollback."
+    },
+    {
+      "step": "E",
+      "action": "Write evidence/R032/record.md using template; record actual stage, provenance, skill outputs, test results, SHA/live route/limitations, release leases and stop. No unrelated feature."
+    }
+  ],
+  "release_target": "Existing authorized https://smartploy.komplyint.fi/; exact qualified main SHA via OVH production deploy; named pilot or owner cohort per mode. Actual access reverified before READY.",
+  "release_gate": "Invited, opt-in authenticated cohort only; approved visibility, block/report, actual operator coverage, privacy/retention/erasure and two/three-account security tests. Do not expose public indexing.",
+  "readiness_missing": [
+    "Owner approval of roadmap and scoped card; freeze latest main, card hash, actual prior LIVE_VERIFIED/accepted cohort evidence, lease and integration owner.",
+    "Reconcile exact source, donor license/commit/function, actual applicable skill/REA, existing PR overlap and test environment; assign exact migration number and new file names if needed.",
+    "Confirm current production target, exact permissions, rollback and live test accounts/fixtures; no private test data.",
+    "Resolve contract, path/command names, inputs/outputs, risk approvals and reproducible positive/negative fixtures; split L or multi-action outcomes before promoting to READY.",
+    "Named moderator/operator coverage and approved scope, privacy/legal review, retention, notice/action/appeal, actual cohort and user consent; no public exposure otherwise."
+  ],
+  "handoff": "evidence/R032/record.md; commit provenance, tests, live result or blocker, rollback, next READY dependency; do not mark deployed unless verified.",
+  "spec_version": "0.1.0",
+  "evidence_state": "NOT_RUN"
+}

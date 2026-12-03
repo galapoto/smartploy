@@ -1,0 +1,129 @@
+{
+  "id": "R013",
+  "phase": "A",
+  "module": "application-receipt",
+  "need_ids": [
+    "N04",
+    "N05",
+    "N14"
+  ],
+  "dependencies": [
+    "R011"
+  ],
+  "status": "SPEC_REQUIRED",
+  "mode": "LIVE_GATED",
+  "outcome": "Reconcile an independently authorized actual employer submission without duplicate sends",
+  "inputs": "Separate independent employer authority, explicit current applicant final approval, current exact-job packet and one-use claim; synthetic lost response fixture.",
+  "outputs": "One observed reference-bearing receipt or explicit unknown + reconciliation; no retry or inflated submitted count.",
+  "algorithm_or_contract": "Existing V4 final-action/claim/review/receipt contract; never let roadmap approval stand in for consent.",
+  "actions": [
+    "Review original V4 final action rights, user intent/packet and one-use claim",
+    "test wrong/stale/revoked/uncertain cases first",
+    "only on separate current exact employer permission + explicit user final approval perform approved path and reconcile observed reference or unknown",
+    "preserve receipt/history"
+  ],
+  "acceptance": [
+    "Two repeated attempts on synthetic fixture issue at most one external action",
+    "lost response becomes unknown and requires reconciliation",
+    "only observed reference counted submitted"
+  ],
+  "negative_acceptance": [
+    "No permission or ambiguous receipt -> blocked/unknown",
+    "no CAPTCHA bypass, hidden send, auto-resubmit or fabricated confirmation"
+  ],
+  "fixtures": [
+    "Two repeated attempts on synthetic fixture issue at most one external action",
+    "lost response becomes unknown and requires reconciliation",
+    "only observed reference counted submitted",
+    "No permission or ambiguous receipt -> blocked/unknown",
+    "no CAPTCHA bypass, hidden send, auto-resubmit or fabricated confirmation"
+  ],
+  "source_candidates": [
+    "D4",
+    "D5"
+  ],
+  "source_register": "../SOURCES.md",
+  "base_reference": "a338335e006bc0f2f3c0e7db90ab6cc2b1d8cbac",
+  "writable_paths_proposed": [
+    "smartploy/employer_final_action_gate.py",
+    "smartploy/employer_automation_rights.py",
+    "smartploy/employer_submit_claim_storage.py",
+    "smartploy/browser_receipt.py",
+    "smartploy/browser_receipt_storage.py",
+    "smartploy/api.py",
+    "browser-companion/**",
+    "web/src/ApplicationStudio.tsx",
+    "tests/test_autoapply_e2e_contract.py",
+    "tests/test_browser_attempt_lock_contract.py",
+    "docs/roadmap-2027/evidence/R013/**",
+    "docs/skills/receipts/<run-specific>.json"
+  ],
+  "shared_leases_required": [
+    "api-contract"
+  ],
+  "forbidden": [
+    "Unapproved routes, modules, dependencies, schemas, services, auth or deployment edits; queue/self-approval edits.",
+    "Dormant/fake controls, fake evidence, unrelated features, unapproved publication or external submission.",
+    "External action gate independent of roadmap approval. Split if necessary; synthetic evidence is not actual employer receipt."
+  ],
+  "exclusions": "External action gate independent of roadmap approval. Split if necessary; synthetic evidence is not actual employer receipt.",
+  "candidate_test_command": "pytest -q tests/test_autoapply_e2e_contract.py tests/test_browser_attempt_lock_contract.py",
+  "test_command_note": "Verify path names and exact commands on pinned current base. Semicolon separates test commands to execute individually with fail-fast; new test paths are proposed, not existing. Angle bracket placeholders resolved before READY. Full CI is mandatory.",
+  "ui": "DESIGN.md; real user action, loading/empty/error/success, keyboard, 320/390/768/1440 light/dark and zoom; only functioning controls.",
+  "run_budget": {
+    "size": "L",
+    "target": "One focused bounded run; S ~30-90 engineering min, M ~1-3 engineering hours, L split before claim or separately gated; CI/deploy/approval elapsed time excluded from estimates.",
+    "implementation": "<=60% capacity",
+    "test_release": ">=40% capacity"
+  },
+  "ordered_steps": [
+    {
+      "step": "0",
+      "action": "Coordinator preflight per RUNBOOK; prove one need, approved card, dependency evidence, latest pinned base/target and exclusive leases; refine missing gates."
+    },
+    {
+      "step": "1",
+      "action": "Inspect exact donor refs in SOURCES.md and current repository/siblings/compatible external code; execute actual skills/REA where applicable; write RED regression fixtures and record source/permission."
+    },
+    {
+      "step": "2",
+      "action": "Review original V4 final action rights, user intent/packet and one-use claim"
+    },
+    {
+      "step": "3",
+      "action": "test wrong/stale/revoked/uncertain cases first"
+    },
+    {
+      "step": "4",
+      "action": "only on separate current exact employer permission + explicit user final approval perform approved path and reconcile observed reference or unknown"
+    },
+    {
+      "step": "5",
+      "action": "preserve receipt/history"
+    },
+    {
+      "step": "T",
+      "action": "Run listed focused tests and all acceptance/negative fixtures with real PostgreSQL and/or built Chromium, responsive light/dark/accessibility, scoped privacy/performance and full existing CI per RUNBOOK."
+    },
+    {
+      "step": "D",
+      "action": "Direct technical review and exact-head GitHub/native/skills gates; merge approved SHA, exact-main CI, authorized serial production deployment, repeat same action on actual intended cohort and verify receipt/rollback."
+    },
+    {
+      "step": "E",
+      "action": "Write evidence/R013/record.md using template; record actual stage, provenance, skill outputs, test results, SHA/live route/limitations, release leases and stop. No unrelated feature."
+    }
+  ],
+  "release_target": "Existing authorized https://smartploy.komplyint.fi/; exact qualified main SHA via OVH production deploy; named pilot or owner cohort per mode. Actual access reverified before READY.",
+  "release_gate": "Separate explicit operational/legal/vendor/employer authority appropriate to this exact action; fail closed. No LIVE_VERIFIED or FIELD_VALIDATED without actual evidence.",
+  "readiness_missing": [
+    "Owner approval of roadmap and scoped card; freeze latest main, card hash, actual prior LIVE_VERIFIED/accepted cohort evidence, lease and integration owner.",
+    "Reconcile exact source, donor license/commit/function, actual applicable skill/REA, existing PR overlap and test environment; assign exact migration number and new file names if needed.",
+    "Confirm current production target, exact permissions, rollback and live test accounts/fixtures; no private test data.",
+    "Resolve contract, path/command names, inputs/outputs, risk approvals and reproducible positive/negative fixtures; split L or multi-action outcomes before promoting to READY.",
+    "Obtain exact separately authorized target/use, test data and real acceptance authority; no external action merely from roadmap."
+  ],
+  "handoff": "evidence/R013/record.md; commit provenance, tests, live result or blocker, rollback, next READY dependency; do not mark deployed unless verified.",
+  "spec_version": "0.1.0",
+  "evidence_state": "NOT_RUN"
+}

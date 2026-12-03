@@ -1,0 +1,115 @@
+{
+  "id": "R064",
+  "phase": "E",
+  "module": "language",
+  "need_ids": [
+    "N16",
+    "N07",
+    "N02"
+  ],
+  "dependencies": [
+    "R044",
+    "R020"
+  ],
+  "status": "SPEC_REQUIRED",
+  "mode": "MODERATED_MEMBER_PILOT",
+  "outcome": "Switch the supported professional interface between Finnish and English",
+  "inputs": "Supported locale fi/en, frozen string catalog and explicit selection.",
+  "outputs": "Localized real routes, form/validation labels and persisted setting.",
+  "algorithm_or_contract": "Fallback and native language review, no consent text lost; split by complete route.",
+  "actions": [
+    "Inventory released route copy, reuse i18n if present or scoped dictionary with missing fallback",
+    "localize dates, labels and validation",
+    "persist explicit language selection, review Finnish wording with native reviewer"
+  ],
+  "acceptance": [
+    "A selects Finnish, Jobs/feed/profile supported controls translated, toggle English persists, validation and mobile layout remain usable"
+  ],
+  "negative_acceptance": [
+    "No untranslated active controls claimed translated, private data unchanged, no broken layout or hidden consent text"
+  ],
+  "fixtures": [
+    "A selects Finnish, Jobs/feed/profile supported controls translated, toggle English persists, validation and mobile layout remain usable",
+    "No untranslated active controls claimed translated, private data unchanged, no broken layout or hidden consent text"
+  ],
+  "source_candidates": [
+    "D1",
+    "D5"
+  ],
+  "source_register": "../SOURCES.md",
+  "base_reference": "a338335e006bc0f2f3c0e7db90ab6cc2b1d8cbac",
+  "writable_paths_proposed": [
+    "web/src/i18n.ts",
+    "web/src/App.tsx",
+    "web/src/ProfessionalFeed.tsx",
+    "web/src/SearchResultsPanel.tsx",
+    "web/src/ProfessionalProfile.tsx",
+    "web/browser-tests/onboarding.e2e.ts",
+    "docs/roadmap-2027/evidence/R064/**",
+    "docs/skills/receipts/<run-specific>.json"
+  ],
+  "shared_leases_required": [
+    "app-shell-design"
+  ],
+  "forbidden": [
+    "Unapproved routes, modules, dependencies, schemas, services, auth or deployment edits; queue/self-approval edits.",
+    "Dormant/fake controls, fake evidence, unrelated features, unapproved publication or external submission.",
+    "Freeze supported routes and labels at readiness; split by complete route if necessary; content translation separately R073."
+  ],
+  "exclusions": "Freeze supported routes and labels at readiness; split by complete route if necessary; content translation separately R073.",
+  "candidate_test_command": "cd web && npm run test && npm run build && npm run test:e2e",
+  "test_command_note": "Verify path names and exact commands on pinned current base. Semicolon separates test commands to execute individually with fail-fast; new test paths are proposed, not existing. Angle bracket placeholders resolved before READY. Full CI is mandatory.",
+  "ui": "DESIGN.md; real user action, loading/empty/error/success, keyboard, 320/390/768/1440 light/dark and zoom; only functioning controls.",
+  "run_budget": {
+    "size": "M",
+    "target": "One focused bounded run; S ~30-90 engineering min, M ~1-3 engineering hours, L split before claim or separately gated; CI/deploy/approval elapsed time excluded from estimates.",
+    "implementation": "<=60% capacity",
+    "test_release": ">=40% capacity"
+  },
+  "ordered_steps": [
+    {
+      "step": "0",
+      "action": "Coordinator preflight per RUNBOOK; prove one need, approved card, dependency evidence, latest pinned base/target and exclusive leases; refine missing gates."
+    },
+    {
+      "step": "1",
+      "action": "Inspect exact donor refs in SOURCES.md and current repository/siblings/compatible external code; execute actual skills/REA where applicable; write RED regression fixtures and record source/permission."
+    },
+    {
+      "step": "2",
+      "action": "Inventory released route copy, reuse i18n if present or scoped dictionary with missing fallback"
+    },
+    {
+      "step": "3",
+      "action": "localize dates, labels and validation"
+    },
+    {
+      "step": "4",
+      "action": "persist explicit language selection, review Finnish wording with native reviewer"
+    },
+    {
+      "step": "T",
+      "action": "Run listed focused tests and all acceptance/negative fixtures with real PostgreSQL and/or built Chromium, responsive light/dark/accessibility, scoped privacy/performance and full existing CI per RUNBOOK."
+    },
+    {
+      "step": "D",
+      "action": "Direct technical review and exact-head GitHub/native/skills gates; merge approved SHA, exact-main CI, authorized serial production deployment, repeat same action on actual intended cohort and verify receipt/rollback."
+    },
+    {
+      "step": "E",
+      "action": "Write evidence/R064/record.md using template; record actual stage, provenance, skill outputs, test results, SHA/live route/limitations, release leases and stop. No unrelated feature."
+    }
+  ],
+  "release_target": "Existing authorized https://smartploy.komplyint.fi/; exact qualified main SHA via OVH production deploy; named pilot or owner cohort per mode. Actual access reverified before READY.",
+  "release_gate": "Invited, opt-in authenticated cohort only; approved visibility, block/report, actual operator coverage, privacy/retention/erasure and two/three-account security tests. Do not expose public indexing.",
+  "readiness_missing": [
+    "Owner approval of roadmap and scoped card; freeze latest main, card hash, actual prior LIVE_VERIFIED/accepted cohort evidence, lease and integration owner.",
+    "Reconcile exact source, donor license/commit/function, actual applicable skill/REA, existing PR overlap and test environment; assign exact migration number and new file names if needed.",
+    "Confirm current production target, exact permissions, rollback and live test accounts/fixtures; no private test data.",
+    "Resolve contract, path/command names, inputs/outputs, risk approvals and reproducible positive/negative fixtures; split L or multi-action outcomes before promoting to READY.",
+    "Named moderator/operator coverage and approved scope, privacy/legal review, retention, notice/action/appeal, actual cohort and user consent; no public exposure otherwise."
+  ],
+  "handoff": "evidence/R064/record.md; commit provenance, tests, live result or blocker, rollback, next READY dependency; do not mark deployed unless verified.",
+  "spec_version": "0.1.0",
+  "evidence_state": "NOT_RUN"
+}
