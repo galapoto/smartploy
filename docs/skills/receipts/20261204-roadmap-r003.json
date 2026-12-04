@@ -34,7 +34,7 @@
       "reuse_provenance": "ADAPTED owned SmartPloy 76eb428a48e602f595a3d1e28883b6de4e611818: _job_card, search_jobs, career_scope patterns, storage, tenant_context, workspaceRead, R002 selection. COPIED external: none. PostgreSQL documentation checked for native ARE/index behavior. NEW only General query/cursor, additive index, bounded integration and tests.",
       "rea_status": "REA_NOT_APPLICABLE",
       "rea_reason": "Exact permitted first-party source and native PostgreSQL functionality available; no opaque executable reconstruction needed.",
-      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live.",
+      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live. Initial 395 unit tests passed; fixed unsupported Array.at and migration-comment delimiter, retain all gates. Exact revised CI required.",
       "measured_seconds": "NOT_MEASURED"
     },
     {
@@ -66,7 +66,7 @@
       "reuse_provenance": "ADAPTED owned SmartPloy 76eb428a48e602f595a3d1e28883b6de4e611818: _job_card, search_jobs, career_scope patterns, storage, tenant_context, workspaceRead, R002 selection. COPIED external: none. PostgreSQL documentation checked for native ARE/index behavior. NEW only General query/cursor, additive index, bounded integration and tests.",
       "rea_status": "REA_NOT_APPLICABLE",
       "rea_reason": "Exact permitted first-party source and native PostgreSQL functionality available; no opaque executable reconstruction needed.",
-      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live.",
+      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live. Initial 395 unit tests passed; fixed unsupported Array.at and migration-comment delimiter, retain all gates. Exact revised CI required.",
       "measured_seconds": "NOT_MEASURED"
     },
     {
@@ -118,7 +118,7 @@
       "reuse_provenance": "ADAPTED owned SmartPloy 76eb428a48e602f595a3d1e28883b6de4e611818: _job_card, search_jobs, career_scope patterns, storage, tenant_context, workspaceRead, R002 selection. COPIED external: none. PostgreSQL documentation checked for native ARE/index behavior. NEW only General query/cursor, additive index, bounded integration and tests.",
       "rea_status": "REA_NOT_APPLICABLE",
       "rea_reason": "Exact permitted first-party source and native PostgreSQL functionality available; no opaque executable reconstruction needed.",
-      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live.",
+      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live. Initial 395 unit tests passed; fixed unsupported Array.at and migration-comment delimiter, retain all gates. Exact revised CI required.",
       "measured_seconds": "NOT_MEASURED"
     },
     {
@@ -149,7 +149,7 @@
       "reuse_provenance": "ADAPTED owned SmartPloy 76eb428a48e602f595a3d1e28883b6de4e611818: _job_card, search_jobs, career_scope patterns, storage, tenant_context, workspaceRead, R002 selection. COPIED external: none. PostgreSQL documentation checked for native ARE/index behavior. NEW only General query/cursor, additive index, bounded integration and tests.",
       "rea_status": "REA_NOT_APPLICABLE",
       "rea_reason": "Exact permitted first-party source and native PostgreSQL functionality available; no opaque executable reconstruction needed.",
-      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live.",
+      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live. Initial 395 unit tests passed; fixed unsupported Array.at and migration-comment delimiter, retain all gates. Exact revised CI required.",
       "measured_seconds": "NOT_MEASURED"
     },
     {
@@ -179,7 +179,7 @@
       "reuse_provenance": "ADAPTED owned SmartPloy 76eb428a48e602f595a3d1e28883b6de4e611818: _job_card, search_jobs, career_scope patterns, storage, tenant_context, workspaceRead, R002 selection. COPIED external: none. PostgreSQL documentation checked for native ARE/index behavior. NEW only General query/cursor, additive index, bounded integration and tests.",
       "rea_status": "REA_NOT_APPLICABLE",
       "rea_reason": "Exact permitted first-party source and native PostgreSQL functionality available; no opaque executable reconstruction needed.",
-      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live.",
+      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live. Initial 395 unit tests passed; fixed unsupported Array.at and migration-comment delimiter, retain all gates. Exact revised CI required.",
       "measured_seconds": "NOT_MEASURED"
     },
     {
@@ -209,7 +209,7 @@
       "reuse_provenance": "ADAPTED owned SmartPloy 76eb428a48e602f595a3d1e28883b6de4e611818: _job_card, search_jobs, career_scope patterns, storage, tenant_context, workspaceRead, R002 selection. COPIED external: none. PostgreSQL documentation checked for native ARE/index behavior. NEW only General query/cursor, additive index, bounded integration and tests.",
       "rea_status": "REA_NOT_APPLICABLE",
       "rea_reason": "Exact permitted first-party source and native PostgreSQL functionality available; no opaque executable reconstruction needed.",
-      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live.",
+      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live. Initial 395 unit tests passed; fixed unsupported Array.at and migration-comment delimiter, retain all gates. Exact revised CI required.",
       "measured_seconds": "NOT_MEASURED"
     }
   ]

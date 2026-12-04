@@ -1579,7 +1579,7 @@ export default function App() {
         <button type="button" className="sp-mobile-brand" onClick={() => navigate("dashboard")}
           aria-label="Go to start page"><BrandMark className="sp-mobile-brand-mark" />
           <strong>SmartPloy</strong></button>
-        <div className="header-search"><Search size={19} /><input type="search" value={search} onChange={(event) => { setSearch(event.target.value); if (event.target.value) setPage("jobs"); }} placeholder="Search jobs, companies or locations…" aria-label="Search jobs" /></div>
+        <div className="header-search"><Search size={19} /><input type="search" maxLength={120} value={search} onChange={(event) => { setSearch(event.target.value); if (event.target.value) setPage("jobs"); }} placeholder="Search jobs, companies or locations…" aria-label="Search jobs" /></div>
         <span className="header-country"><MapPin size={16} /> Finland</span>
         <div className="header-tools">
           <button className="sp99-theme-toggle" type="button"

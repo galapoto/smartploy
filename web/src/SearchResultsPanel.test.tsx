@@ -452,12 +452,12 @@ describe("R003 server-paged General search", () => {
     await screen.findByRole("button",{name:"View Needle job 1199 at Example Oy"});
     expect(screen.getByRole("region",{name:"Selected job details"})).toBeTruthy();
     expect(screen.getByRole("heading",{name:"Job 0"})).toBeTruthy();
-    expect(vi.mocked(getJobDiscovery).mock.calls.at(-1)?.[1]).toBe("cursor-2");
+    expect(vi.mocked(getJobDiscovery).mock.calls.slice(-1)[0]?.[1]).toBe("cursor-2");
     view.rerender(<SearchResultsPanel {...common} currentPage="jobs" data={metadata} search="needle"/>);
     await screen.findByRole("button",{name:"View Needle job 1199 at Example Oy"});
     expect(screen.queryByRole("button",{name:"View Job 0 at Example Oy"})).toBeNull();
-    expect(vi.mocked(getJobDiscovery).mock.calls.at(-1)?.[0].query).toBe("needle");
-    expect(vi.mocked(getJobDiscovery).mock.calls.at(-1)?.[1]).toBe("");
+    expect(vi.mocked(getJobDiscovery).mock.calls.slice(-1)[0]?.[0].query).toBe("needle");
+    expect(vi.mocked(getJobDiscovery).mock.calls.slice(-1)[0]?.[1]).toBe("");
   });
 
   it("does not publish stale responses and retries without losing loaded rows",async()=>{

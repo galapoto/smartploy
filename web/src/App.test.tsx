@@ -1983,7 +1983,7 @@ describe("R003 bounded workspace discovery",()=>{
     expect(vi.mocked(api.getSearchResults).mock.calls.some(call=>call[1]===true)).toBe(true);
     fireEvent.click(screen.getByRole("button",{name:/^Find jobs$/}));
     await screen.findByRole("button",{name:"View Junior Data Analyst at Example Oy"});
-    expect(vi.mocked(api.getJobDiscovery).mock.calls.at(-1)?.[0].limit).toBe(25);
+    expect(vi.mocked(api.getJobDiscovery).mock.calls.slice(-1)[0]?.[0].limit).toBe(25);
     expect(api.getJobs).not.toHaveBeenCalled();
   });
 });
