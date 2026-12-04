@@ -236,3 +236,15 @@ it("requests the lightweight dashboard and propagates read cancellation without 
   expect(init.signal).toBeDefined();
   expect(init.headers).not.toHaveProperty("X-Smartploy-Expected-User-Id");
 });
+
+describe("R002 bounded canonical browser read", () => {
+  it("uses the allowlisted view, encodes the exact key and propagates cancellation without a write", async () => {
+    const controller = new AbortController();
+    await api.getJobBrowserDetail("canonical/key", controller.signal);
+    const [url, init] = fetchSpy.mock.calls[0] as [string, RequestInit];
+    expect(url).toContain("/api/v1/jobs/canonical%2Fkey?browser=true");
+    expect(init.method).toBeUndefined();
+    expect(init.headers).not.toHaveProperty("X-Smartploy-Expected-User-Id");
+    expect(init.signal).toBeInstanceOf(AbortSignal);
+  });
+});

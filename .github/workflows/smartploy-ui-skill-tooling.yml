@@ -5,6 +5,7 @@ on:
     branches:
       - fix/v4-fast-monochrome-20261124
       - run/R001-white-first
+      - run/R002-job-browser
     paths:
       - .github/workflows/smartploy-ui-skill-tooling.yml
       - web/src/StartChoices.tsx
@@ -14,6 +15,9 @@ on:
       - web/index.html
       - web/public/theme-bootstrap.js
       - web/src/finland-shell.css
+      - web/src/SearchResultsPanel.tsx
+      - web/src/JobDetailPane.tsx
+      - web/src/jobs-browser.css
   workflow_dispatch:
 
 concurrency:
@@ -129,7 +133,7 @@ jobs:
           code=$?
           echo "IMPECCABLE_CONTEXT_EXIT=$code" | tee -a .ui-tooling-results/versions.txt
           sh .ui-toolchain/impeccable/.claude/skills/impeccable/scripts/impeccable \
-            detect --json web/src/StartChoices.tsx web/src/App.tsx web/src/sp-v4-card-surfaces.css > .ui-tooling-results/impeccable-detect.json 2> .ui-tooling-results/impeccable-detect-stderr.txt
+            detect --json web/src/StartChoices.tsx web/src/App.tsx web/src/sp-v4-card-surfaces.css web/src/SearchResultsPanel.tsx web/src/JobDetailPane.tsx web/src/jobs-browser.css > .ui-tooling-results/impeccable-detect.json 2> .ui-tooling-results/impeccable-detect-stderr.txt
           code=$?
           echo "IMPECCABLE_DETECT_EXIT=$code" | tee -a .ui-tooling-results/versions.txt
           sed -n '1,28p' .ui-tooling-results/impeccable-context.txt

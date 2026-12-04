@@ -309,6 +309,17 @@ async function installSyntheticApi(page: Page, options: {
       return;
     }
 
+    if (path.startsWith("/api/v1/jobs/") && request.method() === "GET" &&
+        new URL(request.url()).searchParams.get("browser") === "true") {
+      const row = [analyst, tester].find(item => item.canonical_key === decodeURIComponent(path.slice("/api/v1/jobs/".length)));
+      if (!row) { await response(route, {detail:"Job not found"}, 404); return; }
+      await response(route, { canonical_key:row.canonical_key, source_current:row.job.source_current,
+        posted_at:row.job.posted_at,first_seen_at:row.job.first_seen_at,last_seen_at:row.job.last_seen_at,
+        job:{company:row.job.company,role_title:row.job.role_title,application_url:row.job.application_url,
+          description:"Published synthetic description for "+row.canonical_key,requirements:["Synthetic requirement"],
+          nice_to_have:[],deadline:row.job.deadline,language:row.job.language,location:row.job.location,work_mode:row.job.work_mode} });
+      return;
+    }
     const fixtures: Record<string, unknown> = {
       "/api/v1/session": {
         authenticated: true, user_id: state.userId,
@@ -633,8 +644,11 @@ test("existing job-search cards open the requested assisted journey without crea
   });
   await page.goto("/");
   await page.getByRole("button", { name: "Find jobs", exact: true }).click();
-  const analystCard = page.locator(".search-result-card").filter({ hasText: "Junior Data Analyst" });
-  await analystCard.getByRole("button", { name: /Apply with AI/i }).click();
+  await page.getByRole("button", { name: "View Junior Data Analyst at Example Oy" }).click();
+  const pane = page.getByRole("region", {name:"Selected job details"});
+  await expect(pane.getByText("Published synthetic description for synthetic-analyst")).toBeVisible();
+  await pane.getByRole("button",{name:"Apply",exact:true}).click();
+  await pane.getByRole("button",{name:"Apply with AI"}).click();
   await expect(page.locator(".application-flow").getByRole("heading", { name: "Apply with confidence" })).toBeVisible();
   await expect(page.locator(".flow-mode.selected")).toContainText("Apply with AI help");
   await expect(page.locator(".flow-job.highlighted")).toContainText("Junior Data Analyst");
@@ -648,9 +662,11 @@ test("V4: Jobs-card AutoApply prepares and opens ONLY the selected private appli
   });
   await page.goto("/");
   await page.getByRole("button", { name: "Find jobs", exact: true }).click();
-  const card = page.locator(".search-result-card").filter({ hasText: "Junior Data Analyst" });
-  await expect(card.getByRole("button", { name: "AutoApply" })).toBeEnabled();
-  await card.getByRole("button", { name: "AutoApply" }).click();
+  await page.getByRole("button", { name: "View Junior Data Analyst at Example Oy" }).click();
+  const pane = page.getByRole("region", {name:"Selected job details"});
+  await pane.getByRole("button",{name:"Apply",exact:true}).click();
+  await expect(pane.getByRole("button",{name:"Prepare for AutoApply"})).toBeEnabled();
+  await pane.getByRole("button",{name:"Prepare for AutoApply"}).click();
   await expect(page.locator(".application-flow").getByRole("heading", { name: "Apply with confidence" })).toBeVisible();
   await expect(page.locator(".flow-mode.selected")).toContainText("AutoApply");
   await expect(page.getByText("1 of 15 vacancies selected")).toBeVisible();
@@ -730,6 +746,7 @@ test("general browsing needs no CV; Settings switches into and out of personaliz
   await page.getByPlaceholder(/Data analyst, Junior software tester/i).fill("Data Analyst");
   await page.getByRole("button", { name: /Save search preferences/i }).click();
   await expect(page.getByText("87% search match")).toBeVisible();
+  await page.getByRole("button", { name: "View Junior Data Analyst at Example Oy" }).click();
   await page.getByRole("button", { name: "Why shown" }).click();
   await expect(page.getByText(/not a verified skills or eligibility assessment/i)).toBeVisible();
   expect(state.preferences.roles).toEqual(["Data Analyst"]);
@@ -1996,4 +2013,35 @@ test("R001 one active navigation and legible CV actions at desktop and mobile wi
     }
   }
   expect(state.applicationWorkspaceCreates).toHaveLength(0);
+});
+
+test("R002 responsive exact vacancy browser retains filters and returns keyboard focus", async ({page}) => {
+  const state = await installSyntheticApi(page,{initial:{completed:true,mode:"general",revision:1},cvFilename:"Synthetic-CV.pdf"});
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/");
+  await page.getByRole("button",{name:"Find jobs",exact:true}).click();
+  const row=page.getByRole("button",{name:"View Software Tester at Quality Example Oy"});
+  await row.focus(); await page.keyboard.press("Enter");
+  const pane=page.getByRole("region",{name:"Selected job details"});
+  await expect(pane.getByRole("heading",{name:"Software Tester"})).toBeVisible();
+  await expect(pane.getByText("Published synthetic description for synthetic-tester")).toBeVisible();
+  await expect(page.getByRole("button",{name:"View Junior Data Analyst at Example Oy"})).toBeVisible();
+  await evidence(page,"r002-jobs-light-desktop.png");
+  await page.getByRole("button",{name:"Switch to dark mode"}).click();
+  await evidence(page,"r002-jobs-dark-desktop.png");
+  await pane.getByRole("button",{name:"Back to results"}).click();
+  await expect(row).toBeFocused();
+  for (const width of [390,320]) {
+    await page.setViewportSize({width,height:844});
+    await page.getByRole("combobox",{name:"Career focus"}).selectOption("all");
+    await row.click();
+    await expect(pane.getByRole("heading",{name:"Software Tester"})).toBeVisible();
+    await expect(row).toBeHidden();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+    await evidence(page,"r002-jobs-dark-"+width+".png");
+    await pane.getByRole("button",{name:"Back to results"}).click();
+    await expect(row).toBeFocused();
+    await expect(page.getByRole("combobox",{name:"Career focus"})).toHaveValue("all");
+  }
+  expect(state.applicationWorkspaceCreates).toEqual([]);
 });

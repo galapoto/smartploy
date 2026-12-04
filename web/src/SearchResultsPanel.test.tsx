@@ -1,8 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 
 import SearchResultsPanel from "./SearchResultsPanel";
+import { getJobBrowserDetail } from "./api";
+import type { JobBrowserDetail } from "./types";
+
+vi.mock("./api", () => ({ getJobBrowserDetail: vi.fn() }));
 import type { SearchResults, SearchJobCard } from "./types";
 
 const baseJob = {
@@ -45,7 +49,7 @@ const common = {
   search: "", sector: "all" as const,
   onSector: vi.fn(), view: "top" as const,
   onView: vi.fn(), displayMode: "heatmap" as const,
-  onToggleDisplay: vi.fn(), currentPage: "jobs" as const,
+  onToggleDisplay: vi.fn(), currentPage: "dashboard" as const,
   busyKey: "", onPrepare: vi.fn(), onAllJobs: vi.fn(),
   onChangeCriteria: vi.fn(), onChangeMode: vi.fn(),
 };
@@ -58,7 +62,7 @@ describe("job discovery mode semantics", () => {
       ...job, canonical_key: "large-" + n,
       job: { ...baseJob, role_title: "Junior Data Analyst " + n },
     }));
-    render(<SearchResultsPanel {...common} data={{ ...general, available_count: rows.length, all_jobs: rows }} />);
+    render(<SearchResultsPanel {...common} currentPage="jobs" data={{ ...general, available_count: rows.length, all_jobs: rows }} />);
     expect(screen.getAllByText("General listing")).toHaveLength(30);
     expect(screen.getByText("Showing 30 of 75 matching jobs")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Load more jobs" }));
@@ -361,5 +365,68 @@ describe("source-backed traineeship discovery", () => {
       target: { value: "all" },
     });
     expect(screen.getByText("Software Tester")).toBeTruthy();
+  });
+});
+
+function detail(row: SearchJobCard): JobBrowserDetail {
+  return { canonical_key: row.canonical_key, source_current: row.job.source_current,
+    posted_at: row.job.posted_at, first_seen_at: row.job.first_seen_at, last_seen_at: row.job.last_seen_at,
+    job: { company: row.job.company, role_title: row.job.role_title, application_url: row.job.application_url,
+      description: "Published description for " + row.canonical_key, requirements: ["Published requirement"],
+      nice_to_have: [], deadline: "", language: "English", location: row.job.location, work_mode: row.job.work_mode } };
+}
+
+describe("R002 exact-job browser", () => {
+  it("keeps all 75 jobs reachable, selects job 42 and routes only that key to Assisted", async () => {
+    const rows = Array.from({length:75}, (_, i) => ({...job, canonical_key:"row-"+(i+1),
+      job:{...baseJob, role_title:"Job "+(i+1), company:"Employer "+(i+1)}}));
+    vi.mocked(getJobBrowserDetail).mockImplementation(async key => detail(rows.find(row => row.canonical_key === key)!));
+    const choose = vi.fn();
+    render(<SearchResultsPanel {...common} currentPage="jobs" data={{...general,available_count:75,all_jobs:rows}} onChooseFlow={choose}/>);
+    expect(getJobBrowserDetail).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button",{name:"Load more jobs"}));
+    fireEvent.click(screen.getByRole("button",{name:"View Job 42 at Employer 42"}));
+    const pane = await screen.findByRole("region",{name:"Selected job details"});
+    expect(within(pane).getByRole("heading",{name:"Job 42"})).toBeTruthy();
+    expect(await within(pane).findByText("Published description for row-42")).toBeTruthy();
+    expect(within(pane).getByText("Employer 42",{exact:false})).toBeTruthy();
+    expect(within(pane).getByText("Published requirement")).toBeTruthy();
+    expect(screen.getByRole("button",{name:"View Job 42 at Employer 42"}).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(within(pane).getByRole("button",{name:"Apply",exact:true}));
+    fireEvent.click(within(pane).getByRole("button",{name:"Apply with AI"}));
+    expect(choose).toHaveBeenCalledExactlyOnceWith("row-42","assisted");
+    expect(common.onPrepare).not.toHaveBeenCalled();
+    fireEvent.click(within(pane).getByRole("button",{name:"Back to results"}));
+    expect(screen.getByRole("button",{name:"View Job 42 at Employer 42"})).toBe(document.activeElement);
+    expect(screen.getByText("Showing 60 of 75 matching jobs")).toBeTruthy();
+  });
+
+  it("rejects late details for a previous selection and fails closed on a newly closed job", async () => {
+    const first = general.all_jobs[0], second = general.all_jobs[1];
+    let resolve!: (value: JobBrowserDetail) => void;
+    vi.mocked(getJobBrowserDetail).mockImplementation(key => key === first.canonical_key
+      ? new Promise(r => { resolve = r; }) : Promise.resolve({...detail(second),source_current:false}));
+    const choose = vi.fn();
+    render(<SearchResultsPanel {...common} currentPage="jobs" data={general} onChooseFlow={choose}/>);
+    fireEvent.click(screen.getByRole("button",{name:"View Junior Data Analyst at Example Oy"}));
+    fireEvent.click(screen.getByRole("button",{name:"View Software Tester at Quality Oy"}));
+    expect(await screen.findByText("This listing is no longer current.")).toBeTruthy();
+    await act(async () => { resolve(detail(first)); });
+    const pane = screen.getByRole("region",{name:"Selected job details"});
+    expect(within(pane).queryByText("Published description for lever-analyst")).toBeNull();
+    expect((within(pane).getByRole("button",{name:"Apply",exact:true}) as HTMLButtonElement).disabled).toBe(true);
+    expect(choose).not.toHaveBeenCalled();
+  });
+
+  it("retries a failed read and does not expose a credentialed or executable employer link", async () => {
+    const row = {...job,job:{...baseJob,application_url:"javascript:alert(1)"}};
+    vi.mocked(getJobBrowserDetail).mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce(detail(row));
+    render(<SearchResultsPanel {...common} currentPage="jobs" data={{...general,all_jobs:[row]}} onChooseFlow={vi.fn()}/>);
+    fireEvent.click(screen.getByRole("button",{name:"View Junior Data Analyst at Example Oy"}));
+    fireEvent.click(await screen.findByRole("button",{name:"Retry job details"}));
+    expect(await screen.findByText("Published description for lever-analyst")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button",{name:"Apply",exact:true}));
+    expect((screen.getByRole("button",{name:"Prepare for AutoApply"}) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.queryByRole("link",{name:/Job posting/})).toBeNull();
   });
 });

@@ -11,6 +11,7 @@ import type {
   ProfileFactsResponse,
   SessionInfo,
   JobsResponse,
+  JobBrowserDetail,
   ManualJobPayload,
   PrivateSavedJob,
   PrivateSavedJobsResponse,
@@ -177,6 +178,10 @@ export function prepareJob(canonicalKey: string, expectedUserId: string): Promis
 
 export function getSession(signal?: AbortSignal): Promise<SessionInfo> {
   return workspaceRead<SessionInfo>("/api/v1/session", signal);
+}
+
+export function getJobBrowserDetail(canonicalKey: string, signal?: AbortSignal): Promise<JobBrowserDetail> {
+  return workspaceRead<JobBrowserDetail>("/api/v1/jobs/" + encodeURIComponent(canonicalKey) + "?browser=true", signal);
 }
 
 export function getJobs(signal?: AbortSignal): Promise<JobsResponse> {

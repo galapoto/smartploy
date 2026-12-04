@@ -1,0 +1,174 @@
+{
+  "schema": "smartploy-component-skill-evidence-v1",
+  "baseline_sha": "237bce81ce676a18efd1dc0b44c96c7fe655f7ff",
+  "user_outcome": "R002: choose an exact current job and inspect real source details while retaining the result list, filters and original application gates.",
+  "components": [
+    {
+      "name": "ui",
+      "paths": [
+        "web/src/SearchResultsPanel.tsx",
+        "web/src/SearchResultsPanel.test.tsx",
+        "web/src/App.tsx",
+        "web/src/App.test.tsx",
+        "web/src/types.ts",
+        "web/src/api.ts",
+        "web/src/api.test.ts",
+        "web/src/JobDetailPane.tsx",
+        "web/src/jobs-browser.css"
+      ],
+      "skills": [
+        {
+          "name": "Apple HIG foundations",
+          "repository": "https://github.com/raintree-technology/hig-doctor",
+          "commit": "a0f1e4ec3c5ada82e538710b54a344db63189d8b",
+          "path": "skills/hig-foundations/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Content-first split layout, adaptive tokens, direct native buttons, focus return and responsive detail screen."
+        },
+        {
+          "name": "UI/UX Pro Max",
+          "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+          "commit": "7e935ad920b390035e0e139bce555d091d14c70b",
+          "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Reduce actions per row, responsive layouts, visible focus, explicit loading and retry. Existing executable workflow expanded for actual new components."
+        },
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Write exact selection and safety regressions before production patch; separate local RED not executed."
+        }
+      ],
+      "applied_method": "Adapt existing search projection, use canonical selection, scoped native buttons, theme tokens, responsive focus, allowlisted detail request and cancellation.",
+      "reuse_provenance": "ADAPTED owned SmartPloy 237bce81ce676a18efd1dc0b44c96c7fe655f7ff, D1/D2/D4 file seams in run evidence. COPIED external: none. MIT shadcn Card reviewed at 8ab27715521cbd4f87ae6886cd989cbb678f6de7; existing CSS sufficient. NEW compact pane/projection/tests only.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact first-party implementation and authorized source are available; no opaque executable or competitor behavior reconstruction needed.",
+      "tests": "Regression expectations authored before patch. Separate local RED not executed. Exact CI browser, unit, API, pinned skill tooling, native and signed-in verification required.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "backend",
+      "paths": [
+        "smartploy/api.py"
+      ],
+      "skills": [
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Write exact selection and safety regressions before production patch; separate local RED not executed."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Use exact candidate test outputs and do not claim qualification or live until observed."
+        }
+      ],
+      "applied_method": "Additive explicit field projection from existing get_job; retain existing API and authentication.",
+      "reuse_provenance": "ADAPTED owned SmartPloy 237bce81ce676a18efd1dc0b44c96c7fe655f7ff, D1/D2/D4 file seams in run evidence. COPIED external: none. MIT shadcn Card reviewed at 8ab27715521cbd4f87ae6886cd989cbb678f6de7; existing CSS sufficient. NEW compact pane/projection/tests only.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact first-party implementation and authorized source are available; no opaque executable or competitor behavior reconstruction needed.",
+      "tests": "Regression expectations authored before patch. Separate local RED not executed. Exact CI browser, unit, API, pinned skill tooling, native and signed-in verification required.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "qa",
+      "paths": [
+        "tests/test_api.py",
+        "web/browser-tests/onboarding.e2e.ts"
+      ],
+      "skills": [
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Write exact selection and safety regressions before production patch; separate local RED not executed."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Use exact candidate test outputs and do not claim qualification or live until observed."
+        }
+      ],
+      "applied_method": "Keep dashboard contracts and test exact selected job, safety, retry, responsive behavior and callback.",
+      "reuse_provenance": "ADAPTED owned SmartPloy 237bce81ce676a18efd1dc0b44c96c7fe655f7ff, D1/D2/D4 file seams in run evidence. COPIED external: none. MIT shadcn Card reviewed at 8ab27715521cbd4f87ae6886cd989cbb678f6de7; existing CSS sufficient. NEW compact pane/projection/tests only.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact first-party implementation and authorized source are available; no opaque executable or competitor behavior reconstruction needed.",
+      "tests": "Regression expectations authored before patch. Separate local RED not executed. Exact CI browser, unit, API, pinned skill tooling, native and signed-in verification required.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "ci",
+      "paths": [
+        ".github/workflows/smartploy-ui-skill-tooling.yml"
+      ],
+      "skills": [
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Write exact selection and safety regressions before production patch; separate local RED not executed."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Use exact candidate test outputs and do not claim qualification or live until observed."
+        }
+      ],
+      "applied_method": "Extend existing pinned UI tooling trigger and detector inputs, no permissions/gate relaxation.",
+      "reuse_provenance": "ADAPTED owned SmartPloy 237bce81ce676a18efd1dc0b44c96c7fe655f7ff, D1/D2/D4 file seams in run evidence. COPIED external: none. MIT shadcn Card reviewed at 8ab27715521cbd4f87ae6886cd989cbb678f6de7; existing CSS sufficient. NEW compact pane/projection/tests only.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact first-party implementation and authorized source are available; no opaque executable or competitor behavior reconstruction needed.",
+      "tests": "Regression expectations authored before patch. Separate local RED not executed. Exact CI browser, unit, API, pinned skill tooling, native and signed-in verification required.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "docs",
+      "paths": [
+        "docs/roadmap-2027/evidence/R002/record.md"
+      ],
+      "skills": [
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Write exact selection and safety regressions before production patch; separate local RED not executed."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Use exact candidate test outputs and do not claim qualification or live until observed."
+        }
+      ],
+      "applied_method": "Record scoped lease, exact base, source and unresolved field qualification.",
+      "reuse_provenance": "ADAPTED owned SmartPloy 237bce81ce676a18efd1dc0b44c96c7fe655f7ff, D1/D2/D4 file seams in run evidence. COPIED external: none. MIT shadcn Card reviewed at 8ab27715521cbd4f87ae6886cd989cbb678f6de7; existing CSS sufficient. NEW compact pane/projection/tests only.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact first-party implementation and authorized source are available; no opaque executable or competitor behavior reconstruction needed.",
+      "tests": "Regression expectations authored before patch. Separate local RED not executed. Exact CI browser, unit, API, pinned skill tooling, native and signed-in verification required.",
+      "measured_seconds": "NOT_MEASURED"
+    }
+  ]
+}

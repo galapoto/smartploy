@@ -3365,10 +3365,33 @@ def create_app(
             raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     @app.get("/api/v1/jobs/{canonical_key}")
-    def get_job(canonical_key: str) -> dict[str, Any]:
+    def get_job(canonical_key: str, browser: bool = False) -> dict[str, Any]:
         item = active.get_job(canonical_key)
         if item is None:
             raise HTTPException(status_code=404, detail="job not found")
+        if browser:
+            # R002: one canonical, read-only vacancy projection. Never include
+            # raw observations, ingestion metadata or private profile evidence.
+            job = item.job
+            return {
+                "canonical_key": item.canonical_key,
+                "source_current": item.source_current,
+                "posted_at": item.posted_at,
+                "first_seen_at": item.first_seen_at,
+                "last_seen_at": item.last_seen_at,
+                "job": {
+                    "company": job.company,
+                    "role_title": job.role_title,
+                    "description": job.description,
+                    "requirements": list(job.requirements),
+                    "nice_to_have": list(job.nice_to_have),
+                    "application_url": job.application_url,
+                    "location": job.location,
+                    "work_mode": job.work_mode,
+                    "deadline": job.deadline,
+                    "language": job.language,
+                },
+            }
         return item.to_dict()
 
     @app.post("/api/v1/jobs/{canonical_key}/obumai")
