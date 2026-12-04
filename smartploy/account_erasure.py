@@ -256,7 +256,7 @@ EXPECTED_OWNER_TABLES = frozenset({
     "smartploy_application_preparations", "smartploy_applications",
     "smartploy_application_workspaces", "smartploy_browser_receipts",
     "smartploy_application_agents",
-    "smartploy_search_preferences", "smartploy_private_saved_jobs",
+    "smartploy_search_preferences", "smartploy_private_saved_jobs", "smartploy_social_profiles",
     "smartploy_obumai_consents", "smartploy_obumai_consent_events",
     "smartploy_obumai_dispatch_attempts",
     "smartploy_employer_submit_claims",
@@ -325,6 +325,10 @@ def inspect_quarantined_account(
         "search_preferences": (
             "SELECT count(*) FROM smartploy_search_preferences WHERE profile_id=%s",
             (profile_id,),
+        ),
+        "social_profiles": (
+            "SELECT count(*) FROM smartploy_social_profiles WHERE user_id=%s",
+            (user_id,),
         ),
         "private_saved_jobs": (
             "SELECT count(*) FROM smartploy_private_saved_jobs WHERE profile_id=%s",

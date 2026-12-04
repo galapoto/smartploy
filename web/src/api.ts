@@ -945,3 +945,24 @@ export function revokeJobAIConsent(consentId: string, expectedUserId: string):
     method: "DELETE"
   }, expectedUserId);
 }
+
+
+export function getProfessionalProfile(signal?: AbortSignal): Promise<import("./types").ProfessionalProfileResponse> {
+  return workspaceRead<import("./types").ProfessionalProfileResponse>("/api/v1/social/profile", signal);
+}
+
+export function saveProfessionalProfile(
+  value: import("./types").ProfessionalProfileUpdate, expectedUserId: string,
+): Promise<import("./types").ProfessionalProfileResponse> {
+  return request<import("./types").ProfessionalProfileResponse>("/api/v1/social/profile", {
+    method: "PUT", body: JSON.stringify(value),
+  }, expectedUserId);
+}
+
+export function deleteProfessionalProfile(
+  revision: string, expectedUserId: string,
+): Promise<import("./types").ProfessionalProfileResponse> {
+  return request<import("./types").ProfessionalProfileResponse>("/api/v1/social/profile", {
+    method: "DELETE", body: JSON.stringify({ expected_revision: revision }),
+  }, expectedUserId);
+}
