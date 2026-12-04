@@ -155,7 +155,12 @@ export default function SearchResultsPanel(props: {
   useLayoutEffect(() => {
     if (selected && window.matchMedia?.("(max-width: 1050px)").matches) {
       detailTitle.current?.focus({preventScroll:true});
-      detailTitle.current?.scrollIntoView({block:"start"});
+      const detail = detailTitle.current?.closest(".jobs-browser-detail");
+      if (detail) {
+        const header = document.querySelector(".site-header");
+        const headerHeight = header?.getBoundingClientRect().height ?? 0;
+        window.scrollTo({top:Math.max(0,window.scrollY + detail.getBoundingClientRect().top - headerHeight - 8),behavior:"instant"});
+      }
     } else if (!selected && restore.current) {
       restore.current = false;
       returnRow.current?.focus({preventScroll:true});
@@ -204,9 +209,9 @@ export default function SearchResultsPanel(props: {
     </div> : null}
     <div className="search-mode-bar" role="group" aria-label="Search experience">
       <div className="search-mode-choices">
-        <button type="button" className={!general ? "active" : ""}
+        <button type="button" className={!general ? "active" : ""} aria-pressed={!general}
           onClick={() => props.onChangeMode("personalized")}><SlidersHorizontal size={15}/> Personalized</button>
-        <button type="button" className={general ? "active" : ""}
+        <button type="button" className={general ? "active" : ""} aria-pressed={general}
           onClick={() => props.onChangeMode("general")}><Globe2 size={15}/> General search</button>
       </div>
       <button type="button" className="text-link" onClick={props.onChangeCriteria}>
@@ -215,9 +220,9 @@ export default function SearchResultsPanel(props: {
     </div>
     <div className="job-filter-bar">
       {!general ? <div className="tabs" role="group" aria-label="Match lists">
-        <button type="button" className={props.view === "top" ? "active" : ""}
+        <button type="button" className={props.view === "top" ? "active" : ""} aria-pressed={props.view === "top"}
           onClick={() => props.onView("top")}>Recommended ({data?.recommendations.length || 0})</button>
-        <button type="button" className={props.view === "possible" ? "active" : ""}
+        <button type="button" className={props.view === "possible" ? "active" : ""} aria-pressed={props.view === "possible"}
           onClick={() => props.onView("possible")}>Explore more ({data?.broader.length || 0})</button>
       </div> : <div className="general-job-count">
         <Search size={15}/> {data?.available_count ?? 0} current job listings

@@ -2039,6 +2039,13 @@ test("R002 responsive exact vacancy browser retains filters and returns keyboard
     await row.click();
     await expect(pane.getByRole("heading",{name:"Software Tester"})).toBeVisible();
     await expect(row).toBeHidden();
+    // The sticky header must not overlap the title or Back control.
+    await expect.poll(async () => page.evaluate(() => {
+      const header = document.querySelector(".site-header")!.getBoundingClientRect();
+      const back = document.querySelector(".jobs-browser-back")!.getBoundingClientRect();
+      return back.top >= header.bottom - 1 && back.bottom <= innerHeight;
+    })).toBe(true);
+    await expect(page.getByRole("button",{name:"Edit criteria"})).toHaveCSS("color","rgb(85, 218, 227)");
     expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
     await evidence(page,"r002-jobs-dark-"+width+".png");
     await pane.getByRole("button",{name:"Back to results"}).click();
