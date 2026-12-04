@@ -171,6 +171,7 @@ jobs:
             .ui-tooling-results
             web/.ux-tooling/first-cv.html
             web/.ux-tooling/saved-cv.html
+            web/.ux-tooling/private-profile.html
           if-no-files-found: warn
           retention-days: 7
           include-hidden-files: true

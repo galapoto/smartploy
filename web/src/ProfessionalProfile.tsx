@@ -42,7 +42,7 @@ export function ProfessionalProfileEditor({ draft, saved, busy, status, error, o
         <label htmlFor="sp-professional-headline">Headline</label>
         <input id="sp-professional-headline" value={draft.headline} maxLength={120} disabled={busy}
           onChange={event => onChange({ ...draft, headline: event.target.value })} />
-        <label htmlFor="sp-professional-bio">Bio</label>
+        <label htmlFor="sp-professional-bio">About</label>
         <textarea id="sp-professional-bio" value={draft.bio} maxLength={1000} rows={5} disabled={busy}
           onChange={event => onChange({ ...draft, bio: event.target.value })} />
         {error ? <div className="sp-professional-error" role="alert">{error}
