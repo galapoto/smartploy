@@ -1,0 +1,216 @@
+{
+  "schema": "smartploy-component-skill-evidence-v1",
+  "baseline_sha": "76eb428a48e602f595a3d1e28883b6de4e611818",
+  "user_outcome": "R003: search the shared General vacancy ledger without full-catalogue transfer; bounded pages, exact filters and retained selected job.",
+  "components": [
+    {
+      "name": "backend",
+      "paths": [
+        "smartploy/storage.py",
+        "smartploy/search_preferences.py",
+        "smartploy/career_scope.py",
+        "smartploy/api.py",
+        "smartploy/job_discovery.py"
+      ],
+      "skills": [
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Author exact 1200-row, cursor, stale query, filtering and page UI regressions before production patch. Separate local RED unavailable; no pass claim."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Verify exact PostgreSQL plan, payload, tests, native/main CI and live scope before release; report missing evidence."
+        }
+      ],
+      "applied_method": "Reuse public card, title predicates, tenant context and existing repository; use SQL keyset pagination and strict query-bound cursor.",
+      "reuse_provenance": "ADAPTED owned SmartPloy 76eb428a48e602f595a3d1e28883b6de4e611818: _job_card, search_jobs, career_scope patterns, storage, tenant_context, workspaceRead, R002 selection. COPIED external: none. PostgreSQL documentation checked for native ARE/index behavior. NEW only General query/cursor, additive index, bounded integration and tests.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact permitted first-party source and native PostgreSQL functionality available; no opaque executable reconstruction needed.",
+      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "qa",
+      "paths": [
+        "tests/test_storage_postgres.py",
+        "tests/test_search_preferences.py",
+        "web/browser-tests/onboarding.e2e.ts"
+      ],
+      "skills": [
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Author exact 1200-row, cursor, stale query, filtering and page UI regressions before production patch. Separate local RED unavailable; no pass claim."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Verify exact PostgreSQL plan, payload, tests, native/main CI and live scope before release; report missing evidence."
+        }
+      ],
+      "applied_method": "Real PostgreSQL 1200+12 fixture, count/no full ledger, cursor, actual plan/payload, UI page append, stale responses and browser regression.",
+      "reuse_provenance": "ADAPTED owned SmartPloy 76eb428a48e602f595a3d1e28883b6de4e611818: _job_card, search_jobs, career_scope patterns, storage, tenant_context, workspaceRead, R002 selection. COPIED external: none. PostgreSQL documentation checked for native ARE/index behavior. NEW only General query/cursor, additive index, bounded integration and tests.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact permitted first-party source and native PostgreSQL functionality available; no opaque executable reconstruction needed.",
+      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "ui",
+      "paths": [
+        "web/src/SearchResultsPanel.tsx",
+        "web/src/SearchResultsPanel.test.tsx",
+        "web/src/App.tsx",
+        "web/src/App.test.tsx",
+        "web/src/api.ts",
+        "web/src/types.ts",
+        "web/src/api.test.ts"
+      ],
+      "skills": [
+        {
+          "name": "Apple HIG foundations",
+          "repository": "https://github.com/raintree-technology/hig-doctor",
+          "commit": "a0f1e4ec3c5ada82e538710b54a344db63189d8b",
+          "path": "skills/hig-foundations/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Keep existing neutral responsive list/detail; disclose loading, empty, retry; no dormant control and preserve selection."
+        },
+        {
+          "name": "UI/UX Pro Max",
+          "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+          "commit": "7e935ad920b390035e0e139bce555d091d14c70b",
+          "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Use bounded progressive disclosure, cancellation, accessible retry and existing native controls. Actual tooling workflow triggered."
+        },
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Author exact 1200-row, cursor, stale query, filtering and page UI regressions before production patch. Separate local RED unavailable; no pass claim."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Verify exact PostgreSQL plan, payload, tests, native/main CI and live scope before release; report missing evidence."
+        }
+      ],
+      "applied_method": "Opt in to metadata and scoped, abortable 8/25-item queries; preserve selection, filters, retry and prior R002 behavior.",
+      "reuse_provenance": "ADAPTED owned SmartPloy 76eb428a48e602f595a3d1e28883b6de4e611818: _job_card, search_jobs, career_scope patterns, storage, tenant_context, workspaceRead, R002 selection. COPIED external: none. PostgreSQL documentation checked for native ARE/index behavior. NEW only General query/cursor, additive index, bounded integration and tests.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact permitted first-party source and native PostgreSQL functionality available; no opaque executable reconstruction needed.",
+      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "ci",
+      "paths": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/smartploy-ui-skill-tooling.yml"
+      ],
+      "skills": [
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Author exact 1200-row, cursor, stale query, filtering and page UI regressions before production patch. Separate local RED unavailable; no pass claim."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Verify exact PostgreSQL plan, payload, tests, native/main CI and live scope before release; report missing evidence."
+        }
+      ],
+      "applied_method": "Run exact real PG benchmark and existing actual UI toolchain; no gate or permission weakened.",
+      "reuse_provenance": "ADAPTED owned SmartPloy 76eb428a48e602f595a3d1e28883b6de4e611818: _job_card, search_jobs, career_scope patterns, storage, tenant_context, workspaceRead, R002 selection. COPIED external: none. PostgreSQL documentation checked for native ARE/index behavior. NEW only General query/cursor, additive index, bounded integration and tests.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact permitted first-party source and native PostgreSQL functionality available; no opaque executable reconstruction needed.",
+      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "data",
+      "paths": [
+        "migrations/030_job_query.sql"
+      ],
+      "skills": [
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Author exact 1200-row, cursor, stale query, filtering and page UI regressions before production patch. Separate local RED unavailable; no pass claim."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Verify exact PostgreSQL plan, payload, tests, native/main CI and live scope before release; report missing evidence."
+        }
+      ],
+      "applied_method": "Add idempotent partial B-tree order index on existing columns; require measured EXPLAIN fixture, backward-compatible rollback.",
+      "reuse_provenance": "ADAPTED owned SmartPloy 76eb428a48e602f595a3d1e28883b6de4e611818: _job_card, search_jobs, career_scope patterns, storage, tenant_context, workspaceRead, R002 selection. COPIED external: none. PostgreSQL documentation checked for native ARE/index behavior. NEW only General query/cursor, additive index, bounded integration and tests.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact permitted first-party source and native PostgreSQL functionality available; no opaque executable reconstruction needed.",
+      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "docs",
+      "paths": [
+        "docs/roadmap-2027/evidence/R003/record.md"
+      ],
+      "skills": [
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Author exact 1200-row, cursor, stale query, filtering and page UI regressions before production patch. Separate local RED unavailable; no pass claim."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Verify exact PostgreSQL plan, payload, tests, native/main CI and live scope before release; report missing evidence."
+        }
+      ],
+      "applied_method": "Record exact approved card, reuse, lease, scope, limitations and release handoff.",
+      "reuse_provenance": "ADAPTED owned SmartPloy 76eb428a48e602f595a3d1e28883b6de4e611818: _job_card, search_jobs, career_scope patterns, storage, tenant_context, workspaceRead, R002 selection. COPIED external: none. PostgreSQL documentation checked for native ARE/index behavior. NEW only General query/cursor, additive index, bounded integration and tests.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact permitted first-party source and native PostgreSQL functionality available; no opaque executable reconstruction needed.",
+      "tests": "Regression expectations written first; local network/PostgreSQL unavailable, separate RED not executed. Exact GitHub real PostgreSQL fixture/plan, frontend/browser, actual tooling and native CI pending. No claim of pass or live.",
+      "measured_seconds": "NOT_MEASURED"
+    }
+  ]
+}

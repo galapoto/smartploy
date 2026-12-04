@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Check, ChevronDown, Globe2, MapPin, Search, SlidersHorizontal, Target } from "lucide-react";
-import type { SearchResults, SearchJobCard } from "./types";
+import type { SearchResults, SearchJobCard, GeneralJobQuery } from "./types";
+import { getJobDiscovery } from "./api";
 import JobDetailPane from "./JobDetailPane";
 import "./jobs-browser.css";
 import { listingObservationLabels, safeExternalJobUrl, scoreBand, sectorLabel, type SectorFilter, type DisplayMode } from "./lib";
@@ -85,6 +86,53 @@ function JobCard(props: {
   </article>;
 }
 
+type GeneralPages = {
+  scope: string; items: SearchJobCard[]; cursor: string | null;
+  status: "loading" | "ready" | "failed" | "loading_more" | "more_failed";
+};
+
+function useGeneralPages(enabled: boolean, query: GeneralJobQuery, data: SearchResults | null) {
+  const scope = JSON.stringify(query);
+  const [page,setPage] = useState<GeneralPages | null>(null);
+  const [retry,setRetry] = useState(0);
+  const operation = useRef<{controller:AbortController; busy:boolean} | null>(null);
+  useEffect(()=>{
+    if (!enabled) return;
+    const controller = new AbortController();
+    const active = {controller,busy:true};
+    operation.current=active;
+    setPage({scope,items:[],cursor:null,status:"loading"});
+    // Let typing coalesce; superseded requests are cancelled, never published.
+    const timer = window.setTimeout(()=>{
+      void getJobDiscovery(JSON.parse(scope) as GeneralJobQuery,"",controller.signal).then(result=>{
+        if (controller.signal.aborted || operation.current !== active) return;
+        setPage({scope,items:result.items,cursor:result.has_more?result.next_cursor:null,status:"ready"});
+      }).catch(()=>{
+        if (!controller.signal.aborted && operation.current === active)
+          setPage({scope,items:[],cursor:null,status:"failed"});
+      }).finally(()=>{active.busy=false;});
+    },120);
+    return ()=>{window.clearTimeout(timer);controller.abort();};
+  },[enabled,scope,retry,data]);
+  const current = enabled && page?.scope === scope ? page : null;
+  const more = () => {
+    const active=operation.current;
+    if (!enabled || !current?.cursor || !active || active.busy || active.controller.signal.aborted) return;
+    active.busy=true;
+    const cursor=current.cursor;
+    setPage({...current,status:"loading_more"});
+    void getJobDiscovery(JSON.parse(scope) as GeneralJobQuery,cursor,active.controller.signal).then(result=>{
+      if (active.controller.signal.aborted || operation.current !== active) return;
+      const known=new Map(current.items.map(row=>[row.canonical_key,row]));
+      for (const row of result.items) known.set(row.canonical_key,row);
+      setPage({scope,items:[...known.values()],cursor:result.has_more?result.next_cursor:null,status:"ready"});
+    }).catch(()=>{
+      if (!active.controller.signal.aborted && operation.current===active) setPage({...current,status:"more_failed"});
+    }).finally(()=>{active.busy=false;});
+  };
+  return {current,more,retry:()=>setRetry(value=>value+1)};
+}
+
 export default function SearchResultsPanel(props: {
   data: SearchResults | null;
   search: string;
@@ -115,6 +163,11 @@ export default function SearchResultsPanel(props: {
   const [careerFocus, setCareerFocus] = useState<"it_planning" | "all">("it_planning");
   const [levelFocus, setLevelFocus] = useState<"junior_unspecified" | "all">("junior_unspecified");
   const [kindFocus, setKindFocus] = useState<"all" | "early_career" | "jobs">("all");
+  const serverGeneral = general && data?.general_paged === true;
+  const pages = useGeneralPages(serverGeneral,{
+    query:props.search.trim(),location:"",sector:props.sector,career:careerFocus,
+    experience:levelFocus,kind:kindFocus,limit:props.currentPage === "jobs" ? 25 : 8,
+  },data);
   const all = general ? data?.all_jobs || [] :
     props.view === "top" ? data?.recommendations || [] : data?.broader || [];
   const rows = useMemo(() => {
@@ -143,7 +196,8 @@ export default function SearchResultsPanel(props: {
   const [visibleLimit, setVisibleLimit] = useState(30);
   useEffect(() => { setVisibleLimit(30); },
     [props.currentPage, props.search, props.sector, props.view, general, careerFocus, levelFocus, kindFocus]);
-  const shown = rows.slice(0, props.currentPage === "dashboard" ? 8 : visibleLimit);
+  const shown = serverGeneral ? pages.current?.items || [] : rows.slice(0, props.currentPage === "dashboard" ? 8 : visibleLimit);
+  const pageStatus = pages.current?.status ?? "loading";
   const scope = JSON.stringify([props.currentPage, props.search, props.sector, props.view, data?.mode, careerFocus, levelFocus, kindFocus]);
   const [selection, setSelection] = useState<{key:string; scope:string} | null>(null);
   const selected = selection?.scope === scope ? shown.find(item => item.canonical_key === selection.key) : undefined;
@@ -254,7 +308,7 @@ export default function SearchResultsPanel(props: {
       </div>
     </div>
     {general ? <p className="muted" role="status">
-      Showing {rows.length} of {data?.available_count ?? 0} current listings.
+      {serverGeneral ? `${shown.length} matching jobs loaded.` : `Showing ${rows.length} of ${data?.available_count ?? 0} current listings.`}
       {careerFocus === "it_planning" ? " Unrelated driving and other titles are hidden in this view, not deleted." : " All occupations selected."}
       {levelFocus === "junior_unspecified" ? " Senior-labelled titles are hidden; missing experience labels are not treated as verified junior jobs." : ""}
     </p> : null}
@@ -285,7 +339,11 @@ export default function SearchResultsPanel(props: {
         busy={props.busyKey === item.canonical_key}
         onPrepare={() => props.onPrepare(item.canonical_key)}
         onChooseFlow={props.onChooseFlow ? (mode) => props.onChooseFlow!(item.canonical_key, mode) : undefined}/>)}
-      {!shown.length ? <div className="empty-state">
+      {serverGeneral && pageStatus === "loading" ? <p role="status" className="muted">Loading matching jobs…</p> : null}
+      {serverGeneral && pageStatus === "failed" ? <div className="empty-state">
+        <h3>Job search unavailable</h3><button type="button" className="secondary-btn" onClick={pages.retry}>Retry job search</button>
+      </div> : null}
+      {!shown.length && (!serverGeneral || pageStatus === "ready") ? <div className="empty-state">
         <BriefcaseBusiness size={30}/>
         <h3>{general ? "No jobs for these filters" : props.view === "top" ?
           "No recommended roles in the current sources yet" : "No more jobs for these filters"}</h3>
@@ -295,10 +353,15 @@ export default function SearchResultsPanel(props: {
           Adjust search criteria <ArrowRight size={15}/>
         </button>
       </div> : null}
-      {props.currentPage === "jobs" && rows.length > 30 ? <p className="muted" role="status">Showing {shown.length} of {rows.length} matching jobs</p> : null}
-      {props.currentPage === "jobs" && shown.length < rows.length ? <button type="button" className="secondary-btn search-more"
+      {!serverGeneral && props.currentPage === "jobs" && rows.length > 30 ? <p className="muted" role="status">Showing {shown.length} of {rows.length} matching jobs</p> : null}
+      {!serverGeneral && props.currentPage === "jobs" && shown.length < rows.length ? <button type="button" className="secondary-btn search-more"
         onClick={() => setVisibleLimit(limit => limit + 30)}>Load more jobs</button> : null}
-      {props.currentPage === "dashboard" && rows.length > 8 ? <button type="button"
+      {serverGeneral && props.currentPage === "jobs" && pages.current?.cursor ? <button type="button"
+        className="secondary-btn search-more" disabled={pageStatus === "loading_more"} onClick={pages.more}>
+        {pageStatus === "loading_more" ? "Loading more jobs…" : pageStatus === "more_failed" ? "Retry loading more jobs" : "Load more jobs"}</button> : null}
+      {serverGeneral && props.currentPage === "dashboard" && pages.current?.cursor ? <button type="button"
+        className="secondary-btn search-more" onClick={props.onAllJobs}>See all jobs <ArrowRight size={15}/></button> : null}
+      {!serverGeneral && props.currentPage === "dashboard" && rows.length > 8 ? <button type="button"
         className="secondary-btn search-more" onClick={props.onAllJobs}>
         See all {rows.length} jobs <ArrowRight size={15}/>
       </button> : null}

@@ -248,3 +248,18 @@ describe("R002 bounded canonical browser read", () => {
     expect(init.signal).toBeInstanceOf(AbortSignal);
   });
 });
+
+describe("R003 General cursor query",()=>{
+  it("encodes literal filters and uses a bounded metadata request",async()=>{
+    const controller=new AbortController();
+    await api.getJobDiscovery({query:"C++ & data",location:"Helsinki",sector:"all",career:"all",experience:"all",kind:"all",limit:25},"cursor-2",controller.signal);
+    const [url,init]=fetchSpy.mock.calls[0] as [string,RequestInit];
+    const params=new URL(url,"https://smartploy.invalid").searchParams;
+    expect(params.get("query")).toBe("C++ & data");
+    expect(params.get("cursor")).toBe("cursor-2");
+    expect(params.get("limit")).toBe("25");
+    expect(init.signal).toBeInstanceOf(AbortSignal);
+    await api.getSearchResults(controller.signal,true);
+    expect(fetchSpy.mock.calls[1][0]).toContain("bounded_general=true");
+  });
+});

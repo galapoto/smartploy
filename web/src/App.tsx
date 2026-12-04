@@ -544,7 +544,7 @@ export default function App() {
       // Each result batch is independently verified before touching private UI.
       setDiscoveryStatus("loading");
       const hydrateSearch = async () => {
-        const [result] = await Promise.allSettled([getSearchResults(signal)]);
+        const [result] = await Promise.allSettled([getSearchResults(signal, true)]);
         if (!await verify("Your signed-in account changed during job loading. Reload this workspace.")) return;
         if (result.status === "fulfilled") {
           setDiscovery(result.value); setDiscoveryStatus("ready");
@@ -730,7 +730,7 @@ export default function App() {
       await requireSameAccount();
       const result = await updateSearchPreferences(next, expectedUserId);
       await requireSameAccount();
-      const fresh = await getSearchResults();
+      const fresh = await getSearchResults(undefined, true);
       await requireSameAccount();
 
       // Reuse the ORIGINAL signed-in private POST after *every* saved

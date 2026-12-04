@@ -6,6 +6,7 @@ on:
       - fix/v4-fast-monochrome-20261124
       - run/R001-white-first
       - run/R002-job-browser
+      - run/R003-job-query
     paths:
       - .github/workflows/smartploy-ui-skill-tooling.yml
       - web/src/StartChoices.tsx

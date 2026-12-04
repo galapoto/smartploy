@@ -12,6 +12,8 @@ from typing import Any, Protocol
 from psycopg import connect
 from psycopg.types.json import Jsonb
 
+from .job_discovery import Anchor, GeneralJobQuery, candidate_anchor, general_query_sql, memory_matches
+
 from .domain import (
     JobCandidate,
     JobRecord,
@@ -72,6 +74,8 @@ class JobRepository(Protocol):
     def upsert(self, candidate: JobCandidate, observation: SourceObservation | None = None) -> JobCandidate: ...
     def get(self, canonical_key: str) -> JobCandidate | None: ...
     def values(self) -> list[JobCandidate]: ...
+    def current_job_count(self) -> int: ...
+    def general_job_rows(self, query: GeneralJobQuery, anchor: Anchor | None) -> list[tuple[JobCandidate, Anchor]]: ...
     def mark_closed(self, canonical_key: str, *, closed_at: str | None = None) -> JobCandidate: ...
     def retire_source_external_id(
         self,
@@ -279,6 +283,14 @@ class MemoryJobRepository:
             key=lambda item: (item.last_seen_at, item.canonical_key),
             reverse=True,
         )
+
+    def current_job_count(self) -> int:
+        return sum(item.source_current for item in self._items.values())
+
+    def general_job_rows(self, query: GeneralJobQuery, anchor: Anchor | None) -> list[tuple[JobCandidate, Anchor]]:
+        rows = [(item, candidate_anchor(item)) for item in self._items.values() if memory_matches(item, query)]
+        rows = [row for row in rows if anchor is None or row[1] < anchor]
+        return sorted(rows, key=lambda row: row[1], reverse=True)[:query.limit + 1]
 
     def mark_closed(self, canonical_key: str, *, closed_at: str | None = None) -> JobCandidate:
         current = self._items[canonical_key]
@@ -549,6 +561,20 @@ class PostgresJobRepository:
                 cur.execute("SELECT candidate FROM smartploy_jobs ORDER BY last_seen_at DESC, canonical_key")
                 rows = cur.fetchall()
         return [_candidate_from_dict(row[0]) for row in rows]
+
+    def current_job_count(self) -> int:
+        with connect(self.dsn) as conn:
+            with conn.cursor() as cur:
+                cur.execute("SELECT count(*) FROM smartploy_jobs WHERE source_current")
+                return int(cur.fetchone()[0])
+
+    def general_job_rows(self, query: GeneralJobQuery, anchor: Anchor | None) -> list[tuple[JobCandidate, Anchor]]:
+        sql, params = general_query_sql(query, anchor)
+        with connect(self.dsn) as conn:
+            with conn.cursor() as cur:
+                cur.execute(sql, params)
+                rows = cur.fetchall()
+        return [(_candidate_from_dict(row[0]), (row[1], row[2], row[3])) for row in rows]
 
     def mark_closed(self, canonical_key: str, *, closed_at: str | None = None) -> JobCandidate:
         current = self.get(canonical_key)

@@ -323,6 +323,13 @@ def _job_card(candidate: JobCandidate) -> dict[str, Any]:
     }
 
 
+def general_job_card(candidate: JobCandidate) -> dict[str, Any]:
+    """Reuse the legacy public projection without ranking or profile inputs."""
+    return {"canonical_key": candidate.canonical_key, "job": _job_card(candidate),
+            "preference_score": None, "reasons": [], "unknown_fields": [],
+            "mismatched_fields": [], "lane": "all"}
+
+
 def _alignment(
     candidate: JobCandidate, pref: SearchPreferences,
 ) -> tuple[int, list[str], list[str], list[str], bool]:
@@ -479,11 +486,7 @@ def search_jobs(candidates: Sequence[JobCandidate], pref: SearchPreferences) -> 
     if pref.mode == "general":
         return {
             "mode": "general", "completed": True, "recommendations": [],
-            "broader": [], "all_jobs": [
-                {"canonical_key": j.canonical_key, "job": _job_card(j),
-                 "preference_score": None, "reasons": [], "unknown_fields": [],
-                 "mismatched_fields": [], "lane": "all"} for j in current
-            ],
+            "broader": [], "all_jobs": [general_job_card(j) for j in current],
             "available_count": len(current), "score_kind": "none",
         }
 

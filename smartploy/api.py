@@ -110,6 +110,7 @@ from .preparations import (
 )
 from .profile_storage import MemoryProfileRepository, PostgresProfileRepository
 from .search_preferences import SearchPreferenceConflict, SearchPreferenceError, search_jobs
+from .job_discovery import GeneralJobQuery, general_job_page
 from .search_preference_storage import MemorySearchPreferenceRepository, PostgresSearchPreferenceRepository
 from .service import SmartployService
 from .storage import MemoryJobRepository, PostgresJobRepository
@@ -1515,12 +1516,44 @@ def create_app(
         return prefs.to_dict()
 
     @app.get("/api/v1/search-results")
-    def user_search_results(request: Request) -> dict[str, Any]:
+    def user_search_results(request: Request, response: Response, bounded_general: bool = False) -> dict[str, Any]:
         tenant, _ = tenant_context(request)
         profile_id = tenant.profile_repository.profile_id
         preferences = app.state.search_preferences.get(profile_id)
+        if bounded_general and (not preferences.completed or preferences.mode == "general"):
+            response.headers["Cache-Control"] = "private, no-store"
+            return {
+                "mode": "general" if preferences.completed else "setup_required",
+                "completed": preferences.completed, "recommendations": [], "broader": [], "all_jobs": [],
+                "available_count": tenant.repository.current_job_count(), "score_kind": "none",
+                "general_paged": preferences.completed, "external_actions_authorized": False,
+            }
         result = search_jobs(tenant.list_jobs(), preferences)
         return {**result, "external_actions_authorized": False}
+
+    @app.get("/api/v1/job-discovery")
+    def discover_general_jobs(
+        request: Request,
+        mode: Literal["general"] = "general",
+        query: str = Query(default="", max_length=120),
+        location: str = Query(default="", max_length=120),
+        sector: Literal["all", "public", "private", "unknown"] = "all",
+        career: Literal["all", "it_planning"] = "all",
+        experience: Literal["all", "junior_unspecified"] = "all",
+        kind: Literal["all", "early_career", "jobs"] = "all",
+        limit: int = Query(default=25, ge=1, le=50),
+        cursor: str = Query(default="", max_length=2048),
+    ) -> JSONResponse:
+        tenant, _ = tenant_context(request)
+        try:
+            result = general_job_page(tenant.repository, GeneralJobQuery(
+                query=query, location=location, sector=sector, career=career,
+                experience=experience, kind=kind, limit=limit,
+            ), cursor)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail="Invalid General search or cursor",
+                                headers={"Cache-Control": "private, no-store"}) from exc
+        return JSONResponse(result, headers={"Cache-Control": "private, no-store"})
 
     @app.post("/api/v1/auto-draft/prepare")
     def prepare_automatic_application_drafts(request: Request) -> JSONResponse:

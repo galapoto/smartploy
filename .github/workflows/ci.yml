@@ -54,6 +54,8 @@ jobs:
         run: python -m compileall smartploy scripts tests
       - name: Test
         run: pytest -q
+      - name: R003 actual PostgreSQL query and payload evidence (synthetic only)
+        run: pytest -q -s tests/test_storage_postgres.py::test_r003_general_keyset_pagination_and_real_query_plan
       - name: AutoApply E2E contract (synthetic employer, real PostgreSQL)
         run: pytest -q tests/test_autoapply_e2e_contract.py
       - name: Offline bilingual search-quality gate (synthetic only)
