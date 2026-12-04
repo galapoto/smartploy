@@ -392,9 +392,10 @@ describe("R002 exact-job browser", () => {
     expect(within(pane).getByText("Employer 42",{exact:false})).toBeTruthy();
     expect(within(pane).getByText("Published requirement")).toBeTruthy();
     expect(screen.getByRole("button",{name:"View Job 42 at Employer 42"}).getAttribute("aria-pressed")).toBe("true");
-    fireEvent.click(within(pane).getByRole("button",{name:"Apply",exact:true}));
+    fireEvent.click(within(pane).getByRole("button",{name:/^Apply$/}));
     fireEvent.click(within(pane).getByRole("button",{name:"Apply with AI"}));
-    expect(choose).toHaveBeenCalledExactlyOnceWith("row-42","assisted");
+    expect(choose).toHaveBeenCalledTimes(1);
+    expect(choose).toHaveBeenCalledWith("row-42","assisted");
     expect(common.onPrepare).not.toHaveBeenCalled();
     fireEvent.click(within(pane).getByRole("button",{name:"Back to results"}));
     expect(screen.getByRole("button",{name:"View Job 42 at Employer 42"})).toBe(document.activeElement);
@@ -414,7 +415,7 @@ describe("R002 exact-job browser", () => {
     await act(async () => { resolve(detail(first)); });
     const pane = screen.getByRole("region",{name:"Selected job details"});
     expect(within(pane).queryByText("Published description for lever-analyst")).toBeNull();
-    expect((within(pane).getByRole("button",{name:"Apply",exact:true}) as HTMLButtonElement).disabled).toBe(true);
+    expect((within(pane).getByRole("button",{name:/^Apply$/}) as HTMLButtonElement).disabled).toBe(true);
     expect(choose).not.toHaveBeenCalled();
   });
 
@@ -425,7 +426,7 @@ describe("R002 exact-job browser", () => {
     fireEvent.click(screen.getByRole("button",{name:"View Junior Data Analyst at Example Oy"}));
     fireEvent.click(await screen.findByRole("button",{name:"Retry job details"}));
     expect(await screen.findByText("Published description for lever-analyst")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button",{name:"Apply",exact:true}));
+    fireEvent.click(screen.getByRole("button",{name:/^Apply$/}));
     expect((screen.getByRole("button",{name:"Prepare for AutoApply"}) as HTMLButtonElement).disabled).toBe(true);
     expect(screen.queryByRole("link",{name:/Job posting/})).toBeNull();
   });

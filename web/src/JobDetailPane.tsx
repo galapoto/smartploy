@@ -56,6 +56,7 @@ export default function JobDetailPane({item,titleRef,onBack,onChooseFlow,onPrepa
       <span>{dates.origin}</span><span>{dates.observation}</span><span>{sectorLabel(item.job.employer_sector)}</span>
       {item.job.work_mode && item.job.work_mode !== "review" ? <span>{item.job.work_mode}</span> : null}
       {item.job.source_attribution ? <span>{item.job.source_attribution}</span> : null}
+      {item.job.opportunity_kind && item.job.opportunity_kind !== "job" ? <span>{item.job.opportunity_kind === "internship" ? "Internship" : item.job.opportunity_kind === "traineeship" ? "Traineeship" : "Graduate role"}</span> : null}
     </div>
     {dates.caution ? <p className="jobs-browser-note" role="note">{dates.caution}</p> : null}
     {source_current === false || result?.source_current === false ? <p role="status" className="jobs-browser-note">This listing is no longer current.</p> : null}

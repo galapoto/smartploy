@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, BriefcaseBusiness, ChevronDown, Globe2, MapPin, Search, SlidersHorizontal, Target } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Check, ChevronDown, Globe2, MapPin, Search, SlidersHorizontal, Target } from "lucide-react";
 import type { SearchResults, SearchJobCard } from "./types";
 import JobDetailPane from "./JobDetailPane";
 import "./jobs-browser.css";
@@ -273,6 +273,7 @@ export default function SearchResultsPanel(props: {
             <small>{dates.origin}{job.source_current ? "" : " · Not current"}</small>
             <small>{item.lane === "all" ? "General listing" : typeof item.preference_score === "number" ? item.preference_score + "% search match" : "Explore another role"}</small>
           </span>
+          {selected?.canonical_key === item.canonical_key ? <Check size={18} className="jobs-browser-selected" aria-hidden="true"/> : null}
         </button>;
       }) : shown.map((item) => <JobCard key={item.canonical_key} item={item}
         displayMode={props.displayMode}

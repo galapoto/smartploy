@@ -370,8 +370,9 @@ describe("actual SmartPloy App first-use and application handoff", () => {
     expect(screen.getByText(/1 current job listings/i)).toBeTruthy();
     expect(screen.queryByText(/90% search match/i)).toBeNull();
 
-    fireEvent.click(screen.getByRole("button", { name: "View Junior Data Analyst at Example Oy" }));
-    const apply = await screen.findByRole("button", { name: "Apply", exact: true });
+    fireEvent.click(screen.getByRole("button", { name: /^Find jobs$/ }));
+    fireEvent.click(await screen.findByRole("button", { name: "View Junior Data Analyst at Example Oy" }));
+    const apply = await screen.findByRole("button", { name: /^Apply$/ });
     await waitFor(() => expect((apply as HTMLButtonElement).disabled).toBe(false));
     fireEvent.click(apply);
     fireEvent.click(screen.getByRole("button", { name: /^Apply manually$/ }));
