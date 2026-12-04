@@ -562,7 +562,19 @@ export interface SearchJobCard {
   lane: "recommended" | "broader" | "all";
 }
 
+export interface GeneralJobQuery {
+  query: string; location: string; sector: "all" | EmployerSector;
+  career: "all" | "it_planning"; experience: "all" | "junior_unspecified";
+  kind: "all" | "early_career" | "jobs"; limit: number;
+}
+
+export interface GeneralJobPage {
+  mode: "general"; items: SearchJobCard[]; next_cursor: string | null;
+  has_more: boolean; external_actions_authorized: false;
+}
+
 export interface SearchResults {
+  general_paged?: boolean;
   mode: "personalized" | "general" | "setup_required";
   completed: boolean;
   recommendations: SearchJobCard[];

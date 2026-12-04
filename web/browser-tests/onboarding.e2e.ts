@@ -320,6 +320,24 @@ async function installSyntheticApi(page: Page, options: {
           nice_to_have:[],deadline:row.job.deadline,language:row.job.language,location:row.job.location,work_mode:row.job.work_mode} });
       return;
     }
+    if (path === "/api/v1/job-discovery") {
+      const params = new URL(request.url()).searchParams;
+      const query = (params.get("query") || "").toLowerCase();
+      const sector = params.get("sector") || "all";
+      const location = (params.get("location") || "").toLowerCase();
+      const items = [analyst,tester].filter(row =>
+        (sector === "all" || row.job.employer_sector === sector) &&
+        (!location || row.job.location.toLowerCase().includes(location)) &&
+        (!query || [row.job.role_title,row.job.company,row.job.location].some(value=>value.toLowerCase().includes(query))));
+      const limit = Number(params.get("limit") || 25);
+      const offset = Number(params.get("cursor") || 0);
+      const end = offset+limit;
+      await response(route,{mode:"general",items:items.slice(offset,end),
+        next_cursor:end<items.length?String(end):null,has_more:end<items.length,external_actions_authorized:false});
+      return;
+    }
+    const bounded = new URL(request.url()).searchParams.get("bounded_general") === "true";
+    const results = discovery(state);
     const fixtures: Record<string, unknown> = {
       "/api/v1/session": {
         authenticated: true, user_id: state.userId,
@@ -327,7 +345,7 @@ async function installSyntheticApi(page: Page, options: {
         email: "synthetic@example.invalid", auth_source: "fixture",
       },
       "/api/v1/search-preferences": state.preferences,
-      "/api/v1/search-results": discovery(state),
+      "/api/v1/search-results": bounded && results.mode === "general" ? {...results,all_jobs:[],general_paged:true} : results,
       "/api/v1/dashboard": {
         top_matches: [], possible_matches: [],
         preparation_counts: {},
@@ -1931,7 +1949,7 @@ test("PERF-01: signed-in task becomes usable while search is stalled; catalogue 
   page.on("request", request => requests.push(new URL(request.url())));
   let releaseSearch: () => void = () => {};
   const barrier = new Promise<void>(resolve => { releaseSearch = resolve; });
-  await page.route("**/api/v1/search-results", async route => {
+  await page.route(url => url.pathname === "/api/v1/search-results", async route => {
     await barrier;
     await route.fallback();
   });
@@ -2053,4 +2071,22 @@ test("R002 responsive exact vacancy browser retains filters and returns keyboard
     await expect(page.getByRole("combobox",{name:"Career focus"})).toHaveValue("all");
   }
   expect(state.applicationWorkspaceCreates).toEqual([]);
+});
+
+test("R003 General uses bounded server pages and literal search",async({page})=>{
+  await installSyntheticApi(page,{initial:{completed:true,mode:"general",revision:1}});
+  const requests: URL[]=[];
+  page.on("request",request=>requests.push(new URL(request.url())));
+  await page.goto("/");
+  await page.getByRole("button",{name:"Find jobs",exact:true}).click();
+  await expect(page.getByRole("button",{name:"View Junior Data Analyst at Example Oy"})).toBeVisible();
+  expect(requests.some(url=>url.pathname==="/api/v1/search-results"&&url.searchParams.get("bounded_general")==="true")).toBe(true);
+  expect(requests.some(url=>url.pathname==="/api/v1/search-results"&&!url.searchParams.has("bounded_general"))).toBe(false);
+  expect(requests.some(url=>url.pathname==="/api/v1/job-discovery"&&url.searchParams.get("limit")==="25")).toBe(true);
+  await page.getByRole("combobox",{name:"Employer sector"}).selectOption("public");
+  await expect(page.getByRole("heading",{name:"No jobs for these filters"})).toBeVisible();
+  await page.getByRole("combobox",{name:"Employer sector"}).selectOption("all");
+  await expect(page.getByRole("button",{name:"View Junior Data Analyst at Example Oy"})).toBeVisible();
+  expect(requests.some(url=>url.pathname==="/api/v1/job-discovery"&&url.searchParams.get("sector")==="public")).toBe(true);
+  await evidence(page,"r003-bounded-general.png");
 });

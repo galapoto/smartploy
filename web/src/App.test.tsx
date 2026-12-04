@@ -14,7 +14,7 @@ vi.mock("./api", () => ({
   getJobs: vi.fn(), getJobBrowserDetail: vi.fn(), getProfileFacts: vi.fn(), getSession: vi.fn(),
   startApplicationWorkspace: vi.fn(), uploadCV: vi.fn(),
   getSearchPreferences: vi.fn(), updateSearchPreferences: vi.fn(),
-  getSearchResults: vi.fn(), getLocalAIStatus: vi.fn(),
+  getSearchResults: vi.fn(), getJobDiscovery: vi.fn(), getLocalAIStatus: vi.fn(),
   prepareMyMatchingDrafts: vi.fn(),
   getJobAIConsents: vi.fn(), getJobAIConsentEvents: vi.fn(),
   grantJobAIConsent: vi.fn(), revokeJobAIConsent: vi.fn(),
@@ -1968,5 +1968,22 @@ describe("SmartPloy public ZITADEL entry", () => {
       .toBe("/auth/login");
     expect(screen.queryByTestId("application-editor")).toBeNull();
     expect(screen.queryByRole("navigation", { name: "Main navigation" })).toBeNull();
+  });
+});
+
+describe("R003 bounded workspace discovery",()=>{
+  it("opts into metadata and retrieves only a preview or a single Jobs page",async()=>{
+    currentPrefs={...initial,completed:true,mode:"general"};
+    vi.mocked(api.getSearchResults).mockResolvedValue({...general,all_jobs:[],general_paged:true,available_count:1200});
+    vi.mocked(api.getJobDiscovery).mockResolvedValue({
+      mode:"general",items:[listing],next_cursor:null,has_more:false,external_actions_authorized:false,
+    });
+    render(<App/>);
+    await screen.findByText("Junior Data Analyst");
+    expect(vi.mocked(api.getSearchResults).mock.calls.some(call=>call[1]===true)).toBe(true);
+    fireEvent.click(screen.getByRole("button",{name:/^Find jobs$/}));
+    await screen.findByRole("button",{name:"View Junior Data Analyst at Example Oy"});
+    expect(vi.mocked(api.getJobDiscovery).mock.calls.slice(-1)[0]?.[0].limit).toBe(25);
+    expect(api.getJobs).not.toHaveBeenCalled();
   });
 });

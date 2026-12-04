@@ -3,10 +3,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 
 import SearchResultsPanel from "./SearchResultsPanel";
-import { getJobBrowserDetail } from "./api";
+import { getJobBrowserDetail, getJobDiscovery } from "./api";
 import type { JobBrowserDetail } from "./types";
 
-vi.mock("./api", () => ({ getJobBrowserDetail: vi.fn() }));
+vi.mock("./api", () => ({ getJobBrowserDetail: vi.fn(), getJobDiscovery: vi.fn() }));
 import type { SearchResults, SearchJobCard } from "./types";
 
 const baseJob = {
@@ -429,5 +429,51 @@ describe("R002 exact-job browser", () => {
     fireEvent.click(screen.getByRole("button",{name:/^Apply$/}));
     expect((screen.getByRole("button",{name:"Prepare for AutoApply"}) as HTMLButtonElement).disabled).toBe(true);
     expect(screen.queryByRole("link",{name:/Job posting/})).toBeNull();
+  });
+});
+
+describe("R003 server-paged General search", () => {
+  const metadata: SearchResults = {...general,all_jobs:[],available_count:1200,general_paged:true};
+  const page = (items: SearchJobCard[], next: string | null) => ({
+    mode:"general" as const,items,next_cursor:next,has_more:Boolean(next),external_actions_authorized:false as const,
+  });
+  it("requests only 25 jobs, appends the next page, preserves exact selection and filters on the server", async () => {
+    const first = Array.from({length:25},(_,i)=>({...job,canonical_key:"r003-"+i,job:{...baseJob,role_title:"Job "+i}}));
+    const later = {...job,canonical_key:"r003-1199",job:{...baseJob,role_title:"Needle job 1199"}};
+    vi.mocked(getJobDiscovery).mockImplementation(async (query,cursor) =>
+      query.query === "needle" ? page([later],null) : cursor ? page([later],null) : page(first,"cursor-2"));
+    vi.mocked(getJobBrowserDetail).mockImplementation(async key=>detail(first.find(row=>row.canonical_key===key)||later));
+    const view=render(<SearchResultsPanel {...common} currentPage="jobs" data={metadata}/>);
+    await screen.findByRole("button",{name:"View Job 0 at Example Oy"});
+    expect(vi.mocked(getJobDiscovery).mock.calls[0][0].limit).toBe(25);
+    fireEvent.click(screen.getByRole("button",{name:"View Job 0 at Example Oy"}));
+    await screen.findByText("Published description for r003-0");
+    fireEvent.click(screen.getByRole("button",{name:"Load more jobs"}));
+    await screen.findByRole("button",{name:"View Needle job 1199 at Example Oy"});
+    expect(screen.getByRole("region",{name:"Selected job details"})).toBeTruthy();
+    expect(screen.getByRole("heading",{name:"Job 0"})).toBeTruthy();
+    expect(vi.mocked(getJobDiscovery).mock.calls.slice(-1)[0]?.[1]).toBe("cursor-2");
+    view.rerender(<SearchResultsPanel {...common} currentPage="jobs" data={metadata} search="needle"/>);
+    await screen.findByRole("button",{name:"View Needle job 1199 at Example Oy"});
+    expect(screen.queryByRole("button",{name:"View Job 0 at Example Oy"})).toBeNull();
+    expect(vi.mocked(getJobDiscovery).mock.calls.slice(-1)[0]?.[0].query).toBe("needle");
+    expect(vi.mocked(getJobDiscovery).mock.calls.slice(-1)[0]?.[1]).toBe("");
+  });
+
+  it("does not publish stale responses and retries without losing loaded rows",async()=>{
+    let old!: (value: ReturnType<typeof page>)=>void;
+    vi.mocked(getJobDiscovery).mockImplementationOnce(()=>new Promise(resolve=>{old=resolve;}))
+      .mockResolvedValueOnce(page([general.all_jobs[1]],"next"))
+      .mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce(page([job],null));
+    const view=render(<SearchResultsPanel {...common} currentPage="jobs" data={metadata}/>);
+    await vi.waitFor(()=>expect(vi.mocked(getJobDiscovery)).toHaveBeenCalledTimes(1));
+    view.rerender(<SearchResultsPanel {...common} currentPage="jobs" data={metadata} search="tester"/>);
+    await screen.findByRole("button",{name:"View Software Tester at Quality Oy"});
+    await act(async()=>{old(page([job],null));});
+    expect(screen.queryByRole("button",{name:"View Junior Data Analyst at Example Oy"})).toBeNull();
+    fireEvent.click(screen.getByRole("button",{name:"Load more jobs"}));
+    fireEvent.click(await screen.findByRole("button",{name:"Retry loading more jobs"}));
+    await screen.findByRole("button",{name:"View Junior Data Analyst at Example Oy"});
+    expect(screen.getByRole("button",{name:"View Software Tester at Quality Oy"})).toBeTruthy();
   });
 });

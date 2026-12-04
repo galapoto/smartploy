@@ -909,8 +909,13 @@ export function updateSearchPreferences(
   }, expectedUserId);
 }
 
-export function getSearchResults(signal?: AbortSignal): Promise<import("./types").SearchResults> {
-  return workspaceRead<import("./types").SearchResults>("/api/v1/search-results", signal);
+export function getSearchResults(signal?: AbortSignal, boundedGeneral = false): Promise<import("./types").SearchResults> {
+  return workspaceRead<import("./types").SearchResults>("/api/v1/search-results" + (boundedGeneral ? "?bounded_general=true" : ""), signal);
+}
+
+export function getJobDiscovery(query: import("./types").GeneralJobQuery, cursor = "", signal?: AbortSignal): Promise<import("./types").GeneralJobPage> {
+  const params = new URLSearchParams({mode:"general",...query,limit:String(query.limit),cursor});
+  return workspaceRead<import("./types").GeneralJobPage>("/api/v1/job-discovery?" + params.toString(), signal);
 }
 
 /** Inspect saved permissions without triggering an AI request. */

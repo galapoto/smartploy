@@ -679,3 +679,47 @@ def test_auto_draft_opt_in_is_profile_scoped_and_revocable_at_next_revision():
     assert stopped.auto_draft_enabled is False
     with repo.auto_draft_guard("p1",original.revision) as allowed:
         assert not allowed
+
+def test_r003_general_page_and_metadata_do_not_call_full_ledger(monkeypatch):
+    from smartploy.job_discovery import GeneralJobQuery, general_job_page
+    from smartploy.storage import MemoryJobRepository
+
+    repository = MemoryJobRepository()
+    repository.upsert(job("Junior Data Analyst"))
+    repository.upsert(job("Senior Software Tester"))
+    retired = replace(job("Retired Software Developer"), source_current=False)
+    repository.upsert(retired)
+    service = SmartployService(repository=repository)
+    client = TestClient(create_app(service))
+    assert client.put("/api/v1/search-preferences",json={"mode":"general","expected_revision":0}).status_code == 200
+    legacy = client.get("/api/v1/search-results").json()
+    assert len(legacy["all_jobs"]) == 2
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("bounded General must never call full-ledger values or ranking")
+
+    monkeypatch.setattr(repository,"values",forbidden)
+    monkeypatch.setattr("smartploy.api.search_jobs",forbidden)
+    metadata = client.get("/api/v1/search-results?bounded_general=true")
+    assert metadata.status_code == 200
+    assert metadata.json()["general_paged"] is True
+    assert metadata.json()["available_count"] == 2
+    assert metadata.json()["all_jobs"] == []
+    assert metadata.headers["cache-control"] == "private, no-store"
+    first = client.get("/api/v1/job-discovery?limit=1")
+    assert first.status_code == 200
+    assert first.headers["cache-control"] == "private, no-store"
+    body = first.json()
+    assert body["mode"] == "general" and body["external_actions_authorized"] is False
+    assert len(body["items"]) == 1 and body["has_more"]
+    assert body["items"][0]["preference_score"] is None
+    assert "raw" not in body["items"][0]["job"]
+    cursor = body["next_cursor"]
+    following = client.get("/api/v1/job-discovery",params={"limit":1,"cursor":cursor}).json()
+    assert len(following["items"]) == 1 and not following["has_more"]
+    assert following["items"][0]["canonical_key"] != body["items"][0]["canonical_key"]
+    for params in ({"limit":0},{"limit":51},{"cursor":"bad!"},{"query":"x"*121},
+                   {"mode":"personalized"},{"cursor":cursor,"query":"changed","limit":1}):
+        assert client.get("/api/v1/job-discovery",params=params).status_code == 422
+    result = general_job_page(repository,GeneralJobQuery(experience="junior_unspecified"))
+    assert [item["job"]["role_title"] for item in result["items"]] == ["Junior Data Analyst"]
