@@ -2090,3 +2090,62 @@ test("R003 General uses bounded server pages and literal search",async({page})=>
   expect(requests.some(url=>url.pathname==="/api/v1/job-discovery"&&url.searchParams.get("sector")==="public")).toBe(true);
   await evidence(page,"r003-bounded-general.png");
 });
+
+
+test("R015 private professional profile creates, reloads, edits and deletes without publishing", async ({page}) => {
+  const state = await installSyntheticApi(page, {initial:{completed:true,mode:"general",revision:1}});
+  type Profile = import("../src/types").ProfessionalProfileRecord;
+  let saved: Profile | null = null;
+  let generation = 0;
+  await page.route("**/api/v1/social/profile", async route => {
+    const request = route.request();
+    const respond = (body:unknown, status=200) => route.fulfill({status,contentType:"application/json",
+      body:JSON.stringify(body),headers:{"Cache-Control":"private, no-store"}});
+    if (request.method()==="GET") { await respond({profile:saved,private:true}); return; }
+    const input=JSON.parse(request.postData() || "{}");
+    if (request.headers()["x-smartploy-expected-user-id"]!==state.userId ||
+        input.expected_revision!==(saved?.revision || "")) {
+      await respond({detail:"Account or revision conflict"},409); return;
+    }
+    if (request.method()==="DELETE") { saved=null; await respond({profile:null,private:true}); return; }
+    if (request.method()!=="PUT") { await respond({detail:"Unsupported"},405); return; }
+    generation++;
+    saved={handle:input.handle,display_name:input.display_name,headline:input.headline,bio:input.bio,
+      visibility:"private",revision:generation.toString(16).padStart(32,"0"),
+      created_at:"2026-12-04T10:00:00Z",updated_at:"2026-12-04T10:00:00Z"};
+    await respond({profile:saved,private:true});
+  });
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/");
+  const nav=page.getByRole("navigation",{name:"Main navigation"});
+  await nav.getByRole("button",{name:"Professional profile",exact:true}).click();
+  await page.getByLabel("Professional handle").fill("data_eng");
+  await page.getByLabel("Display name").fill("Synthetic Engineer");
+  await page.getByLabel("Headline").fill("Data engineering");
+  await page.getByLabel("About").fill("Private synthetic biography");
+  await page.getByRole("button",{name:"Save private profile"}).click();
+  await expect(page.getByText("Private profile saved.")).toBeVisible();
+  await page.reload();
+  await nav.getByRole("button",{name:"Professional profile",exact:true}).click();
+  await expect(page.getByLabel("Display name")).toHaveValue("Synthetic Engineer");
+  await page.getByLabel("Headline").fill("BI engineering");
+  await page.getByRole("button",{name:"Save private profile"}).click();
+  await expect(page.getByText("Private profile saved.")).toBeVisible();
+  await expect(page.getByRole("region",{name:"Private preview"})).toContainText("BI engineering");
+  for (const theme of ["light","dark"] as const) {
+    await page.setViewportSize({width:1440,height:900});
+    if(theme==="dark") await page.getByRole("button",{name:"Switch to dark mode"}).click();
+    for(const width of [1440,768,390,320]) {
+      await page.setViewportSize({width,height:900});
+      await expect(page.getByLabel("Professional handle")).toBeVisible();
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+      await evidence(page,"r015-private-"+theme+"-"+width+".png");
+    }
+  }
+  await page.setViewportSize({width:1440,height:900});
+  page.once("dialog", dialog=>dialog.accept());
+  await page.getByRole("button",{name:"Delete profile",exact:true}).click();
+  await expect(page.getByText("Profile deleted.")).toBeVisible();
+  await expect(page.getByLabel("Professional handle")).toHaveValue("");
+  expect(state.applicationWorkspaceCreates).toHaveLength(0);
+});

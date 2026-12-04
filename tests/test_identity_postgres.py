@@ -41,6 +41,7 @@ def clean_db():
                          smartploy_profile_facts,
                          smartploy_user_profiles,
                          smartploy_user_identities,
+                         smartploy_social_profiles,
                          smartploy_users,
                          smartploy_jobs
                 RESTART IDENTITY

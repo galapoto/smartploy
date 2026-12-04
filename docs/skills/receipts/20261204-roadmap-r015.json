@@ -1,0 +1,261 @@
+{
+  "schema": "smartploy-component-skill-evidence-v1",
+  "baseline_sha": "0c6b9e6882d5bd8b1843238f18bbe02724168699",
+  "user_outcome": "R015: create, preview, edit and delete a private professional identity independent of application or CV information.",
+  "components": [
+    {
+      "name": "backend",
+      "paths": [
+        "smartploy/social_network.py",
+        "smartploy/api.py",
+        "smartploy/account_erasure.py"
+      ],
+      "skills": [
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Commit API, persistence and responsive browser regression expectations before implementation; separate local RED not executed."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Require exact candidate CI, actual PostgreSQL/browser and UI tool outputs, main/native CI and signed-in live acceptance before completion."
+        }
+      ],
+      "applied_method": "Bind all requests to verified owner; normalize fields; opaque optimistic revision and serialized account lock; private-only response.",
+      "reuse_provenance": "COPIED unchanged: owner-authorized same repository PR #295 305d072abaefe901fb569d9c92f26d25295f2ea5 smartploy/social_network.py HANDLE, RESERVED, SocialError, SocialConflict, clean_handle, _now. SANITIZED/ADAPTED: clean_name, profile-only repository and migration 031_social_connections_messages.sql first table; remove discovery/follow/DM and all publication. ADAPTED main 0c6b9e6882d5bd8b1843238f18bbe02724168699 tenant_context, account binding/CSRF, quarantine locking, erasure inventory, workspaceRead, runPrivateMutation and semantic tokens. NEW: headline/bio, revision guard, CRUD/preview, tests. External runtime source copied: none; no additional dependencies.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Readable, permitted first-party source supplies the repository and migration pattern. No opaque executable or third-party reconstruction needed.",
+      "tests": "Observed exact previous candidate 6b0e8934be64e36d52c847bfdf4e02622c2d3efb GitHub #47417885411: 1411 passed, 7 fixture setup errors (5 identity, 2 OIDC), all due explicit TRUNCATE excluding new FK child smartploy_social_profiles. R015 own API/PG tests passed; Compose, frontend and Chromium passed; native #421 failed. Updated only two existing isolated test reset lists, no CASCADE, no assertion or production schema changes. Fresh exact candidate CI required. Exact prior candidate 5f30e26706541f5b58df424a6bd5f595a0daa44b CI 47410449819: web/browser passed, backend and Compose failed on unreleased migration 031 (malformed revision regex, duplicated timestamp lines); native #420 failed. Actual UI tooling 47410408849 passed. This correction replaces only invalid SQL text using the same anchored hex pattern as main 0c6b9e6882d5bd8b1843238f18bbe02724168699 migration 029; adds real DB negative CHECK assertions; no weaker constraint. Fresh full exact CI required. Regression-first commit 7cea7e16289080dfe2bd6b6e43b26a2442ec1134; local clone/network, psycopg/PostgreSQL and installed frontend dependencies unavailable. No separate observed RED, no executed local pass. Exact candidate GitHub full backend/PG/UI/browser and actual UI tooling required; native and live acceptance outstanding.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "data",
+      "paths": [
+        "migrations/031_social_profiles.sql"
+      ],
+      "skills": [
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Commit API, persistence and responsive browser regression expectations before implementation; separate local RED not executed."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Require exact candidate CI, actual PostgreSQL/browser and UI tool outputs, main/native CI and signed-in live acceptance before completion."
+        },
+        {
+          "name": "Systematic debugging",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/systematic-debugging/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Read both actual failing CI logs and exact migration; compare anchored hex constraint in main migration 029, replace malformed unreleased SQL without weakening privacy or revision rules; verify real DB negative constraints."
+        }
+      ],
+      "applied_method": "Additive owner-keyed table with private-only constraint and unique handle; no destructive migration.",
+      "reuse_provenance": "COPIED unchanged: owner-authorized same repository PR #295 305d072abaefe901fb569d9c92f26d25295f2ea5 smartploy/social_network.py HANDLE, RESERVED, SocialError, SocialConflict, clean_handle, _now. SANITIZED/ADAPTED: clean_name, profile-only repository and migration 031_social_connections_messages.sql first table; remove discovery/follow/DM and all publication. ADAPTED main 0c6b9e6882d5bd8b1843238f18bbe02724168699 tenant_context, account binding/CSRF, quarantine locking, erasure inventory, workspaceRead, runPrivateMutation and semantic tokens. NEW: headline/bio, revision guard, CRUD/preview, tests. External runtime source copied: none; no additional dependencies. Recovery: COPIED additional external code none. ADAPTED the existing first-party anchored hex CHECK from migrations/029_reviewed_approved_contact_snapshot.sql at exact main 0c6b9e6882d5bd8b1843238f18bbe02724168699. NEW database negative checks for revision/visibility/handle.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Readable, permitted first-party source supplies the repository and migration pattern. No opaque executable or third-party reconstruction needed.",
+      "tests": "Observed exact previous candidate 6b0e8934be64e36d52c847bfdf4e02622c2d3efb GitHub #47417885411: 1411 passed, 7 fixture setup errors (5 identity, 2 OIDC), all due explicit TRUNCATE excluding new FK child smartploy_social_profiles. R015 own API/PG tests passed; Compose, frontend and Chromium passed; native #421 failed. Updated only two existing isolated test reset lists, no CASCADE, no assertion or production schema changes. Fresh exact candidate CI required. Exact prior candidate 5f30e26706541f5b58df424a6bd5f595a0daa44b CI 47410449819: web/browser passed, backend and Compose failed on unreleased migration 031 (malformed revision regex, duplicated timestamp lines); native #420 failed. Actual UI tooling 47410408849 passed. This correction replaces only invalid SQL text using the same anchored hex pattern as main 0c6b9e6882d5bd8b1843238f18bbe02724168699 migration 029; adds real DB negative CHECK assertions; no weaker constraint. Fresh full exact CI required. Regression-first commit 7cea7e16289080dfe2bd6b6e43b26a2442ec1134; local clone/network, psycopg/PostgreSQL and installed frontend dependencies unavailable. No separate observed RED, no executed local pass. Exact candidate GitHub full backend/PG/UI/browser and actual UI tooling required; native and live acceptance outstanding.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "ui",
+      "paths": [
+        "web/src/App.tsx",
+        "web/src/api.ts",
+        "web/src/types.ts",
+        "web/src/ProfessionalProfile.tsx",
+        "web/src/professional-profile.css",
+        "web/src/ProfessionalProfile.test.tsx"
+      ],
+      "skills": [
+        {
+          "name": "Apple HIG foundations",
+          "repository": "https://github.com/raintree-technology/hig-doctor",
+          "commit": "a0f1e4ec3c5ada82e538710b54a344db63189d8b",
+          "path": "skills/hig-foundations/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Native labels, semantic tokens, readable contrast, focus and minimum 44px action sizes; explicit private visibility and destructive confirmation."
+        },
+        {
+          "name": "UI/UX Pro Max",
+          "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+          "commit": "7e935ad920b390035e0e139bce555d091d14c70b",
+          "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Responsive editor and preview, inline errors, retry, loading, no disabled placeholder actions or new dependencies."
+        },
+        {
+          "name": "Apple Design",
+          "repository": "https://github.com/emilkowalski/skills",
+          "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+          "path": "skills/apple-design/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Retain existing hierarchy and spacing; use a clear single primary action, light/dark semantic tokens and simple controls."
+        },
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Commit API, persistence and responsive browser regression expectations before implementation; separate local RED not executed."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Require exact candidate CI, actual PostgreSQL/browser and UI tool outputs, main/native CI and signed-in live acceptance before completion."
+        }
+      ],
+      "applied_method": "Existing workspace navigation and mutation boundary; cancel stale reads; show private preview and save/delete/retry; responsive existing tokens.",
+      "reuse_provenance": "COPIED unchanged: owner-authorized same repository PR #295 305d072abaefe901fb569d9c92f26d25295f2ea5 smartploy/social_network.py HANDLE, RESERVED, SocialError, SocialConflict, clean_handle, _now. SANITIZED/ADAPTED: clean_name, profile-only repository and migration 031_social_connections_messages.sql first table; remove discovery/follow/DM and all publication. ADAPTED main 0c6b9e6882d5bd8b1843238f18bbe02724168699 tenant_context, account binding/CSRF, quarantine locking, erasure inventory, workspaceRead, runPrivateMutation and semantic tokens. NEW: headline/bio, revision guard, CRUD/preview, tests. External runtime source copied: none; no additional dependencies.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Readable, permitted first-party source supplies the repository and migration pattern. No opaque executable or third-party reconstruction needed.",
+      "tests": "Observed exact previous candidate 6b0e8934be64e36d52c847bfdf4e02622c2d3efb GitHub #47417885411: 1411 passed, 7 fixture setup errors (5 identity, 2 OIDC), all due explicit TRUNCATE excluding new FK child smartploy_social_profiles. R015 own API/PG tests passed; Compose, frontend and Chromium passed; native #421 failed. Updated only two existing isolated test reset lists, no CASCADE, no assertion or production schema changes. Fresh exact candidate CI required. Exact prior candidate 5f30e26706541f5b58df424a6bd5f595a0daa44b CI 47410449819: web/browser passed, backend and Compose failed on unreleased migration 031 (malformed revision regex, duplicated timestamp lines); native #420 failed. Actual UI tooling 47410408849 passed. This correction replaces only invalid SQL text using the same anchored hex pattern as main 0c6b9e6882d5bd8b1843238f18bbe02724168699 migration 029; adds real DB negative CHECK assertions; no weaker constraint. Fresh full exact CI required. Regression-first commit 7cea7e16289080dfe2bd6b6e43b26a2442ec1134; local clone/network, psycopg/PostgreSQL and installed frontend dependencies unavailable. No separate observed RED, no executed local pass. Exact candidate GitHub full backend/PG/UI/browser and actual UI tooling required; native and live acceptance outstanding.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "qa",
+      "paths": [
+        "tests/test_social_network.py",
+        "web/browser-tests/onboarding.e2e.ts",
+        "tests/test_identity_postgres.py",
+        "tests/test_oidc_postgres.py"
+      ],
+      "skills": [
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Commit API, persistence and responsive browser regression expectations before implementation; separate local RED not executed."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Require exact candidate CI, actual PostgreSQL/browser and UI tool outputs, main/native CI and signed-in live acceptance before completion."
+        },
+        {
+          "name": "Systematic debugging",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/systematic-debugging/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Read both actual failing CI logs and exact migration; compare anchored hex constraint in main migration 029, replace malformed unreleased SQL without weakening privacy or revision rules; verify real DB negative constraints. Then read exact subsequent 7 setup errors, isolate two TRUNCATE statements omitting FK child, adapt their table lists only."
+        }
+      ],
+      "applied_method": "Synthetic owner isolation, conflicting revisions and duplicate handles, real PG persistence/quarantine, browser reload/edit/delete and viewport/theme capture. Respect actual PostgreSQL FK dependency in existing fixture resets; preserve exact scope and original test assertions.",
+      "reuse_provenance": "COPIED unchanged: owner-authorized same repository PR #295 305d072abaefe901fb569d9c92f26d25295f2ea5 smartploy/social_network.py HANDLE, RESERVED, SocialError, SocialConflict, clean_handle, _now. SANITIZED/ADAPTED: clean_name, profile-only repository and migration 031_social_connections_messages.sql first table; remove discovery/follow/DM and all publication. ADAPTED main 0c6b9e6882d5bd8b1843238f18bbe02724168699 tenant_context, account binding/CSRF, quarantine locking, erasure inventory, workspaceRead, runPrivateMutation and semantic tokens. NEW: headline/bio, revision guard, CRUD/preview, tests. External runtime source copied: none; no additional dependencies. Recovery: COPIED additional external code none. ADAPTED the existing first-party anchored hex CHECK from migrations/029_reviewed_approved_contact_snapshot.sql at exact main 0c6b9e6882d5bd8b1843238f18bbe02724168699. NEW database negative checks for revision/visibility/handle. Fixture recovery: ADAPTED existing explicit reset lists in tests/test_identity_postgres.py and tests/test_oidc_postgres.py at main 0c6b9e6882d5bd8b1843238f18bbe02724168699 to include FK child, retain all assertions. COPIED additional external code: none.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Readable, permitted first-party source supplies the repository and migration pattern. No opaque executable or third-party reconstruction needed.",
+      "tests": "Observed exact previous candidate 6b0e8934be64e36d52c847bfdf4e02622c2d3efb GitHub #47417885411: 1411 passed, 7 fixture setup errors (5 identity, 2 OIDC), all due explicit TRUNCATE excluding new FK child smartploy_social_profiles. R015 own API/PG tests passed; Compose, frontend and Chromium passed; native #421 failed. Updated only two existing isolated test reset lists, no CASCADE, no assertion or production schema changes. Fresh exact candidate CI required. Exact prior candidate 5f30e26706541f5b58df424a6bd5f595a0daa44b CI 47410449819: web/browser passed, backend and Compose failed on unreleased migration 031 (malformed revision regex, duplicated timestamp lines); native #420 failed. Actual UI tooling 47410408849 passed. This correction replaces only invalid SQL text using the same anchored hex pattern as main 0c6b9e6882d5bd8b1843238f18bbe02724168699 migration 029; adds real DB negative CHECK assertions; no weaker constraint. Fresh full exact CI required. Regression-first commit 7cea7e16289080dfe2bd6b6e43b26a2442ec1134; local clone/network, psycopg/PostgreSQL and installed frontend dependencies unavailable. No separate observed RED, no executed local pass. Exact candidate GitHub full backend/PG/UI/browser and actual UI tooling required; native and live acceptance outstanding.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "ci",
+      "paths": [
+        ".github/workflows/smartploy-ui-skill-tooling.yml"
+      ],
+      "skills": [
+        {
+          "name": "Apple HIG foundations",
+          "repository": "https://github.com/raintree-technology/hig-doctor",
+          "commit": "a0f1e4ec3c5ada82e538710b54a344db63189d8b",
+          "path": "skills/hig-foundations/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Native labels, semantic tokens, readable contrast, focus and minimum 44px action sizes; explicit private visibility and destructive confirmation."
+        },
+        {
+          "name": "UI/UX Pro Max",
+          "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+          "commit": "7e935ad920b390035e0e139bce555d091d14c70b",
+          "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Responsive editor and preview, inline errors, retry, loading, no disabled placeholder actions or new dependencies."
+        },
+        {
+          "name": "Apple Design",
+          "repository": "https://github.com/emilkowalski/skills",
+          "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+          "path": "skills/apple-design/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Retain existing hierarchy and spacing; use a clear single primary action, light/dark semantic tokens and simple controls."
+        },
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Commit API, persistence and responsive browser regression expectations before implementation; separate local RED not executed."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Require exact candidate CI, actual PostgreSQL/browser and UI tool outputs, main/native CI and signed-in live acceptance before completion."
+        }
+      ],
+      "applied_method": "Add candidate branch and SSR profile to existing pinned actual copy-lint and design detector; retain gates.",
+      "reuse_provenance": "COPIED unchanged: owner-authorized same repository PR #295 305d072abaefe901fb569d9c92f26d25295f2ea5 smartploy/social_network.py HANDLE, RESERVED, SocialError, SocialConflict, clean_handle, _now. SANITIZED/ADAPTED: clean_name, profile-only repository and migration 031_social_connections_messages.sql first table; remove discovery/follow/DM and all publication. ADAPTED main 0c6b9e6882d5bd8b1843238f18bbe02724168699 tenant_context, account binding/CSRF, quarantine locking, erasure inventory, workspaceRead, runPrivateMutation and semantic tokens. NEW: headline/bio, revision guard, CRUD/preview, tests. External runtime source copied: none; no additional dependencies.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Readable, permitted first-party source supplies the repository and migration pattern. No opaque executable or third-party reconstruction needed.",
+      "tests": "Observed exact previous candidate 6b0e8934be64e36d52c847bfdf4e02622c2d3efb GitHub #47417885411: 1411 passed, 7 fixture setup errors (5 identity, 2 OIDC), all due explicit TRUNCATE excluding new FK child smartploy_social_profiles. R015 own API/PG tests passed; Compose, frontend and Chromium passed; native #421 failed. Updated only two existing isolated test reset lists, no CASCADE, no assertion or production schema changes. Fresh exact candidate CI required. Exact prior candidate 5f30e26706541f5b58df424a6bd5f595a0daa44b CI 47410449819: web/browser passed, backend and Compose failed on unreleased migration 031 (malformed revision regex, duplicated timestamp lines); native #420 failed. Actual UI tooling 47410408849 passed. This correction replaces only invalid SQL text using the same anchored hex pattern as main 0c6b9e6882d5bd8b1843238f18bbe02724168699 migration 029; adds real DB negative CHECK assertions; no weaker constraint. Fresh full exact CI required. Regression-first commit 7cea7e16289080dfe2bd6b6e43b26a2442ec1134; local clone/network, psycopg/PostgreSQL and installed frontend dependencies unavailable. No separate observed RED, no executed local pass. Exact candidate GitHub full backend/PG/UI/browser and actual UI tooling required; native and live acceptance outstanding.",
+      "measured_seconds": "NOT_MEASURED"
+    },
+    {
+      "name": "docs",
+      "paths": [
+        "docs/roadmap-2027/evidence/R015/record.md"
+      ],
+      "skills": [
+        {
+          "name": "Test-driven development",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/test-driven-development/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Commit API, persistence and responsive browser regression expectations before implementation; separate local RED not executed."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Require exact candidate CI, actual PostgreSQL/browser and UI tool outputs, main/native CI and signed-in live acceptance before completion."
+        }
+      ],
+      "applied_method": "Pin scope, donor and evidence limitations; do not claim readiness or production.",
+      "reuse_provenance": "COPIED unchanged: owner-authorized same repository PR #295 305d072abaefe901fb569d9c92f26d25295f2ea5 smartploy/social_network.py HANDLE, RESERVED, SocialError, SocialConflict, clean_handle, _now. SANITIZED/ADAPTED: clean_name, profile-only repository and migration 031_social_connections_messages.sql first table; remove discovery/follow/DM and all publication. ADAPTED main 0c6b9e6882d5bd8b1843238f18bbe02724168699 tenant_context, account binding/CSRF, quarantine locking, erasure inventory, workspaceRead, runPrivateMutation and semantic tokens. NEW: headline/bio, revision guard, CRUD/preview, tests. External runtime source copied: none; no additional dependencies.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Readable, permitted first-party source supplies the repository and migration pattern. No opaque executable or third-party reconstruction needed.",
+      "tests": "Observed exact previous candidate 6b0e8934be64e36d52c847bfdf4e02622c2d3efb GitHub #47417885411: 1411 passed, 7 fixture setup errors (5 identity, 2 OIDC), all due explicit TRUNCATE excluding new FK child smartploy_social_profiles. R015 own API/PG tests passed; Compose, frontend and Chromium passed; native #421 failed. Updated only two existing isolated test reset lists, no CASCADE, no assertion or production schema changes. Fresh exact candidate CI required. Exact prior candidate 5f30e26706541f5b58df424a6bd5f595a0daa44b CI 47410449819: web/browser passed, backend and Compose failed on unreleased migration 031 (malformed revision regex, duplicated timestamp lines); native #420 failed. Actual UI tooling 47410408849 passed. This correction replaces only invalid SQL text using the same anchored hex pattern as main 0c6b9e6882d5bd8b1843238f18bbe02724168699 migration 029; adds real DB negative CHECK assertions; no weaker constraint. Fresh full exact CI required. Regression-first commit 7cea7e16289080dfe2bd6b6e43b26a2442ec1134; local clone/network, psycopg/PostgreSQL and installed frontend dependencies unavailable. No separate observed RED, no executed local pass. Exact candidate GitHub full backend/PG/UI/browser and actual UI tooling required; native and live acceptance outstanding.",
+      "measured_seconds": "NOT_MEASURED"
+    }
+  ]
+}
