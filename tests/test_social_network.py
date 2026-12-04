@@ -5,7 +5,7 @@ from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
-from psycopg import connect
+from psycopg import connect, errors
 
 from smartploy.access import AccessPrincipal
 from smartploy.api import create_app
@@ -114,6 +114,26 @@ def test_postgres_profile_revision_uniqueness_quarantine_and_inventory():
     handle = "data_" + nonce[:16]
     try:
         first = repository.save_profile(a.user_id, handle, "Synthetic Engineer", "Data", "Bio", "")["profile"]
+        assert repository.me(a.user_id)["profile"] == first
+        # Exercise the actual database constraints, not just Python validation.
+        # Each expected failure rolls back only its own transaction.
+        with connect(DSN) as conn:
+            for bad_revision in ("", "a" * 31, "a" * 33, "A" * 32, "g" * 32, "a" * 32 + "\n"):
+                with pytest.raises(errors.CheckViolation), conn.transaction():
+                    conn.execute(
+                        "UPDATE smartploy_social_profiles SET revision=%s WHERE user_id=%s",
+                        (bad_revision, a.user_id),
+                    )
+            with pytest.raises(errors.CheckViolation), conn.transaction():
+                conn.execute(
+                    "UPDATE smartploy_social_profiles SET discoverable=true WHERE user_id=%s",
+                    (a.user_id,),
+                )
+            with pytest.raises(errors.CheckViolation), conn.transaction():
+                conn.execute(
+                    "UPDATE smartploy_social_profiles SET handle=%s WHERE user_id=%s",
+                    ("Invalid", a.user_id),
+                )
         assert repository.me(a.user_id)["profile"] == first
         assert repository.me(b.user_id)["profile"] is None
         with pytest.raises(SocialConflict):

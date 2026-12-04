@@ -7,10 +7,7 @@ CREATE TABLE IF NOT EXISTS smartploy_social_profiles (
   headline TEXT NOT NULL DEFAULT '' CHECK (char_length(headline) <= 120),
   bio TEXT NOT NULL DEFAULT '' CHECK (char_length(bio) <= 1000),
   discoverable BOOLEAN NOT NULL DEFAULT false CHECK (NOT discoverable),
-  revision TEXT NOT NULL CHECK (revision ~ '^[0-9a-f]{32}
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);),
+  revision TEXT NOT NULL CHECK (char_length(revision) = 32 AND revision ~ '^[0-9a-f]{32}$'),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
