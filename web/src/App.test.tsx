@@ -11,7 +11,7 @@ vi.mock("./api", () => ({
   deletePrivateSavedJob: vi.fn(), getPrivateSavedJobs: vi.fn(),
   deleteCV: vi.fn(), deleteFact: vi.fn(), getApplications: vi.fn(),
   getCV: vi.fn(), getCVJobMatches: vi.fn(), getDashboard: vi.fn(), getHealth: vi.fn(),
-  getJobs: vi.fn(), getProfileFacts: vi.fn(), getSession: vi.fn(),
+  getJobs: vi.fn(), getJobBrowserDetail: vi.fn(), getProfileFacts: vi.fn(), getSession: vi.fn(),
   startApplicationWorkspace: vi.fn(), uploadCV: vi.fn(),
   getSearchPreferences: vi.fn(), updateSearchPreferences: vi.fn(),
   getSearchResults: vi.fn(), getLocalAIStatus: vi.fn(),
@@ -106,6 +106,11 @@ beforeEach(() => {
   vi.mocked(api.getProfileFacts).mockResolvedValue({ facts: [], count: 0 });
   vi.mocked(api.getApplications).mockResolvedValue({ applications: [], count: 0 });
   vi.mocked(api.getJobs).mockResolvedValue({ jobs: [], count: 0 });
+  vi.mocked(api.getJobBrowserDetail).mockResolvedValue({
+    canonical_key: listing.canonical_key, source_current: true,
+    posted_at: listing.job.posted_at, first_seen_at: listing.job.first_seen_at, last_seen_at: listing.job.last_seen_at,
+    job: { ...listing.job, description: "Synthetic published job description", requirements: [], nice_to_have: [] },
+  });
   vi.mocked(api.getPrivateSavedJobs).mockImplementation(async () => ({
     jobs: [...personalJobs], count: personalJobs.length, private: true,
   }));
@@ -365,6 +370,11 @@ describe("actual SmartPloy App first-use and application handoff", () => {
     expect(screen.getByText(/1 current job listings/i)).toBeTruthy();
     expect(screen.queryByText(/90% search match/i)).toBeNull();
 
+    fireEvent.click(screen.getByRole("button", { name: /^Find jobs$/ }));
+    fireEvent.click(await screen.findByRole("button", { name: "View Junior Data Analyst at Example Oy" }));
+    const apply = await screen.findByRole("button", { name: /^Apply$/ });
+    await waitFor(() => expect((apply as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.click(apply);
     fireEvent.click(screen.getByRole("button", { name: /^Apply manually$/ }));
     expect(await screen.findByRole("heading", { name: "Jobs from your CV" })).toBeTruthy();
     expect(api.startApplicationWorkspace).not.toHaveBeenCalled();

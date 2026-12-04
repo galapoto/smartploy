@@ -55,6 +55,19 @@ def test_health_and_manual_ingest_without_obumai():
     assert listing.status_code == 200
     assert listing.json()["count"] == 1
 
+    key = response.json()["candidate"]["canonical_key"]
+    detail = api.get(f"/api/v1/jobs/{key}?browser=true")
+    assert detail.status_code == 200
+    body = detail.json()
+    assert set(body) == {"canonical_key", "source_current", "posted_at", "first_seen_at", "last_seen_at", "job"}
+    assert body["canonical_key"] == key
+    assert body["source_current"] is True
+    assert set(body["job"]) == {"company", "role_title", "description", "requirements", "nice_to_have", "application_url", "location", "work_mode", "deadline", "language"}
+    assert body["job"]["description"] == "Python SQL analytics"
+    assert detail.headers["cache-control"] == "no-store"
+    assert "raw" in api.get(f"/api/v1/jobs/{key}").json()["job"]
+    assert api.get("/api/v1/jobs/nonexistent?browser=true").status_code == 404
+
     ranking = api.get("/api/v1/rankings")
     assert ranking.status_code == 200
     assert ranking.json()["rankings"][0]["status"] == "insufficient_evidence"

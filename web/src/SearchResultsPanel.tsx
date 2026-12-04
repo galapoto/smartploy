@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, ArrowUpRight, BriefcaseBusiness, ChevronDown, Globe2, MapPin, Search, SlidersHorizontal, Target } from "lucide-react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Check, ChevronDown, Globe2, MapPin, Search, SlidersHorizontal, Target } from "lucide-react";
 import type { SearchResults, SearchJobCard } from "./types";
+import JobDetailPane from "./JobDetailPane";
+import "./jobs-browser.css";
 import { listingObservationLabels, safeExternalJobUrl, scoreBand, sectorLabel, type SectorFilter, type DisplayMode } from "./lib";
 
 function JobCard(props: {
@@ -142,12 +144,38 @@ export default function SearchResultsPanel(props: {
   useEffect(() => { setVisibleLimit(30); },
     [props.currentPage, props.search, props.sector, props.view, general, careerFocus, levelFocus, kindFocus]);
   const shown = rows.slice(0, props.currentPage === "dashboard" ? 8 : visibleLimit);
+  const scope = JSON.stringify([props.currentPage, props.search, props.sector, props.view, data?.mode, careerFocus, levelFocus, kindFocus]);
+  const [selection, setSelection] = useState<{key:string; scope:string} | null>(null);
+  const selected = selection?.scope === scope ? shown.find(item => item.canonical_key === selection.key) : undefined;
+  const returnRow = useRef<HTMLButtonElement | null>(null);
+  const returnScroll = useRef(0);
+  const restore = useRef(false);
+  const detailTitle = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { setSelection(null); }, [scope]);
+  useLayoutEffect(() => {
+    if (selected && window.matchMedia?.("(max-width: 1050px)").matches) {
+      detailTitle.current?.focus({preventScroll:true});
+      const detail = detailTitle.current?.closest(".jobs-browser-detail");
+      if (detail) {
+        const header = document.querySelector(".site-header");
+        const headerHeight = header?.getBoundingClientRect().height ?? 0;
+        window.scrollTo({top:Math.max(0,window.scrollY + detail.getBoundingClientRect().top - headerHeight - 8),behavior:"instant"});
+      }
+    } else if (!selected && restore.current) {
+      restore.current = false;
+      returnRow.current?.focus({preventScroll:true});
+      if (window.matchMedia?.("(max-width: 1050px)").matches) window.scrollTo(0,returnScroll.current);
+    }
+  }, [selected?.canonical_key]);
+  const backToResults = () => { restore.current = true; setSelection(null); };
+  const fullBrowser = props.currentPage === "jobs";
+
   if (!data && props.loading !== undefined) return <section className="panel jobs-panel">
     <h2>{props.loading ? "Loading jobs…" : "Job results unavailable"}</h2>
     <p role="status">{props.loading ? "You can keep using your workspace." : "Try loading your jobs again."}</p>
     {!props.loading && props.onRetry ? <button type="button" className="secondary-btn" onClick={props.onRetry}>Retry jobs</button> : null}
   </section>;
-  return <section className="panel jobs-panel">
+  return <section className={"panel jobs-panel" + (fullBrowser ? " jobs-browser-panel" : "")}>
     <div className="panel-heading">
       <div>
         <p className="section-kicker">{general ? "EXPLORE FINLAND" : "PERSONALIZED DISCOVERY"}</p>
@@ -181,9 +209,9 @@ export default function SearchResultsPanel(props: {
     </div> : null}
     <div className="search-mode-bar" role="group" aria-label="Search experience">
       <div className="search-mode-choices">
-        <button type="button" className={!general ? "active" : ""}
+        <button type="button" className={!general ? "active" : ""} aria-pressed={!general}
           onClick={() => props.onChangeMode("personalized")}><SlidersHorizontal size={15}/> Personalized</button>
-        <button type="button" className={general ? "active" : ""}
+        <button type="button" className={general ? "active" : ""} aria-pressed={general}
           onClick={() => props.onChangeMode("general")}><Globe2 size={15}/> General search</button>
       </div>
       <button type="button" className="text-link" onClick={props.onChangeCriteria}>
@@ -192,9 +220,9 @@ export default function SearchResultsPanel(props: {
     </div>
     <div className="job-filter-bar">
       {!general ? <div className="tabs" role="group" aria-label="Match lists">
-        <button type="button" className={props.view === "top" ? "active" : ""}
+        <button type="button" className={props.view === "top" ? "active" : ""} aria-pressed={props.view === "top"}
           onClick={() => props.onView("top")}>Recommended ({data?.recommendations.length || 0})</button>
-        <button type="button" className={props.view === "possible" ? "active" : ""}
+        <button type="button" className={props.view === "possible" ? "active" : ""} aria-pressed={props.view === "possible"}
           onClick={() => props.onView("possible")}>Explore more ({data?.broader.length || 0})</button>
       </div> : <div className="general-job-count">
         <Search size={15}/> {data?.available_count ?? 0} current job listings
@@ -230,23 +258,29 @@ export default function SearchResultsPanel(props: {
       {careerFocus === "it_planning" ? " Unrelated driving and other titles are hidden in this view, not deleted." : " All occupations selected."}
       {levelFocus === "junior_unspecified" ? " Senior-labelled titles are hidden; missing experience labels are not treated as verified junior jobs." : ""}
     </p> : null}
-    {general ? <section className="studio-packet-fallback" aria-label="Additional Finland job sources">
-      <strong>Explore more Finland-wide vacancies</strong>
-      <p>When the official KEHA connector is enabled, successfully imported Työmarkkinatori jobs
-        are already counted in SmartPloy's listings. The links below open independent searches
-        on Duunitori, Työmarkkinatori and LinkedIn; visiting them does not import more jobs
-        or submit an application.</p>
-      <div className="row-actions">
-        <a href="https://duunitori.fi/tyopaikat?haku=data%20engineer" target="_blank"
-          rel="noopener noreferrer" className="text-link">Duunitori <ArrowUpRight size={15}/></a>
-        <a href="https://tyomarkkinatori.fi/henkiloasiakkaat/avoimet-tyopaikat" target="_blank"
-          rel="noopener noreferrer" className="text-link">Työmarkkinatori <ArrowUpRight size={15}/></a>
-        <a href="https://www.linkedin.com/jobs/search/?keywords=junior%20data%20engineer&location=Finland"
-          target="_blank" rel="noopener noreferrer" className="text-link">LinkedIn <ArrowUpRight size={15}/></a>
-      </div>
-    </section> : null}
-    <div className="job-list">
-      {shown.map((item) => <JobCard key={item.canonical_key} item={item}
+    <div className={fullBrowser ? "jobs-browser" + (selected ? " has-selection" : "") : ""}>
+      <div className={fullBrowser ? "jobs-browser-list" : "job-list"} aria-label={fullBrowser ? "Job results" : undefined}>
+      {fullBrowser ? shown.map(item => {
+        const job = item.job;
+        const dates = listingObservationLabels(job.posted_at,job.first_seen_at,job.last_seen_at);
+        return <button type="button" className="jobs-browser-row" key={item.canonical_key}
+          aria-label={"View " + job.role_title + " at " + (job.company || "Employer")}
+          aria-pressed={selected?.canonical_key === item.canonical_key}
+          onClick={event => {
+            returnRow.current=event.currentTarget; returnScroll.current=window.scrollY;
+            setSelection({key:item.canonical_key,scope});
+          }}>
+          <span className="jobs-browser-avatar" aria-hidden="true">{(job.company || "J").slice(0,1).toUpperCase()}</span>
+          <span className="jobs-browser-row-copy">
+            <strong>{job.role_title}</strong>
+            <span>{job.company || "Employer"}</span>
+            <small>{[job.location,job.work_mode !== "review" ? job.work_mode : ""].filter(Boolean).join(" · ") || "Location not specified"}</small>
+            <small>{dates.origin}{job.source_current ? "" : " · Not current"}</small>
+            <small>{item.lane === "all" ? "General listing" : typeof item.preference_score === "number" ? item.preference_score + "% search match" : "Explore another role"}</small>
+          </span>
+          {selected?.canonical_key === item.canonical_key ? <Check size={18} className="jobs-browser-selected" aria-hidden="true"/> : null}
+        </button>;
+      }) : shown.map((item) => <JobCard key={item.canonical_key} item={item}
         displayMode={props.displayMode}
         busy={props.busyKey === item.canonical_key}
         onPrepare={() => props.onPrepare(item.canonical_key)}
@@ -268,6 +302,30 @@ export default function SearchResultsPanel(props: {
         className="secondary-btn search-more" onClick={props.onAllJobs}>
         See all {rows.length} jobs <ArrowRight size={15}/>
       </button> : null}
+      </div>
+      {fullBrowser && shown.length ? selected ? <JobDetailPane key={selected.canonical_key}
+        item={selected} titleRef={detailTitle} onBack={backToResults}
+        displayMode={props.displayMode} busy={props.busyKey === selected.canonical_key}
+        onPrepare={() => props.onPrepare(selected.canonical_key)}
+        onChooseFlow={props.onChooseFlow ? choice => props.onChooseFlow!(selected.canonical_key,choice) : undefined}/>
+        : <div className="jobs-browser-placeholder"><BriefcaseBusiness size={26} aria-hidden="true"/>
+          <h3>Select a job</h3><p>Read the posting and choose how to apply.</p></div> : null}
     </div>
+    {general ? <section className="studio-packet-fallback" aria-label="Additional Finland job sources">
+      <strong>Explore more Finland-wide vacancies</strong>
+      <p>When the official KEHA connector is enabled, successfully imported Työmarkkinatori jobs
+        are already counted in SmartPloy's listings. The links below open independent searches
+        on Duunitori, Työmarkkinatori and LinkedIn; visiting them does not import more jobs
+        or submit an application.</p>
+      <div className="row-actions">
+        <a href="https://duunitori.fi/tyopaikat?haku=data%20engineer" target="_blank"
+          rel="noopener noreferrer" className="text-link">Duunitori <ArrowUpRight size={15}/></a>
+        <a href="https://tyomarkkinatori.fi/henkiloasiakkaat/avoimet-tyopaikat" target="_blank"
+          rel="noopener noreferrer" className="text-link">Työmarkkinatori <ArrowUpRight size={15}/></a>
+        <a href="https://www.linkedin.com/jobs/search/?keywords=junior%20data%20engineer&location=Finland"
+          target="_blank" rel="noopener noreferrer" className="text-link">LinkedIn <ArrowUpRight size={15}/></a>
+      </div>
+    </section> : null}
+
   </section>;
 }

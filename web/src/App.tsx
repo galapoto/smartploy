@@ -1329,7 +1329,7 @@ export default function App() {
     !dashboard.worker.ready || !autoDraftTask ? "not_configured" :
     ["failed", "degraded"].includes(autoDraftTask.last_status) ? "degraded" : "registered";
 
-  const jobsSection = <SearchResultsPanel
+  const jobsSection = <SearchResultsPanel key={accountViewKey + ":" + page}
     data={discovery} loading={discoveryStatus === "loading"} onRetry={() => void load(true)}
     search={search} sector={sector} onSector={setSector}
     view={view} onView={setView} displayMode={mode}
@@ -1670,7 +1670,8 @@ export default function App() {
             }}
             onPrepare={onPrepare} onPrepareSelected={onPrepareSelectedJobs}
           /> : null}
-          {page === "jobs" ? <div className="stacked"><div className="secondary-grid">{jobsSection}<aside>{sourcePanel}</aside></div>{privateSavedJobsPanel}</div> : null}
+          {page === "jobs" ? <div className="stacked jobs-workspace">{jobsSection}{privateSavedJobsPanel}
+            <details className="jobs-source-disclosure"><summary>Job source status</summary>{sourcePanel}</details></div> : null}
           {page === "training" ? <TrainingProgramsPanel /> : null}
           {page === "profile" ? <div className="secondary-grid"><div className="stacked">
             {cvBlock}

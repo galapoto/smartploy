@@ -538,6 +538,20 @@ export type SearchPreferencesUpdate = Omit<SearchPreferences,
     expected_revision: number;
   };
 
+/** Allowlisted public posting details; no raw source record or private profile data. */
+export interface JobBrowserDetail {
+  canonical_key: string;
+  source_current: boolean;
+  posted_at: string;
+  first_seen_at: string;
+  last_seen_at: string;
+  job: {
+    company: string; role_title: string; description: string;
+    requirements: string[]; nice_to_have: string[];
+    application_url: string; location: string; work_mode: string; deadline: string; language: string;
+  };
+}
+
 export interface SearchJobCard {
   canonical_key: string;
   job: JobCardData & { language?: string };
