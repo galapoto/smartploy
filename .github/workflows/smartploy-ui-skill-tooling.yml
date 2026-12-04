@@ -18,6 +18,7 @@ on:
       - web/src/SearchResultsPanel.tsx
       - web/src/JobDetailPane.tsx
       - web/src/jobs-browser.css
+      - smartploy/api.py
   workflow_dispatch:
 
 concurrency:

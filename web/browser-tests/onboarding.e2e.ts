@@ -746,6 +746,8 @@ test("general browsing needs no CV; Settings switches into and out of personaliz
   await page.getByPlaceholder(/Data analyst, Junior software tester/i).fill("Data Analyst");
   await page.getByRole("button", { name: /Save search preferences/i }).click();
   await expect(page.getByText("87% search match")).toBeVisible();
+  // Saving preferences returns to Home; inspect the new browser explicitly.
+  await page.getByRole("button", { name: "Find jobs", exact: true }).click();
   await page.getByRole("button", { name: "View Junior Data Analyst at Example Oy" }).click();
   await page.getByRole("button", { name: "Why shown" }).click();
   await expect(page.getByText(/not a verified skills or eligibility assessment/i)).toBeVisible();
