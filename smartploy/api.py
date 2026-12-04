@@ -3365,11 +3365,15 @@ def create_app(
             raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     @app.get("/api/v1/jobs/{canonical_key}")
-    def get_job(canonical_key: str, browser: bool = False) -> dict[str, Any]:
+    def get_job(canonical_key: str, response: Response, browser: bool = False) -> dict[str, Any]:
         item = active.get_job(canonical_key)
         if item is None:
-            raise HTTPException(status_code=404, detail="job not found")
+            raise HTTPException(
+                status_code=404, detail="job not found",
+                headers={"Cache-Control": "no-store"} if browser else None,
+            )
         if browser:
+            response.headers["Cache-Control"] = "no-store"
             # R002: one canonical, read-only vacancy projection. Never include
             # raw observations, ingestion metadata or private profile evidence.
             job = item.job

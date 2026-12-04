@@ -9,3 +9,5 @@
 
 ## Qualification correction
 Initial CI 47372746534: frontend 389 passed, 2 failed (unsupported test matcher and test still on dashboard); TypeScript rejected unsupported Testing Library exact option and matcher. Initial UI tooling 47372693433 rejected selected row side-tab stripe. Corrected matching with pinned Vitest/Testing Library APIs, explicit Find jobs navigation in the integration test, and full selection outline plus check icon. No test expectations removed or safety gates weakened. Corrected exact CI required.
+
+Second qualification 47373088742: frontend 391/391, companion 178/178, build, actual design tooling and Compose passed. Backend 1412/1413: new projection failed explicit no-store assertion. Fixed the API response (including missing-job responses), retaining the regression test and legacy endpoint behavior. Exact revised CI required.

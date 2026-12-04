@@ -46,7 +46,7 @@
       "reuse_provenance": "ADAPTED owned SmartPloy 237bce81ce676a18efd1dc0b44c96c7fe655f7ff, D1/D2/D4 file seams in run evidence. COPIED external: none. MIT shadcn Card reviewed at 8ab27715521cbd4f87ae6886cd989cbb678f6de7; existing CSS sufficient. NEW compact pane/projection/tests only.",
       "rea_status": "REA_NOT_APPLICABLE",
       "rea_reason": "Exact first-party implementation and authorized source are available; no opaque executable or competitor behavior reconstruction needed.",
-      "tests": "Regression expectations authored before patch. Separate local RED not executed. Exact CI browser, unit, API, pinned skill tooling, native and signed-in verification required. Initial CI failures documented; corrected unsupported matcher/role option, explicit Jobs navigation and UI audit side-tab finding. Exact corrected revision pending.",
+      "tests": "Regression expectations authored before patch. Separate local RED not executed. Exact CI browser, unit, API, pinned skill tooling, native and signed-in verification required. Initial CI failures documented; corrected unsupported matcher/role option, explicit Jobs navigation and UI audit side-tab finding. Exact corrected revision pending. Second candidate frontend, companion, design and Compose passed; backend missing no-store fixed, regression retained. Exact revised checks required.",
       "measured_seconds": "NOT_MEASURED"
     },
     {
@@ -76,7 +76,7 @@
       "reuse_provenance": "ADAPTED owned SmartPloy 237bce81ce676a18efd1dc0b44c96c7fe655f7ff, D1/D2/D4 file seams in run evidence. COPIED external: none. MIT shadcn Card reviewed at 8ab27715521cbd4f87ae6886cd989cbb678f6de7; existing CSS sufficient. NEW compact pane/projection/tests only.",
       "rea_status": "REA_NOT_APPLICABLE",
       "rea_reason": "Exact first-party implementation and authorized source are available; no opaque executable or competitor behavior reconstruction needed.",
-      "tests": "Regression expectations authored before patch. Separate local RED not executed. Exact CI browser, unit, API, pinned skill tooling, native and signed-in verification required. Initial CI failures documented; corrected unsupported matcher/role option, explicit Jobs navigation and UI audit side-tab finding. Exact corrected revision pending.",
+      "tests": "Regression expectations authored before patch. Separate local RED not executed. Exact CI browser, unit, API, pinned skill tooling, native and signed-in verification required. Initial CI failures documented; corrected unsupported matcher/role option, explicit Jobs navigation and UI audit side-tab finding. Exact corrected revision pending. Second candidate frontend, companion, design and Compose passed; backend missing no-store fixed, regression retained. Exact revised checks required.",
       "measured_seconds": "NOT_MEASURED"
     },
     {
@@ -107,7 +107,7 @@
       "reuse_provenance": "ADAPTED owned SmartPloy 237bce81ce676a18efd1dc0b44c96c7fe655f7ff, D1/D2/D4 file seams in run evidence. COPIED external: none. MIT shadcn Card reviewed at 8ab27715521cbd4f87ae6886cd989cbb678f6de7; existing CSS sufficient. NEW compact pane/projection/tests only.",
       "rea_status": "REA_NOT_APPLICABLE",
       "rea_reason": "Exact first-party implementation and authorized source are available; no opaque executable or competitor behavior reconstruction needed.",
-      "tests": "Regression expectations authored before patch. Separate local RED not executed. Exact CI browser, unit, API, pinned skill tooling, native and signed-in verification required. Initial CI failures documented; corrected unsupported matcher/role option, explicit Jobs navigation and UI audit side-tab finding. Exact corrected revision pending.",
+      "tests": "Regression expectations authored before patch. Separate local RED not executed. Exact CI browser, unit, API, pinned skill tooling, native and signed-in verification required. Initial CI failures documented; corrected unsupported matcher/role option, explicit Jobs navigation and UI audit side-tab finding. Exact corrected revision pending. Second candidate frontend, companion, design and Compose passed; backend missing no-store fixed, regression retained. Exact revised checks required.",
       "measured_seconds": "NOT_MEASURED"
     },
     {
@@ -137,7 +137,7 @@
       "reuse_provenance": "ADAPTED owned SmartPloy 237bce81ce676a18efd1dc0b44c96c7fe655f7ff, D1/D2/D4 file seams in run evidence. COPIED external: none. MIT shadcn Card reviewed at 8ab27715521cbd4f87ae6886cd989cbb678f6de7; existing CSS sufficient. NEW compact pane/projection/tests only.",
       "rea_status": "REA_NOT_APPLICABLE",
       "rea_reason": "Exact first-party implementation and authorized source are available; no opaque executable or competitor behavior reconstruction needed.",
-      "tests": "Regression expectations authored before patch. Separate local RED not executed. Exact CI browser, unit, API, pinned skill tooling, native and signed-in verification required. Initial CI failures documented; corrected unsupported matcher/role option, explicit Jobs navigation and UI audit side-tab finding. Exact corrected revision pending.",
+      "tests": "Regression expectations authored before patch. Separate local RED not executed. Exact CI browser, unit, API, pinned skill tooling, native and signed-in verification required. Initial CI failures documented; corrected unsupported matcher/role option, explicit Jobs navigation and UI audit side-tab finding. Exact corrected revision pending. Second candidate frontend, companion, design and Compose passed; backend missing no-store fixed, regression retained. Exact revised checks required.",
       "measured_seconds": "NOT_MEASURED"
     },
     {
@@ -167,7 +167,7 @@
       "reuse_provenance": "ADAPTED owned SmartPloy 237bce81ce676a18efd1dc0b44c96c7fe655f7ff, D1/D2/D4 file seams in run evidence. COPIED external: none. MIT shadcn Card reviewed at 8ab27715521cbd4f87ae6886cd989cbb678f6de7; existing CSS sufficient. NEW compact pane/projection/tests only.",
       "rea_status": "REA_NOT_APPLICABLE",
       "rea_reason": "Exact first-party implementation and authorized source are available; no opaque executable or competitor behavior reconstruction needed.",
-      "tests": "Regression expectations authored before patch. Separate local RED not executed. Exact CI browser, unit, API, pinned skill tooling, native and signed-in verification required. Initial CI failures documented; corrected unsupported matcher/role option, explicit Jobs navigation and UI audit side-tab finding. Exact corrected revision pending.",
+      "tests": "Regression expectations authored before patch. Separate local RED not executed. Exact CI browser, unit, API, pinned skill tooling, native and signed-in verification required. Initial CI failures documented; corrected unsupported matcher/role option, explicit Jobs navigation and UI audit side-tab finding. Exact corrected revision pending. Second candidate frontend, companion, design and Compose passed; backend missing no-store fixed, regression retained. Exact revised checks required.",
       "measured_seconds": "NOT_MEASURED"
     }
   ]
