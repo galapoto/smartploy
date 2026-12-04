@@ -1,0 +1,38 @@
+{
+  "schema": "smartploy-component-skill-evidence-v1",
+  "baseline_sha": "c55fea7b3b471f94f52e0d56d79b5ccb201a02e2",
+  "user_outcome": "Restore the previously qualified R003 API and deployment health by preventing the observed incompatible telemetry dependency upgrade.",
+  "components": [
+    {
+      "name": "docs",
+      "paths": [
+        "pyproject.toml",
+        "docs/roadmap-2027/evidence/R003/dependency-remediation.md"
+      ],
+      "skills": [
+        {
+          "name": "Systematic debugging",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/systematic-debugging/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Read exact failed traceback, compare identical source trees and complete successful/failed pip installation lists, isolate the single changed telemetry package, preserve existing red API tests."
+        },
+        {
+          "name": "Verification before completion",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "mode": "GUIDANCE_APPLIED",
+          "applied": "Require fresh exact-head GitHub and native full gates plus Compose health, exact-main qualification and signed-in verification before claiming recovery."
+        }
+      ],
+      "applied_method": "Reuse existing central Python dependency declaration and all install paths; constrain only the demonstrated incompatible resolved package to the previously successful version. No code, API, schema, CI permissions, or test assertions changed.",
+      "reuse_provenance": "ADAPTED galapoto/smartploy@c55fea7b3b471f94f52e0d56d79b5ccb201a02e2:pyproject.toml; known good resolved opentelemetry-api==1.45.3 from GitHub CI 47381302030 test job 145209839349. COPIED external source: none. Existing FastAPI, OpenTelemetry and health/API test paths reused; no newly installed package family.",
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Exact first-party dependency metadata and decoded CI stack traces available; no behavioral reconstruction required.",
+      "tests": "Observed RED on identical main tree: 226 failed/1189 passed, same FastAPI 0.165.1 with OpenTelemetry API 1.46.0; Compose API unhealthy. Existing tests/test_api.py health and API integration reproduce failure. Fresh full GitHub/native candidate tests and Compose pending; no GREEN or deployed claim.",
+      "measured_seconds": "NOT_MEASURED"
+    }
+  ]
+}

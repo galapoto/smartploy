@@ -10,6 +10,10 @@ requires-python = ">=3.11"
 dependencies = [
   "Authlib>=1.8,<2",
   "fastapi>=0.115,<1",
+  # R003: FastAPI 0.165.1 passes the full suite with 1.45.3; 1.46.0
+  # changes get_logger positional arguments and breaks ASGI requests.
+  # Remove this temporary exact pin only after verified compatibility.
+  "opentelemetry-api==1.45.3",
   "httpx>=0.27,<1",
   "httpx2>=2.13,<3",
   "PyJWT[crypto]>=2.10,<3",
