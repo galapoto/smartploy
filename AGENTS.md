@@ -94,3 +94,7 @@ Record `REVIEW_REQUIRED`, `REVIEWER_ASSIGNED`, `REVIEWED`, `REQUIRED_APPROVALS_M
 
 ## TYPE-TASTE-UI-2026-11-19 — Design, font and typography skills
 For UI or user-facing copy changes, read https://github.com/galapoto/Projects/blob/main/docs/governance/TYPE_TASTE_UI_2026_11_19.md and apply the relevant pinned Web Typography, Font Pairing, Apple HIG, Emil Kowalski, Impeccable, Taste and UI-UX Pro Max techniques. Record actual skill use, legally reusable sources/versions, accessibility, dark/light and responsive behavior, tests, and released user outcome. REA and lawful reuse come first; ship the smallest qualified user feature promptly. **Independent peer review is OPTIONAL** under OWNER-REVIEW-OPTIONAL-2026-11-18. Preserve existing stronger security, approval, CI, legal and release rules. Non-UI modules mark visual criteria NOT_APPLICABLE.
+
+## Repository delivery and home terminal · 2026-12-16
+
+Use an existing authorized delivery route first and verify the actual target. When owner execution is needed, push the tested package, scripts, checksums and instructions to this project's GitHub repository before handing off. Keep one checkout per project on the home computer. Supply the branch, exact commit, clean-checkout `git pull --ff-only` and a command from the repo root for the browser home terminal. No separate device downloads, committed secrets, automatic execution on pull or new GitHub Actions requirement. Preserve existing checks, access controls and release approvals.
