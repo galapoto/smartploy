@@ -1,0 +1,29 @@
+{
+  "schema": "smartploy-component-skill-evidence-v1",
+  "baseline_sha": "2722683f1233d28ea96a28c48a82963e43633862",
+  "user_outcome": "Use the same checked-out project from any home-terminal session and verify governance changes before publication.",
+  "components": [
+    {
+      "name": "governance",
+      "paths": [
+        "AGENTS.md"
+      ],
+      "applied_method": "Reproduced the missing governance receipt from the preceding AGENTS.md change, compared the repository schema and existing examples, then verified the corrected pair against both baselines.",
+      "skills": [
+        {
+          "name": "Systematic debugging",
+          "mode": "GUIDANCE_APPLIED",
+          "repository": "https://github.com/obra/superpowers",
+          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "path": "skills/systematic-debugging/SKILL.md",
+          "applied": "Separated the observed pipeline failure from the local reproduction. Ran the native gate on the isolated failing diff and the corrected diff without changing the validator."
+        }
+      ],
+      "rea_status": "REA_NOT_APPLICABLE",
+      "rea_reason": "Existing first-party governance and validator source are available directly. No application behavior reconstruction needed.",
+      "reuse_provenance": "Copied: none. Reused the unmodified scripts/check_component_skill_gate.py at 2722683f1233d28ea96a28c48a82963e43633862 and the local v1 receipt format. Added public-safe handoff guidance and evidence only.",
+      "tests": "Native component gate over AGENTS.md alone fails without a receipt. Recheck the new instruction and this receipt from the previous commit and from the pre-handoff parent. Native workflow status remains separate.",
+      "measured_seconds": "NOT_MEASURED"
+    }
+  ]
+}

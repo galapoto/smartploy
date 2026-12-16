@@ -98,3 +98,5 @@ For UI or user-facing copy changes, read https://github.com/galapoto/Projects/bl
 ## Repository delivery and home terminal · 2026-12-16
 
 Use an existing authorized delivery route first and verify the actual target. When owner execution is needed, push the tested package, scripts, checksums and instructions to this project's GitHub repository before handing off. Keep one checkout per project on the home computer. Supply the branch, exact commit, clean-checkout `git pull --ff-only` and a command from the repo root for the browser home terminal. No separate device downloads, committed secrets, automatic execution on pull or new GitHub Actions requirement. Preserve existing checks, access controls and release approvals.
+
+For changes to these instructions include the governance evidence in the same commit. Check the actual diff with `python3 -B scripts/check_component_skill_gate.py --base HEAD^ --head HEAD` before publishing. Report the resulting native CI status separately from any deployment.
