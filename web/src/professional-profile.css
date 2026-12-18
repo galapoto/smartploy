@@ -1,0 +1,118 @@
+.sp-professional {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  max-width: 1100px;
+}
+html[data-smartploy-theme] .smartploy-app :is(.sp-professional-edit, .sp-professional-preview, .sp-professional-loading) {
+  min-width: 0;
+  background: var(--sp-ui-card);
+  color: var(--sp-ui-ink);
+  border: 1px solid var(--sp-ui-control-border);
+  border-radius: 12px;
+  padding: clamp(16px, 2.5vw, 28px);
+  overflow-wrap: anywhere;
+}
+.sp-professional-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.sp-professional-heading h2 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.4;
+}
+.sp-professional-private, .sp-professional-handle, .sp-professional small {
+  color: var(--sp-ui-muted);
+}
+.sp-professional-private {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.sp-professional-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sp-professional-form label {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.sp-professional-form :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  background: var(--sp-ui-card);
+  border: 1px solid var(--sp-ui-control-border);
+  border-radius: 8px;
+  color: var(--sp-ui-ink);
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+}
+.sp-professional-form textarea {
+  resize: vertical;
+}
+.sp-professional-form :is(input, textarea, button):focus-visible {
+  outline: 2px solid var(--sp-ui-ring);
+  outline-offset: 2px;
+}
+.sp-professional-form small {
+  line-height: 1.5;
+}
+.sp-professional-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.sp-professional-actions button, .sp-professional-loading button, .sp-professional-error button {
+  min-height: 44px;
+}
+.sp-professional-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--sp-ui-error);
+  margin-top: 12px;
+}
+.sp-professional-avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: var(--sp-ui-muted);
+  background: var(--sp-ui-card-raised);
+  border: 1px solid var(--sp-ui-control-border);
+}
+.sp-professional-preview h3 {
+  font-size: 23px;
+  margin: 18px 0 6px;
+  line-height: 1.4;
+}
+.sp-professional-preview p {
+  margin: 6px 0 12px;
+  line-height: 1.55;
+}
+.sp-professional-bio {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1000px) {
+  .sp-professional { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .sp-professional-actions button { width: 100%; }
+}

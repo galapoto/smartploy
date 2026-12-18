@@ -4,7 +4,7 @@ import {
   ChevronRight, Clock3, Database, Download, FileCheck2, FileText, Globe2,
   LayoutDashboard, ListFilter, LockKeyhole, MapPin, Menu, Moon, Plus, RefreshCw, Sun,
   Search, Settings2, ShieldCheck, Sparkles, Target, Trash2, UploadCloud,
-  WandSparkles, X, PanelLeftClose, PanelLeftOpen, ChartNoAxesColumn, AlertCircle, type LucideIcon
+  WandSparkles, X, PanelLeftClose, PanelLeftOpen, ChartNoAxesColumn, AlertCircle, UserRound, type LucideIcon
 } from "lucide-react";
 import {
   addManualJob, approveFact, createFact, deleteCV, deleteFact, deletePrivateSavedJob, getApplications,
@@ -12,7 +12,7 @@ import {
   startApplicationWorkspace, uploadCV, saveCVEditor, restoreCVEditor, getJobAIConsents, getJobAIConsentEvents,
   grantJobAIConsent, revokeJobAIConsent,
   getSearchPreferences, updateSearchPreferences, getSearchResults, getLocalAIStatus,
-  prepareMyMatchingDrafts, type AutoDraftResult
+  prepareMyMatchingDrafts, saveProfessionalProfile, deleteProfessionalProfile, type AutoDraftResult
 } from "./api";
 import {
   filterBySector, formatState, queueLabel, relativeFreshness, safeExternalJobUrl, scoreBand,
@@ -20,6 +20,7 @@ import {
 } from "./lib";
 import ApplicationStudio from "./ApplicationStudio";
 import MasterCVEditor from "./MasterCVEditor";
+import ProfessionalProfile from "./ProfessionalProfile";
 import ApplicationJourney from "./ApplicationJourney";
 import { describeAutoApplyBatchIssue } from "./autoapply_batch_errors";
 import { pinnedJobForCV } from "./autoapplyShortlist";
@@ -40,7 +41,7 @@ import type {
   ApplicationFlowMode, AutoApplyBatchOutcome
 } from "./types";
 
-type Page = "dashboard" | "apply" | "jobs" | "training" | "applications" | "profile" | "tools" | "insights" | "sources" | "settings";
+type Page = "dashboard" | "apply" | "jobs" | "training" | "applications" | "profile" | "professional" | "tools" | "insights" | "sources" | "settings";
 type MatchView = "top" | "possible";
 
 const NAV: Array<{ id: Page; label: string; icon: LucideIcon }> = [
@@ -49,6 +50,7 @@ const NAV: Array<{ id: Page; label: string; icon: LucideIcon }> = [
   { id: "apply", label: "Apply for jobs", icon: FileCheck2 },
   { id: "applications", label: "My applications", icon: FileText },
   { id: "profile", label: "My CV & documents", icon: FileCheck2 },
+  { id: "professional", label: "Professional profile", icon: UserRound },
   { id: "training", label: "Training & traineeships", icon: BriefcaseBusiness },
   { id: "tools", label: "CV & AI tools", icon: Sparkles },
   { id: "insights", label: "Career insights", icon: ChartNoAxesColumn },
@@ -1647,7 +1649,7 @@ export default function App() {
         {page !== "dashboard" ? <>
           <FinlandPageIdentity compact />
           <ReleaseStatus apiRevision={health?.release_revision} />
-          <div className="page-intro"><div><p className="section-kicker">SMARTPLOY / {selectedNav?.label.toUpperCase()}</p><h1>{selectedNav?.label}</h1><p>{preferences?.mode === "general" ? "General search across current Finnish vacancies." : "Your private workspace, ranked by the search criteria you chose."}</p></div>
+          <div className="page-intro"><div><p className="section-kicker">SMARTPLOY / {selectedNav?.label.toUpperCase()}</p><h1>{selectedNav?.label}</h1><p>{page === "professional" ? "Only you can see this profile." : preferences?.mode === "general" ? "General search across current Finnish vacancies." : "Your private workspace, ranked by the search criteria you chose."}</p></div>
             {page === "jobs" ? <button type="button" className="primary-btn" onClick={() => setJobDialog(true)}><Plus size={17} /> Save job</button> : null}
             {page === "profile" && cvStatus === "ready" ? <button type="button" className="primary-btn" onClick={onUploadClick}><UploadCloud size={17} /> {cv.present ? "Replace CV" : "Upload CV"}</button> : null}
           </div>
@@ -1672,6 +1674,10 @@ export default function App() {
           /> : null}
           {page === "jobs" ? <div className="stacked jobs-workspace">{jobsSection}{privateSavedJobsPanel}
             <details className="jobs-source-disclosure"><summary>Job source status</summary>{sourcePanel}</details></div> : null}
+          {page === "professional" ? <ProfessionalProfile key={accountViewKey}
+            expectedUserId={session?.user_id || ""}
+            onSave={(value) => runPrivateMutation(userId => saveProfessionalProfile(value, userId))}
+            onDelete={(revision) => runPrivateMutation(userId => deleteProfessionalProfile(revision, userId))} /> : null}
           {page === "training" ? <TrainingProgramsPanel /> : null}
           {page === "profile" ? <div className="secondary-grid"><div className="stacked">
             {cvBlock}

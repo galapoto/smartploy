@@ -7,6 +7,7 @@ on:
       - run/R001-white-first
       - run/R002-job-browser
       - run/R003-job-query
+      - run/R015-private-professional-profile
     paths:
       - .github/workflows/smartploy-ui-skill-tooling.yml
       - web/src/StartChoices.tsx
@@ -19,6 +20,8 @@ on:
       - web/src/SearchResultsPanel.tsx
       - web/src/JobDetailPane.tsx
       - web/src/jobs-browser.css
+      - web/src/ProfessionalProfile.tsx
+      - web/src/professional-profile.css
       - smartploy/api.py
   workflow_dispatch:
 
@@ -116,11 +119,23 @@ jobs:
           JS
           test -s .ux-tooling/first-cv.html
           test -s .ux-tooling/saved-cv.html
+          node --input-type=module <<'JS'
+          import {build} from 'esbuild';
+          import React from 'react';
+          import {renderToStaticMarkup} from 'react-dom/server';
+          import {writeFileSync} from 'node:fs';
+          await build({entryPoints:['src/ProfessionalProfile.tsx'],bundle:true,platform:'node',format:'esm',packages:'external',loader:{'.css':'empty'},define:{'import.meta.env.VITE_SMARTPLOY_API_BASE':'""'},outfile:'.ux-tooling/profile.bundle.mjs'});
+          const {ProfessionalProfileEditor}=await import('./.ux-tooling/profile.bundle.mjs');
+          const noop=()=>{};
+          const draft={handle:'data_eng',display_name:'Synthetic Engineer',headline:'Data engineering',bio:'Synthetic biography'};
+          writeFileSync('.ux-tooling/private-profile.html',renderToStaticMarkup(React.createElement(ProfessionalProfileEditor,{draft,saved:null,busy:false,status:'',error:'',onChange:noop,onSubmit:noop,onDelete:noop,onReload:noop})));
+          JS
+          test -s .ux-tooling/private-profile.html
       - name: Execute actual Taste 2.5 copy-lint against rendered component
         run: |
           set +e
           node .ui-toolchain/taste/skills/taste-skill/scripts/copy-lint.mjs \
-            web/.ux-tooling/first-cv.html web/.ux-tooling/saved-cv.html \
+            web/.ux-tooling/first-cv.html web/.ux-tooling/saved-cv.html web/.ux-tooling/private-profile.html \
             --kind software --json > .ui-tooling-results/taste-copy-lint.json 2> .ui-tooling-results/taste-stderr.txt
           code=$?
           echo "TASTE_COPY_LINT_EXIT=$code" | tee -a .ui-tooling-results/versions.txt
@@ -135,7 +150,7 @@ jobs:
           code=$?
           echo "IMPECCABLE_CONTEXT_EXIT=$code" | tee -a .ui-tooling-results/versions.txt
           sh .ui-toolchain/impeccable/.claude/skills/impeccable/scripts/impeccable \
-            detect --json web/src/StartChoices.tsx web/src/App.tsx web/src/sp-v4-card-surfaces.css web/src/SearchResultsPanel.tsx web/src/JobDetailPane.tsx web/src/jobs-browser.css > .ui-tooling-results/impeccable-detect.json 2> .ui-tooling-results/impeccable-detect-stderr.txt
+            detect --json web/src/StartChoices.tsx web/src/App.tsx web/src/sp-v4-card-surfaces.css web/src/SearchResultsPanel.tsx web/src/JobDetailPane.tsx web/src/jobs-browser.css web/src/ProfessionalProfile.tsx web/src/professional-profile.css > .ui-tooling-results/impeccable-detect.json 2> .ui-tooling-results/impeccable-detect-stderr.txt
           code=$?
           echo "IMPECCABLE_DETECT_EXIT=$code" | tee -a .ui-tooling-results/versions.txt
           sed -n '1,28p' .ui-tooling-results/impeccable-context.txt
@@ -156,6 +171,7 @@ jobs:
             .ui-tooling-results
             web/.ux-tooling/first-cv.html
             web/.ux-tooling/saved-cv.html
+            web/.ux-tooling/private-profile.html
           if-no-files-found: warn
           retention-days: 7
           include-hidden-files: true

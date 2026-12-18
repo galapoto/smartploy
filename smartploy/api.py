@@ -13,7 +13,7 @@ import os
 import re
 from threading import Lock
 from time import monotonic
-from typing import Any, Dict, List, Literal, Optional
+from typing import Any, Callable, Dict, List, Literal, Optional
 from urllib.parse import parse_qs, urlsplit
 
 from authlib.integrations.base_client import OAuthError
@@ -112,9 +112,26 @@ from .profile_storage import MemoryProfileRepository, PostgresProfileRepository
 from .search_preferences import SearchPreferenceConflict, SearchPreferenceError, search_jobs
 from .job_discovery import GeneralJobQuery, general_job_page
 from .search_preference_storage import MemorySearchPreferenceRepository, PostgresSearchPreferenceRepository
+from .social_network import (
+    MemorySocialRepository, PostgresSocialRepository, SocialConflict, SocialError, SocialUnavailable,
+)
 from .service import SmartployService
 from .storage import MemoryJobRepository, PostgresJobRepository
 from .worker_schedule import PostgresWorkerTaskRepository
+
+
+class SocialProfilePayload(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    handle: str = Field(min_length=3, max_length=24)
+    display_name: str = Field(min_length=2, max_length=60)
+    headline: str = Field(default="", max_length=120)
+    bio: str = Field(default="", max_length=1000)
+    expected_revision: str = Field(max_length=32, pattern=r"^(?:[0-9a-f]{32})?$")
+
+
+class SocialProfileDeletePayload(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    expected_revision: str = Field(pattern=r"^[0-9a-f]{32}$")
 
 
 class SourcePolicyPayload(BaseModel):
@@ -669,6 +686,7 @@ def create_app(
         PostgresPrivateSavedJobRepository(dsn) if dsn
         else MemoryPrivateSavedJobRepository()
     )
+    app.state.social_profiles = PostgresSocialRepository(dsn) if dsn else MemorySocialRepository()
     app.state.processing_consents = processing_consent_repository or (
         PostgresJobAIConsentRepository(dsn) if dsn
         else MemoryJobAIConsentRepository()
@@ -1406,6 +1424,48 @@ def create_app(
         return JSONResponse(
             content={"deleted": True},
             headers={"Cache-Control": "private, no-store"},
+        )
+
+    def social_profile_response(
+        request: Request, action: Callable[[str], dict[str, object]], *, write: bool = False,
+    ) -> JSONResponse:
+        _, binding = tenant_context(request)
+        headers = {"Cache-Control": "private, no-store"}
+        if binding is None:
+            raise HTTPException(status_code=401, detail="Verified sign-in required", headers=headers)
+        if write and request.headers.get("X-Smartploy-Expected-User-Id") != binding.user_id:
+            raise HTTPException(status_code=409, detail="Verify your current account before changing a profile",
+                                headers=headers)
+        try:
+            return JSONResponse(action(binding.user_id), headers=headers)
+        except SocialUnavailable as exc:
+            raise HTTPException(status_code=403, detail=str(exc), headers=headers) from exc
+        except SocialConflict as exc:
+            raise HTTPException(status_code=409, detail=str(exc), headers=headers) from exc
+        except SocialError as exc:
+            raise HTTPException(status_code=422, detail=str(exc), headers=headers) from exc
+        except PostgresError:
+            raise HTTPException(status_code=503, detail="Private profile temporarily unavailable",
+                                headers=headers) from None
+
+    @app.get("/api/v1/social/profile")
+    def get_social_profile(request: Request) -> JSONResponse:
+        return social_profile_response(request, app.state.social_profiles.me)
+
+    @app.put("/api/v1/social/profile")
+    def put_social_profile(payload: SocialProfilePayload, request: Request) -> JSONResponse:
+        return social_profile_response(
+            request, lambda owner: app.state.social_profiles.save_profile(
+                owner, payload.handle, payload.display_name, payload.headline,
+                payload.bio, payload.expected_revision,
+            ), write=True,
+        )
+
+    @app.delete("/api/v1/social/profile")
+    def delete_social_profile(payload: SocialProfileDeletePayload, request: Request) -> JSONResponse:
+        return social_profile_response(
+            request, lambda owner: app.state.social_profiles.delete_profile(owner, payload.expected_revision),
+            write=True,
         )
 
     # This is a permission ledger, not an automatic AI scheduler or a consent

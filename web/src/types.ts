@@ -658,3 +658,24 @@ export interface AutoApplyBatchOutcome {
 /** A product experience mode, not employer-automation authorization. */
 export type ApplicationFlowMode = "manual" | "assisted" | "automatic";
 export type ApplicationAssistanceLevel = "filter" | "documents" | "full";
+
+
+export interface ProfessionalProfileDraft {
+  handle: string;
+  display_name: string;
+  headline: string;
+  bio: string;
+}
+export interface ProfessionalProfileRecord extends ProfessionalProfileDraft {
+  visibility: "private";
+  revision: string;
+  created_at: string;
+  updated_at: string;
+}
+export interface ProfessionalProfileResponse {
+  profile: ProfessionalProfileRecord | null;
+  private: true;
+}
+export interface ProfessionalProfileUpdate extends ProfessionalProfileDraft {
+  expected_revision: string;
+}
